@@ -15,8 +15,7 @@ window.SERMON_SITE_DATA = {
     "2026": "https://quintaessencia18051972-code.github.io/kvintessentsiya-slova-audio-2026/"
   },
 
-  // Подключим после подтверждения почты Anthony (анонимный шлюз без утечки email в код)
-  feedbackEndpoint: "",
+  feedbackEndpoint: "https://script.google.com/macros/s/AKfycbwk7hJX5uevY3l8cEdv-pZxgKHjIg_HDTqkholNSi1Iu8IAlWU2ov4DwSkVBycnts7f/exec",
 
   covers: {
     home: "assets/covers/home.jpg",

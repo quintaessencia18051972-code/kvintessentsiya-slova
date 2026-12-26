@@ -569,11 +569,13 @@
             alt: "Обложка серии «" + s.title + "»",
             loading: "lazy"
           }),
-          el("div", { className: "series-scrim", "aria-hidden": "true" })
+          el("div", { className: "series-scrim", "aria-hidden": "true" }),
+          el("div", { className: "series-overlay" }, [
+            el("span", { className: "series-badge", text: s.badge }),
+            el("h3", { className: "series-title", text: s.title })
+          ])
         ]),
-        el("div", { className: "series-overlay" }, [
-          el("span", { className: "series-badge", text: s.badge }),
-          el("h3", { className: "series-title", text: s.title }),
+        el("div", { className: "series-body" }, [
           el("p", { className: "series-sub", text: s.description }),
           el("span", { className: "series-count", text: pluralizeRecords(count) + " →" })
         ])
@@ -954,11 +956,12 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  // --- Private Feedback Modal (<dialog>, bound strictly to a specific sermon) ---
+  // --- Private Feedback Modal (<dialog>, per-sermon or general site feedback) ---
   function openFeedbackDialog(sermon) {
     const dialog = document.getElementById("feedback-dialog");
-    if (!dialog || !sermon) return;
+    if (!dialog) return;
 
+    const isSermonFeedback = Boolean(sermon && sermon.id);
     clearNode(dialog);
 
     const body = el("div", { className: "feedback-body" });
@@ -971,7 +974,9 @@
     });
     const msgInput = el("textarea", {
       className: "field-textarea",
-      placeholder: "Напишите ваш отзыв, вопрос или размышление по этой проповеди…",
+      placeholder: isSermonFeedback
+        ? "Напишите ваш отзыв, вопрос или размышление по этой проповеди…"
+        : "Напишите ваш отзыв, вопрос или пожелание по сайту…",
       required: "required",
       maxlength: "3000"
     });
@@ -988,13 +993,16 @@
       text: "Отправить"
     });
 
-    const sermonLabel = sermon.title + " (" + sermon.scripture + " · " + sermon.dateDisplay + ")";
+    const sermonLabel = isSermonFeedback
+      ? sermon.title + " (" + sermon.scripture + " · " + sermon.dateDisplay + ")"
+      : "Общий отзыв о сайте";
+
+    const noteText = isSermonFeedback
+      ? "Проповедь: «" + sermon.title + "» (" + sermon.scripture + "). Сообщение уйдёт напрямую пастору на почту и нигде на сайте не сохраняется — после отправки его не увидит никто, включая отправителя."
+      : "Сообщение уйдёт напрямую пастору на почту и нигде на сайте не сохраняется — после отправки его не увидит никто, включая отправителя.";
 
     const form = el("form", { className: "feedback-form" }, [
-      el("p", {
-        className: "feedback-note",
-        text: "Проповедь: «" + sermon.title + "» (" + sermon.scripture + "). Сообщение уйдёт напрямую пастору на почту и нигде на сайте не сохраняется — после отправки его не увидит никто, включая отправителя."
-      }),
+      el("p", { className: "feedback-note", text: noteText }),
       el("div", { className: "field-group" }, [
         el("label", { className: "field-label", text: "Имя (необязательно)" }),
         nameInput
@@ -1046,12 +1054,12 @@
       const payload = {
         name: senderName || "Без имени",
         message: message,
-        sermonId: sermon.id,
-        sermonTitle: sermon.title,
-        scripture: sermon.scripture,
-        dateDisplay: sermon.dateDisplay,
-        page: sermonShareUrl(sermon),
-        _subject: "Отзыв к проповеди: " + sermonLabel
+        sermonId: isSermonFeedback ? sermon.id : "general",
+        sermonTitle: isSermonFeedback ? sermon.title : "Общий отзыв о сайте",
+        scripture: isSermonFeedback ? sermon.scripture : "",
+        dateDisplay: isSermonFeedback ? sermon.dateDisplay : "",
+        page: isSermonFeedback ? sermonShareUrl(sermon) : window.location.href,
+        _subject: isSermonFeedback ? ("Отзыв к проповеди: " + sermonLabel) : "Общий отзыв о сайте «Квинтэссенция Слова»"
       };
 
       const reqOpts = isAppsScript
@@ -1355,6 +1363,11 @@
       fbDialog.addEventListener("click", (e) => {
         if (e.target === fbDialog) fbDialog.close();
       });
+    }
+
+    const fbTrigger = document.getElementById("feedback-trigger");
+    if (fbTrigger) {
+      fbTrigger.addEventListener("click", () => openFeedbackDialog(null));
     }
 
     function applyHashRoute() {
