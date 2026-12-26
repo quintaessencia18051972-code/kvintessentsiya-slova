@@ -11,7 +11,7 @@ window.SERMON_SITE_DATA = {
     subtitle: "Аудиобиблиотека проповедей"
   },
 
-  audioBaseUrl: "https://github.com/quintaessencia18051972-code/kvintessentsiya-slova/releases/download/audio-2026/",
+  audioBaseUrl: "https://quintaessencia18051972-code.github.io/kvintessentsiya-slova-audio-2026/",
 
   covers: {
     home: "assets/covers/home.jpg",
