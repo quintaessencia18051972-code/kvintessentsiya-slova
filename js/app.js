@@ -174,6 +174,27 @@
     return n + " проповедей";
   }
 
+  const PAGE_SIZE = 20;
+
+  const OT_BOOKS = [
+    "Бытие", "Исход", "Левит", "Числа", "Второзаконие",
+    "Иисус Навин", "Судей", "Руфь", "1 Царств", "2 Царств", "3 Царств", "4 Царств",
+    "1 Паралипоменон", "2 Паралипоменон", "Ездра", "Неемия", "Есфирь",
+    "Иов", "Псалтирь", "Притчи", "Екклесиаст", "Песня Песней",
+    "Исаия", "Иеремия", "Плач Иеремии", "Иезекииль", "Даниил",
+    "Осия", "Иоиль", "Амос", "Авдий", "Иона", "Михей", "Наум",
+    "Аввакум", "Софония", "Аггей", "Захария", "Малахия"
+  ];
+
+  const NT_BOOKS = [
+    "Матфея", "Марка", "Луки", "Иоанна", "Евангелия", "Деяния",
+    "Римлянам", "1 Коринфянам", "2 Коринфянам", "Галатам", "Ефесянам",
+    "Филиппийцам", "Колоссянам", "1 Фессалоникийцам", "2 Фессалоникийцам",
+    "1 Тимофею", "2 Тимофею", "Титу", "Филимону", "Евреям",
+    "Иакова", "1 Петра", "2 Петра", "1 Иоанна", "2 Иоанна", "3 Иоанна", "Иуды",
+    "Откровение"
+  ];
+
   // --- App State ---
   const state = {
     view: "home",
@@ -183,6 +204,8 @@
     filterBook: "all",
     filterSeries: "all",
     filterTopic: "all",
+    sortOrder: "newest",
+    currentPage: 1,
 
     currentSermonId: null,
     renderedPlayerSermonId: null,
@@ -493,12 +516,39 @@
     }
   }
 
+  function openAllSeries() {
+    state.view = "series-all";
+    state.activeSeriesId = null;
+    renderMain();
+    setNavActive("series-all");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openBooksIndex() {
+    state.view = "books";
+    state.activeSeriesId = null;
+    renderMain();
+    setNavActive("books");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function openSeries(seriesId) {
     state.view = "series";
     state.activeSeriesId = seriesId;
     renderMain();
-    setNavActive("series-section");
+    setNavActive("series-all");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openLibraryFiltered(patch) {
+    state.searchQuery = "";
+    state.filterYear = "all";
+    state.filterBook = "all";
+    state.filterSeries = "all";
+    state.filterTopic = "all";
+    Object.assign(state, patch);
+    state.currentPage = 1;
+    openHome("library-section");
   }
 
   // --- Hero Section ---
@@ -552,47 +602,166 @@
     ]);
   }
 
-  // --- Series Grid ---
-  function buildSeriesSection() {
-    const grid = el("div", { className: "series-grid" });
-
-    for (const s of DATA.series) {
-      const count = DATA.sermons.filter((item) => item.seriesId === s.id).length;
-      const card = el("button", {
-        type: "button",
-        className: "series-card",
-        onClick: () => openSeries(s.id)
-      }, [
-        el("div", { className: "series-media" }, [
-          el("img", {
-            src: coverUrl(s.coverKey),
-            alt: "Обложка серии «" + s.title + "»",
-            loading: "lazy"
-          }),
-          el("div", { className: "series-scrim", "aria-hidden": "true" }),
-          el("div", { className: "series-overlay" }, [
-            el("span", { className: "series-badge", text: s.badge }),
-            el("h3", { className: "series-title", text: s.title })
-          ])
-        ]),
-        el("div", { className: "series-body" }, [
-          el("p", { className: "series-sub", text: s.description }),
-          el("span", { className: "series-count", text: pluralizeRecords(count) + " →" })
-        ])
-      ]);
-      grid.appendChild(card);
-    }
-
+  // --- Quick Browse Orientation Strip ---
+  function buildBrowseStrip() {
     const years = Array.from(new Set(DATA.sermons.map(sermonYear))).sort();
     const yearSpan = years.length > 1 ? years[0] + "–" + years[years.length - 1] : (years[0] || "2026");
+    const uniqueBooksCount = new Set(DATA.sermons.map((s) => s.book)).size;
 
-    return el("section", { className: "section", id: "series-section" }, [
+    return el("section", { className: "browse-strip", "aria-label": "Навигация по библиотеке" }, [
       el("div", { className: "container" }, [
+        el("div", { className: "browse-grid" }, [
+          el("button", {
+            type: "button",
+            className: "browse-tile",
+            onClick: openAllSeries
+          }, [
+            el("span", { className: "browse-tile-kicker", text: "По циклам" }),
+            el("span", { className: "browse-tile-title", text: "Все серии (" + DATA.series.length + ")" }),
+            el("span", { className: "browse-tile-sub", text: "Последовательное изучение книг и тем →" })
+          ]),
+          el("button", {
+            type: "button",
+            className: "browse-tile",
+            onClick: openBooksIndex
+          }, [
+            el("span", { className: "browse-tile-kicker", text: "По Писанию" }),
+            el("span", { className: "browse-tile-title", text: "Книги Библии (" + uniqueBooksCount + ")" }),
+            el("span", { className: "browse-tile-sub", text: "Ветхий и Новый Завет по порядку →" })
+          ]),
+          el("button", {
+            type: "button",
+            className: "browse-tile",
+            onClick: () => openHome("library-section")
+          }, [
+            el("span", { className: "browse-tile-kicker", text: "Архив " + yearSpan }),
+            el("span", { className: "browse-tile-title", text: pluralizeRecords(DATA.sermons.length) }),
+            el("span", { className: "browse-tile-sub", text: "Поиск, фильтры по годам и темам ↓" })
+          ])
+        ])
+      ])
+    ]);
+  }
+
+  function buildSeriesCard(s) {
+    const count = DATA.sermons.filter((item) => item.seriesId === s.id).length;
+    return el("button", {
+      type: "button",
+      className: "series-card",
+      onClick: () => openSeries(s.id)
+    }, [
+      el("div", { className: "series-media" }, [
+        el("img", {
+          src: coverUrl(s.coverKey),
+          alt: "Обложка серии «" + s.title + "»",
+          loading: "lazy"
+        }),
+        el("div", { className: "series-scrim", "aria-hidden": "true" }),
+        el("div", { className: "series-overlay" }, [
+          el("span", { className: "series-badge", text: s.badge }),
+          el("h3", { className: "series-title", text: s.title })
+        ])
+      ]),
+      el("div", { className: "series-body" }, [
+        el("p", { className: "series-sub", text: s.description }),
+        el("span", { className: "series-count", text: pluralizeRecords(count) + " →" })
+      ])
+    ]);
+  }
+
+  // --- Series Grid (Home shows 3 featured series so mobile stays concise; full page shows all) ---
+  function buildSeriesSection(showAll) {
+    const list = showAll ? DATA.series : DATA.series.slice(0, 3);
+    const grid = el("div", { className: "series-grid" });
+    for (const s of list) {
+      grid.appendChild(buildSeriesCard(s));
+    }
+
+    const headRight = showAll
+      ? el("p", { className: "section-meta", text: DATA.series.length + " серий · " + pluralizeRecords(DATA.sermons.length) })
+      : el("div", { className: "section-head-actions" }, [
+          el("button", {
+            type: "button",
+            className: "section-link-btn",
+            text: "Смотреть все " + DATA.series.length + " серий →",
+            onClick: openAllSeries
+          })
+        ]);
+
+    return el("section", { className: "section" + (showAll ? " hero-section" : ""), id: "series-section" }, [
+      el("div", { className: "container" }, [
+        showAll ? el("div", { className: "back-bar" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-secondary btn-sm",
+            onClick: () => openHome()
+          }, [
+            icon("back", 15),
+            el("span", { text: "На главную" })
+          ])
+        ]) : null,
         el("div", { className: "section-head" }, [
-          el("h2", { className: "section-title", text: "Серии и подборки" }),
-          el("p", { className: "section-meta", text: "Архив " + yearSpan + " · " + pluralizeRecords(DATA.sermons.length) })
+          el(showAll ? "h1" : "h2", { className: "section-title", text: showAll ? "Все серии и подборки" : "Избранные серии" }),
+          headRight
         ]),
         grid
+      ])
+    ]);
+  }
+
+  // --- Canonical Bible Books Index View ---
+  function buildBooksIndexView() {
+    const counts = new Map();
+    for (const s of DATA.sermons) {
+      counts.set(s.book, (counts.get(s.book) || 0) + 1);
+    }
+
+    const used = new Set();
+    const otList = OT_BOOKS.filter((b) => counts.has(b));
+    otList.forEach((b) => used.add(b));
+    const ntList = NT_BOOKS.filter((b) => counts.has(b));
+    ntList.forEach((b) => used.add(b));
+    const otherList = Array.from(counts.keys()).filter((b) => !used.has(b)).sort((a, b) => a.localeCompare(b, "ru"));
+
+    const buildGroup = (title, books) => {
+      if (books.length === 0) return null;
+      const grid = el("div", { className: "books-grid" });
+      for (const b of books) {
+        const c = counts.get(b);
+        grid.appendChild(el("button", {
+          type: "button",
+          className: "book-tile",
+          onClick: () => openLibraryFiltered({ filterBook: b })
+        }, [
+          el("span", { className: "book-tile-name", text: b }),
+          el("span", { className: "book-tile-count", text: String(c) })
+        ]));
+      }
+      return el("div", { className: "testament-block" }, [
+        el("h2", { className: "testament-title", text: title }),
+        grid
+      ]);
+    };
+
+    return el("section", { className: "section hero-section", id: "books-section" }, [
+      el("div", { className: "container" }, [
+        el("div", { className: "back-bar" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-secondary btn-sm",
+            onClick: () => openHome()
+          }, [
+            icon("back", 15),
+            el("span", { text: "На главную" })
+          ])
+        ]),
+        el("div", { className: "section-head" }, [
+          el("h1", { className: "section-title", text: "Проповеди по книгам Библии" }),
+          el("p", { className: "section-meta", text: "Выберите книгу — откроются все записи по ней" })
+        ]),
+        buildGroup("Ветхий Завет", otList),
+        buildGroup("Новый Завет", ntList),
+        buildGroup("Тематические и обзорные", otherList)
       ])
     ]);
   }
@@ -625,7 +794,12 @@
 
     const topicsRow = el("div", { className: "sermon-topics" });
     for (const t of sermon.topics) {
-      topicsRow.appendChild(el("span", { className: "topic-tag", text: "#" + t }));
+      topicsRow.appendChild(el("button", {
+        type: "button",
+        className: "topic-tag-btn",
+        text: "#" + t,
+        onClick: () => openLibraryFiltered({ filterTopic: t })
+      }));
     }
     if (savedPos > 15 && savedPos < sermon.durationSec - 15) {
       topicsRow.appendChild(el("span", {
@@ -643,7 +817,12 @@
         el("div", { className: "sermon-meta" }, [
           el("span", { className: "sermon-scripture", text: sermon.scripture }),
           el("span", { text: sermon.dateDisplay }),
-          series ? el("span", { className: "sermon-series-tag", text: series.title }) : null
+          series ? el("button", {
+            type: "button",
+            className: "sermon-series-btn",
+            text: series.title,
+            onClick: () => openSeries(series.id)
+          }) : null
         ]),
         el("button", {
           type: "button",
@@ -667,7 +846,7 @@
   // --- Filtered Library Section ---
   function getFilteredSermons() {
     const q = state.searchQuery.trim().toLowerCase();
-    return DATA.sermons.filter((s) => {
+    const list = DATA.sermons.filter((s) => {
       if (state.filterYear !== "all" && sermonYear(s) !== state.filterYear) return false;
       if (state.filterBook !== "all" && s.book !== state.filterBook) return false;
       if (state.filterSeries !== "all" && s.seriesId !== state.filterSeries) return false;
@@ -678,18 +857,49 @@
       }
       return true;
     });
+    if (state.sortOrder === "oldest") {
+      return list.slice().sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+    }
+    return list;
+  }
+
+  function getPageNumbers(current, total) {
+    if (total <= 7) {
+      const out = [];
+      for (let i = 1; i <= total; i++) out.push(i);
+      return out;
+    }
+    const pages = new Set([1, total, current - 1, current, current + 1]);
+    if (current <= 3) { pages.add(2); pages.add(3); pages.add(4); }
+    if (current >= total - 2) { pages.add(total - 1); pages.add(total - 2); pages.add(total - 3); }
+    const sorted = Array.from(pages).filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i < sorted.length; i++) {
+      if (i > 0 && sorted[i] - sorted[i - 1] > 1) out.push("...");
+      out.push(sorted[i]);
+    }
+    return out;
+  }
+
+  function goToLibraryPage(page) {
+    state.currentPage = page;
+    renderSermonListOnly();
+    const sec = document.getElementById("library-section");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
   }
 
   function renderSermonListOnly() {
     const listWrap = document.getElementById("library-list");
     const countEl = document.getElementById("library-count");
+    const pagWrap = document.getElementById("library-pagination");
     if (!listWrap) return;
     clearNode(listWrap);
+    if (pagWrap) clearNode(pagWrap);
 
     const items = getFilteredSermons();
-    if (countEl) countEl.textContent = "Показано: " + pluralizeRecords(items.length);
-
     if (items.length === 0) {
+      if (countEl) countEl.textContent = "Показано: 0 проповедей";
+      if (pagWrap) pagWrap.hidden = true;
       listWrap.appendChild(el("div", { className: "empty-state" }, [
         el("p", { text: "По этому запросу пока ничего не нашлось." }),
         el("button", {
@@ -702,6 +912,7 @@
             state.filterBook = "all";
             state.filterSeries = "all";
             state.filterTopic = "all";
+            state.currentPage = 1;
             renderMain();
           }
         })
@@ -709,31 +920,109 @@
       return;
     }
 
-    for (const sermon of items) {
+    const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    if (state.currentPage > totalPages) state.currentPage = totalPages;
+    if (state.currentPage < 1) state.currentPage = 1;
+
+    const startIdx = (state.currentPage - 1) * PAGE_SIZE;
+    const endIdx = Math.min(startIdx + PAGE_SIZE, items.length);
+    const pageItems = items.slice(startIdx, endIdx);
+
+    if (countEl) {
+      const genitiveWord = (items.length % 10 === 1 && items.length % 100 !== 11) ? "проповеди" : "проповедей";
+      countEl.textContent = totalPages > 1
+        ? "Показано " + (startIdx + 1) + "–" + endIdx + " из " + items.length + " " + genitiveWord
+        : "Показано: " + pluralizeRecords(items.length);
+    }
+
+    for (const sermon of pageItems) {
       listWrap.appendChild(buildSermonCard(sermon));
+    }
+
+    if (pagWrap) {
+      if (totalPages <= 1) {
+        pagWrap.hidden = true;
+      } else {
+        pagWrap.hidden = false;
+        const nav = el("nav", { className: "pagination-nav", "aria-label": "Страницы проповедей" });
+
+        nav.appendChild(el("button", {
+          type: "button",
+          className: "page-btn page-btn-nav",
+          text: "← Назад",
+          disabled: state.currentPage <= 1 ? "disabled" : false,
+          "aria-label": "Предыдущая страница",
+          onClick: () => { if (state.currentPage > 1) goToLibraryPage(state.currentPage - 1); }
+        }));
+
+        for (const p of getPageNumbers(state.currentPage, totalPages)) {
+          if (p === "...") {
+            nav.appendChild(el("span", { className: "page-ellipsis", text: "…", "aria-hidden": "true" }));
+          } else {
+            const isActive = p === state.currentPage;
+            nav.appendChild(el("button", {
+              type: "button",
+              className: "page-btn",
+              text: String(p),
+              "aria-label": "Страница " + p,
+              "aria-current": isActive ? "page" : false,
+              onClick: () => { if (!isActive) goToLibraryPage(p); }
+            }));
+          }
+        }
+
+        nav.appendChild(el("button", {
+          type: "button",
+          className: "page-btn page-btn-nav",
+          text: "Вперёд →",
+          disabled: state.currentPage >= totalPages ? "disabled" : false,
+          "aria-label": "Следующая страница",
+          onClick: () => { if (state.currentPage < totalPages) goToLibraryPage(state.currentPage + 1); }
+        }));
+
+        pagWrap.appendChild(nav);
+        pagWrap.appendChild(el("div", {
+          className: "pagination-info",
+          text: "Страница " + state.currentPage + " из " + totalPages + " · по " + PAGE_SIZE + " проповедей"
+        }));
+      }
     }
   }
 
   function buildLibrarySection() {
-    const years = Array.from(new Set(DATA.sermons.map(sermonYear))).sort((a, b) => b.localeCompare(a));
-    const books = Array.from(new Set(DATA.sermons.map((s) => s.book)));
+    const yearCounts = new Map();
+    const bookCounts = new Map();
+    const seriesCounts = new Map();
+    const topicCounts = new Map();
 
-    // Pick top 10 most frequent topics so filter bar stays calm on mobile
-    const topicFreq = new Map();
     for (const s of DATA.sermons) {
+      const yr = sermonYear(s);
+      yearCounts.set(yr, (yearCounts.get(yr) || 0) + 1);
+      bookCounts.set(s.book, (bookCounts.get(s.book) || 0) + 1);
+      seriesCounts.set(s.seriesId, (seriesCounts.get(s.seriesId) || 0) + 1);
       for (const t of s.topics) {
-        topicFreq.set(t, (topicFreq.get(t) || 0) + 1);
+        topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
       }
     }
-    const topTopics = Array.from(topicFreq.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
+
+    const years = Array.from(yearCounts.keys()).sort((a, b) => b.localeCompare(a));
+    const canonicalOrder = OT_BOOKS.concat(NT_BOOKS);
+    const books = Array.from(bookCounts.keys()).sort((a, b) => {
+      const ia = canonicalOrder.indexOf(a);
+      const ib = canonicalOrder.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "ru");
+    });
+    const topics = Array.from(topicCounts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru"))
       .map((entry) => entry[0]);
 
     const searchInput = el("input", {
       type: "search",
       className: "search-input",
-      placeholder: "Поиск по названию, теме или отрывку Писания (например, «крест», «Еф. 5», «доверие»)",
+      placeholder: "Поиск по названию, теме или отрывку Писания (например, «крест», «Еф. 5», «Евр. 11»)",
       "aria-label": "Поиск по проповедям",
       value: state.searchQuery
     });
@@ -745,6 +1034,7 @@
       hidden: !state.searchQuery,
       onClick: () => {
         state.searchQuery = "";
+        state.currentPage = 1;
         searchInput.value = "";
         clearBtn.hidden = true;
         renderSermonListOnly();
@@ -754,42 +1044,122 @@
 
     searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
+      state.currentPage = 1;
       clearBtn.hidden = !state.searchQuery;
       renderSermonListOnly();
     });
 
-    const makePillRow = (label, options, activeVal, onSelect) => {
+    const makeYearRow = () => {
       const pills = el("div", { className: "pill-list" });
-      for (const opt of options) {
+      const opts = [{ value: "all", label: "Все годы (" + DATA.sermons.length + ")" }]
+        .concat(years.map((y) => ({ value: y, label: y + " (" + yearCounts.get(y) + ")" })));
+      for (const opt of opts) {
         pills.appendChild(el("button", {
           type: "button",
           className: "pill",
-          "aria-pressed": opt.value === activeVal ? "true" : "false",
+          "aria-pressed": opt.value === state.filterYear ? "true" : "false",
           text: opt.label,
           onClick: () => {
-            onSelect(opt.value);
+            state.filterYear = opt.value;
+            state.currentPage = 1;
             renderMain();
           }
         }));
       }
       return el("div", { className: "filter-row" }, [
-        el("span", { className: "filter-label", text: label }),
+        el("span", { className: "filter-label", text: "Год" }),
         pills
       ]);
     };
 
-    const yearOpts = [{ value: "all", label: "Все годы" }].concat(years.map((y) => ({ value: y, label: y })));
-    const bookOpts = [{ value: "all", label: "Все книги" }].concat(books.map((b) => ({ value: b, label: b })));
-    const seriesOpts = [{ value: "all", label: "Все серии" }].concat(DATA.series.map((s) => ({ value: s.id, label: s.title })));
-    const topicOpts = [{ value: "all", label: "Все темы" }].concat(topTopics.map((t) => ({ value: t, label: t })));
+    const makeSelectField = (id, label, options, currentVal, onChange) => {
+      const sel = el("select", {
+        id: id,
+        className: "filter-select",
+        "aria-label": label
+      });
+      for (const opt of options) {
+        const o = el("option", { value: opt.value, text: opt.label });
+        if (opt.value === currentVal) o.selected = true;
+        sel.appendChild(o);
+      }
+      sel.addEventListener("change", (e) => {
+        onChange(e.target.value);
+        state.currentPage = 1;
+        renderMain();
+      });
+      return el("div", { className: "select-field" }, [
+        el("label", { className: "select-label", for: id, text: label }),
+        sel
+      ]);
+    };
 
-    const filterRows = [];
-    if (years.length > 1) {
-      filterRows.push(makePillRow("Год", yearOpts, state.filterYear, (v) => { state.filterYear = v; }));
+    const bookOpts = [{ value: "all", label: "Все книги" }]
+      .concat(books.map((b) => ({ value: b, label: b + " (" + bookCounts.get(b) + ")" })));
+    const seriesOpts = [{ value: "all", label: "Все серии" }]
+      .concat(DATA.series.map((s) => ({ value: s.id, label: s.title + " (" + (seriesCounts.get(s.id) || 0) + ")" })));
+    const topicOpts = [{ value: "all", label: "Все темы" }]
+      .concat(topics.map((t) => ({ value: t, label: "#" + t + " (" + topicCounts.get(t) + ")" })));
+    const sortOpts = [
+      { value: "newest", label: "Сначала новые" },
+      { value: "oldest", label: "Сначала ранние" }
+    ];
+
+    const selectGrid = el("div", { className: "select-grid" }, [
+      makeSelectField("flt-book", "Книга Библии", bookOpts, state.filterBook, (v) => { state.filterBook = v; }),
+      makeSelectField("flt-series", "Серия", seriesOpts, state.filterSeries, (v) => { state.filterSeries = v; }),
+      makeSelectField("flt-topic", "Тема", topicOpts, state.filterTopic, (v) => { state.filterTopic = v; }),
+      makeSelectField("flt-sort", "Порядок", sortOpts, state.sortOrder, (v) => { state.sortOrder = v; })
+    ]);
+
+    const activeChips = [];
+    if (state.filterYear !== "all") {
+      activeChips.push({ label: "Год: " + state.filterYear, clear: () => { state.filterYear = "all"; } });
     }
-    filterRows.push(makePillRow("Книга", bookOpts, state.filterBook, (v) => { state.filterBook = v; }));
-    filterRows.push(makePillRow("Серия", seriesOpts, state.filterSeries, (v) => { state.filterSeries = v; }));
-    filterRows.push(makePillRow("Тема", topicOpts, state.filterTopic, (v) => { state.filterTopic = v; }));
+    if (state.filterBook !== "all") {
+      activeChips.push({ label: "Книга: " + state.filterBook, clear: () => { state.filterBook = "all"; } });
+    }
+    if (state.filterSeries !== "all") {
+      const s = getSeriesById(state.filterSeries);
+      activeChips.push({ label: "Серия: " + (s ? s.title : state.filterSeries), clear: () => { state.filterSeries = "all"; } });
+    }
+    if (state.filterTopic !== "all") {
+      activeChips.push({ label: "Тема: #" + state.filterTopic, clear: () => { state.filterTopic = "all"; } });
+    }
+
+    let activeBar = null;
+    if (activeChips.length > 0) {
+      const chipNodes = activeChips.map((c) => el("button", {
+        type: "button",
+        className: "active-chip",
+        text: c.label + " ×",
+        onClick: () => {
+          c.clear();
+          state.currentPage = 1;
+          renderMain();
+        }
+      }));
+      chipNodes.push(el("button", {
+        type: "button",
+        className: "reset-filters-link",
+        text: "Сбросить всё",
+        onClick: () => {
+          state.searchQuery = "";
+          state.filterYear = "all";
+          state.filterBook = "all";
+          state.filterSeries = "all";
+          state.filterTopic = "all";
+          state.currentPage = 1;
+          renderMain();
+        }
+      }));
+      activeBar = el("div", { className: "active-filters-bar" }, chipNodes);
+    }
+
+    const filterGroups = [];
+    if (years.length > 1) filterGroups.push(makeYearRow());
+    filterGroups.push(selectGrid);
+    if (activeBar) filterGroups.push(activeBar);
 
     const filterPanel = el("div", { className: "filter-panel" }, [
       el("div", { className: "search-row" }, [
@@ -797,10 +1167,11 @@
         searchInput,
         clearBtn
       ]),
-      el("div", { className: "filter-groups" }, filterRows)
+      el("div", { className: "filter-groups" }, filterGroups)
     ]);
 
     const listWrap = el("div", { className: "sermon-list", id: "library-list" });
+    const pagWrap = el("div", { className: "pagination-bar", id: "library-pagination", hidden: true });
     const libHeading = years.length > 1 ? "Все проповеди" : "Все проповеди " + years[0] + " года";
 
     const section = el("section", { className: "section", id: "library-section" }, [
@@ -810,7 +1181,8 @@
           el("p", { className: "section-meta", id: "library-count", text: "" })
         ]),
         filterPanel,
-        listWrap
+        listWrap,
+        pagWrap
       ])
     ]);
 
@@ -1316,9 +1688,14 @@
 
     if (state.view === "series" && state.activeSeriesId) {
       main.appendChild(buildSeriesDetailView());
+    } else if (state.view === "series-all") {
+      main.appendChild(buildSeriesSection(true));
+    } else if (state.view === "books") {
+      main.appendChild(buildBooksIndexView());
     } else {
       main.appendChild(buildHeroSection());
-      main.appendChild(buildSeriesSection());
+      main.appendChild(buildBrowseStrip());
+      main.appendChild(buildSeriesSection(false));
       main.appendChild(buildLibrarySection());
     }
   }
@@ -1342,6 +1719,8 @@
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-nav");
         if (target === "home") openHome();
+        else if (target === "series-all") openAllSeries();
+        else if (target === "books") openBooksIndex();
         else openHome(target);
       });
     });
