@@ -1,0 +1,1011 @@
+/* ==========================================================================
+   Квинтэссенция Слова — Аудиобиблиотека проповедей (DOM API, без innerHTML)
+   Реальное потоковое воспроизведение MP3 (GitHub Releases) + запоминание позиции
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const DATA = window.SERMON_SITE_DATA;
+  if (!DATA) return;
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === undefined || v === null || v === false) continue;
+        if (k === "className") {
+          node.className = v;
+        } else if (k === "text") {
+          node.textContent = v;
+        } else if (k.startsWith("on") && typeof v === "function") {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, String(v));
+        }
+      }
+    }
+    if (children) {
+      const list = Array.isArray(children) ? children : [children];
+      for (const child of list) {
+        if (child === null || child === undefined || child === false) continue;
+        node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+      }
+    }
+    return node;
+  }
+
+  function icon(name, size) {
+    const s = size || 18;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", String(s));
+    svg.setAttribute("height", String(s));
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const addPath = (d, fill) => {
+      const p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      if (fill) p.setAttribute("fill", fill);
+      svg.appendChild(p);
+    };
+
+    const addCircle = (cx, cy, r) => {
+      const c = document.createElementNS(SVG_NS, "circle");
+      c.setAttribute("cx", String(cx));
+      c.setAttribute("cy", String(cy));
+      c.setAttribute("r", String(r));
+      svg.appendChild(c);
+    };
+
+    switch (name) {
+      case "play":
+        addPath("M7 4.8L19.5 12L7 19.2V4.8Z", "currentColor");
+        break;
+      case "pause":
+        addPath("M6 5h4v14H6zM14 5h4v14h-4z", "currentColor");
+        break;
+      case "download":
+        addPath("M12 3v12");
+        addPath("M7 10l5 5 5-5");
+        addPath("M5 20h14");
+        break;
+      case "search":
+        addCircle(11, 11, 7);
+        addPath("M20 20l-3.8-3.8");
+        break;
+      case "clock":
+        addCircle(12, 12, 9);
+        addPath("M12 7v5l3 2");
+        break;
+      case "back":
+        addPath("M19 12H5");
+        addPath("M12 19l-7-7 7-7");
+        break;
+      case "close":
+        addPath("M18 6L6 18");
+        addPath("M6 6l12 12");
+        break;
+      case "share":
+        addPath("M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7");
+        addPath("M16 6l-4-4-4 4");
+        addPath("M12 2v13");
+        break;
+    }
+    return svg;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function formatTime(sec) {
+    const safe = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(safe / 3600);
+    const m = Math.floor((safe % 3600) / 60);
+    const s = safe % 60;
+    const mm = h > 0 && m < 10 ? "0" + m : String(m);
+    const ss = s < 10 ? "0" + s : String(s);
+    return h > 0 ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+  }
+
+  function storageGet(key, fallback) {
+    try {
+      const val = window.localStorage.getItem(key);
+      return val !== null ? val : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function storageSet(key, val) {
+    try {
+      window.localStorage.setItem(key, String(val));
+    } catch (_) {}
+  }
+
+  function getSavedPos(sermonId) {
+    const raw = Number(storageGet("sermon_pos_" + sermonId, "0"));
+    return Number.isFinite(raw) && raw > 0 ? raw : 0;
+  }
+
+  function savePos(sermonId, sec) {
+    storageSet("sermon_pos_" + sermonId, Math.floor(sec));
+  }
+
+  function getSeriesById(id) {
+    return DATA.series.find((s) => s.id === id) || null;
+  }
+
+  function getSermonById(id) {
+    return DATA.sermons.find((s) => s.id === id) || null;
+  }
+
+  function coverUrl(key) {
+    return DATA.covers[key] || DATA.covers.home;
+  }
+
+  function sermonAudioUrl(sermon) {
+    if (sermon.audioUrl) return sermon.audioUrl;
+    if (DATA.audioBaseUrl) return DATA.audioBaseUrl + sermon.id + ".mp3";
+    return "";
+  }
+
+  function pluralizeRecords(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return n + " проповедь";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + " проповеди";
+    return n + " проповедей";
+  }
+
+  // --- App State ---
+  const state = {
+    view: "home",
+    activeSeriesId: null,
+    searchQuery: "",
+    filterBook: "all",
+    filterSeries: "all",
+    filterTopic: "all",
+
+    currentSermonId: null,
+    isPlaying: false,
+    isBuffering: false,
+    currentTime: 0,
+    duration: 0,
+    playbackRate: 1
+  };
+
+  // --- Real HTML5 Audio Engine ---
+  const audioEl = new Audio();
+  audioEl.preload = "metadata";
+
+  let pendingSeekSec = null;
+
+  function playSermon(sermonId) {
+    const sermon = getSermonById(sermonId);
+    if (!sermon) return;
+
+    const url = sermonAudioUrl(sermon);
+    if (!url) {
+      showToast("Аудиофайл для этой проповеди скоро будет подключён.");
+      return;
+    }
+
+    const isSame = state.currentSermonId === sermon.id;
+    if (isSame && state.isPlaying) {
+      pausePlayback();
+      return;
+    }
+
+    if (!isSame) {
+      if (!audioEl.paused) audioEl.pause();
+      state.currentSermonId = sermon.id;
+      state.duration = sermon.durationSec;
+      const saved = getSavedPos(sermon.id);
+      const startPos = saved > 5 && saved < sermon.durationSec - 15 ? saved : 0;
+      state.currentTime = startPos;
+      pendingSeekSec = startPos > 0 ? startPos : null;
+
+      audioEl.src = url;
+      audioEl.playbackRate = state.playbackRate;
+      state.isBuffering = true;
+    }
+
+    state.isPlaying = true;
+    renderPlayer();
+    refreshPlayingStates();
+
+    const p = audioEl.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        state.isPlaying = false;
+        state.isBuffering = false;
+        renderPlayer();
+        refreshPlayingStates();
+        showToast("Не удалось запустить воспроизведение. Попробуйте ещё раз или скачайте MP3.");
+      });
+    }
+  }
+
+  function pausePlayback() {
+    state.isPlaying = false;
+    state.isBuffering = false;
+    if (!audioEl.paused) audioEl.pause();
+    if (state.currentSermonId) savePos(state.currentSermonId, state.currentTime);
+    renderPlayer();
+    refreshPlayingStates();
+  }
+
+  function seekTo(sec) {
+    const clamped = Math.max(0, Math.min(state.duration || 0, sec));
+    state.currentTime = clamped;
+    if (audioEl.readyState >= 1) {
+      audioEl.currentTime = clamped;
+    } else {
+      pendingSeekSec = clamped;
+    }
+    if (state.currentSermonId) savePos(state.currentSermonId, clamped);
+    updatePlayerTimeUI();
+  }
+
+  function cycleSpeed() {
+    const speeds = [1, 1.25, 1.5];
+    const idx = speeds.indexOf(state.playbackRate);
+    state.playbackRate = speeds[(idx + 1) % speeds.length];
+    audioEl.playbackRate = state.playbackRate;
+    renderPlayer();
+  }
+
+  audioEl.addEventListener("loadedmetadata", () => {
+    if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      state.duration = audioEl.duration;
+    }
+    if (pendingSeekSec !== null && pendingSeekSec < state.duration - 5) {
+      audioEl.currentTime = pendingSeekSec;
+      pendingSeekSec = null;
+    }
+    audioEl.playbackRate = state.playbackRate;
+    updatePlayerTimeUI();
+  });
+
+  audioEl.addEventListener("playing", () => {
+    state.isBuffering = false;
+    state.isPlaying = true;
+    renderPlayer();
+    refreshPlayingStates();
+  });
+
+  audioEl.addEventListener("waiting", () => {
+    state.isBuffering = true;
+    renderPlayer();
+  });
+
+  audioEl.addEventListener("timeupdate", () => {
+    if (!state.currentSermonId) return;
+    state.currentTime = audioEl.currentTime;
+    if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      state.duration = audioEl.duration;
+    }
+    savePos(state.currentSermonId, state.currentTime);
+    updatePlayerTimeUI();
+  });
+
+  audioEl.addEventListener("ended", () => {
+    if (state.currentSermonId) savePos(state.currentSermonId, 0);
+    pausePlayback();
+  });
+
+  audioEl.addEventListener("error", () => {
+    state.isPlaying = false;
+    state.isBuffering = false;
+    renderPlayer();
+    refreshPlayingStates();
+    showToast("Ошибка загрузки аудио. Проверьте интернет или нажмите «Скачать MP3».");
+  });
+
+  // --- Toast ---
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3600);
+  }
+
+  function makeDownloadLink(sermon, className, compact) {
+    const url = sermonAudioUrl(sermon);
+    const label = compact ? "" : ("Скачать MP3" + (sermon.sizeMb ? " · " + sermon.sizeMb + " МБ" : ""));
+    return el("a", {
+      href: url || "#download",
+      className: className,
+      target: "_blank",
+      rel: "noopener",
+      "aria-label": "Скачать MP3: " + sermon.title
+    }, [
+      icon("download", compact ? 15 : 14),
+      label ? el("span", { text: label }) : null
+    ]);
+  }
+
+  function handleShare(sermon) {
+    const hashUrl = window.location.href.split("#")[0] + "#sermon/" + sermon.id;
+    const text = sermon.title + " (" + sermon.scripture + ")";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " — " + hashUrl).then(() => {
+        showToast("Ссылка на проповедь скопирована.");
+      }).catch(() => {
+        showToast("Ссылка готова: " + text);
+      });
+    } else {
+      showToast("Ссылка готова: " + text);
+    }
+  }
+
+  // --- Navigation ---
+  function setNavActive(target) {
+    document.querySelectorAll("[data-nav]").forEach((b) => {
+      if (b.getAttribute("data-nav") === target) {
+        b.setAttribute("aria-current", "page");
+      } else {
+        b.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function openHome(scrollTargetId) {
+    state.view = "home";
+    state.activeSeriesId = null;
+    renderMain();
+    setNavActive(scrollTargetId || "home");
+    if (scrollTargetId) {
+      const sec = document.getElementById(scrollTargetId);
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function openSeries(seriesId) {
+    state.view = "series";
+    state.activeSeriesId = seriesId;
+    renderMain();
+    setNavActive("series-section");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // --- Hero Section ---
+  function buildHeroSection() {
+    const latest = DATA.sermons[0];
+    const isPlayingLatest = state.currentSermonId === latest.id && state.isPlaying;
+
+    const playBtn = el("button", {
+      type: "button",
+      className: "btn btn-gold",
+      "data-play-btn": latest.id,
+      onClick: () => playSermon(latest.id)
+    }, [
+      icon(isPlayingLatest ? "pause" : "play", 16),
+      el("span", { text: isPlayingLatest ? "Пауза" : "Слушать · " + latest.durationDisplay })
+    ]);
+
+    const dlBtn = makeDownloadLink(latest, "btn btn-ghost-dark", false);
+
+    const detailBtn = el("button", {
+      type: "button",
+      className: "btn btn-ghost-dark",
+      onClick: () => openSermonDialog(latest.id)
+    }, [el("span", { text: "Подробнее" })]);
+
+    return el("section", { className: "section hero-section", id: "home-hero", "aria-label": "Свежая проповедь" }, [
+      el("div", { className: "container" }, [
+        el("article", { className: "hero-card" }, [
+          el("div", { className: "hero-media" }, [
+            el("img", {
+              src: coverUrl(latest.coverKey),
+              alt: "Обложка проповеди «" + latest.title + "»"
+            }),
+            el("div", { className: "hero-scrim", "aria-hidden": "true" })
+          ]),
+          el("div", { className: "hero-content" }, [
+            el("div", { className: "hero-kicker" }, [
+              el("span", { className: "hero-kicker-dot", "aria-hidden": "true" }),
+              el("span", { text: "Свежая проповедь" })
+            ]),
+            el("h1", { className: "hero-title", text: latest.title }),
+            el("p", { className: "hero-scripture" }, [
+              el("span", { text: latest.scripture }),
+              el("span", { className: "hero-date", text: "· " + latest.dateDisplay })
+            ]),
+            el("p", { className: "hero-summary", text: latest.summary }),
+            el("div", { className: "hero-actions" }, [playBtn, dlBtn, detailBtn])
+          ])
+        ])
+      ])
+    ]);
+  }
+
+  // --- Series Grid ---
+  function buildSeriesSection() {
+    const grid = el("div", { className: "series-grid" });
+
+    for (const s of DATA.series) {
+      const count = DATA.sermons.filter((item) => item.seriesId === s.id).length;
+      const card = el("button", {
+        type: "button",
+        className: "series-card",
+        onClick: () => openSeries(s.id)
+      }, [
+        el("div", { className: "series-media" }, [
+          el("img", {
+            src: coverUrl(s.coverKey),
+            alt: "Обложка серии «" + s.title + "»",
+            loading: "lazy"
+          }),
+          el("div", { className: "series-scrim", "aria-hidden": "true" })
+        ]),
+        el("div", { className: "series-overlay" }, [
+          el("span", { className: "series-badge", text: s.badge }),
+          el("h3", { className: "series-title", text: s.title }),
+          el("p", { className: "series-sub", text: s.description }),
+          el("span", { className: "series-count", text: pluralizeRecords(count) + " →" })
+        ])
+      ]);
+      grid.appendChild(card);
+    }
+
+    return el("section", { className: "section", id: "series-section" }, [
+      el("div", { className: "container" }, [
+        el("div", { className: "section-head" }, [
+          el("h2", { className: "section-title", text: "Серии и подборки" }),
+          el("p", { className: "section-meta", text: "Архив 2026 года · " + pluralizeRecords(DATA.sermons.length) })
+        ]),
+        grid
+      ])
+    ]);
+  }
+
+  // --- Sermon Card with Individual 16:9 Studio Thumbnail ---
+  function buildSermonCard(sermon) {
+    const series = getSeriesById(sermon.seriesId);
+    const isPlaying = state.currentSermonId === sermon.id && state.isPlaying;
+    const isCurrent = state.currentSermonId === sermon.id;
+    const savedPos = getSavedPos(sermon.id);
+
+    const thumbBtn = el("button", {
+      type: "button",
+      className: "sermon-thumb-btn",
+      "aria-label": (isPlaying ? "Пауза: " : "Слушать: ") + sermon.title,
+      onClick: () => playSermon(sermon.id)
+    }, [
+      el("img", {
+        src: coverUrl(sermon.coverKey),
+        alt: "Обложка проповеди «" + sermon.title + "»",
+        loading: "lazy"
+      }),
+      el("span", { className: "sermon-thumb-scrim" }, [
+        el("span", { className: "play-circle", "data-card-play": sermon.id }, [
+          icon(isPlaying ? "pause" : "play", 18)
+        ])
+      ]),
+      el("span", { className: "sermon-thumb-dur", text: sermon.durationDisplay })
+    ]);
+
+    const topicsRow = el("div", { className: "sermon-topics" });
+    for (const t of sermon.topics) {
+      topicsRow.appendChild(el("span", { className: "topic-tag", text: "#" + t }));
+    }
+    if (savedPos > 15 && savedPos < sermon.durationSec - 15) {
+      topicsRow.appendChild(el("span", {
+        className: "resume-badge",
+        text: "Продолжить с " + formatTime(savedPos)
+      }));
+    }
+
+    return el("article", {
+      className: "sermon-card" + (isCurrent ? " is-playing" : ""),
+      "data-sermon-card": sermon.id
+    }, [
+      thumbBtn,
+      el("div", { className: "sermon-body" }, [
+        el("div", { className: "sermon-meta" }, [
+          el("span", { className: "sermon-scripture", text: sermon.scripture }),
+          el("span", { text: sermon.dateDisplay }),
+          series ? el("span", { className: "sermon-series-tag", text: series.title }) : null
+        ]),
+        el("button", {
+          type: "button",
+          className: "sermon-title-btn",
+          text: sermon.title,
+          onClick: () => openSermonDialog(sermon.id)
+        }),
+        el("p", { className: "sermon-summary", text: sermon.summary }),
+        topicsRow
+      ]),
+      el("div", { className: "sermon-actions-col" }, [
+        el("span", { className: "duration-label" }, [
+          icon("clock", 14),
+          el("span", { text: sermon.durationDisplay + (sermon.sizeMb ? " · " + sermon.sizeMb + " МБ" : "") })
+        ]),
+        makeDownloadLink(sermon, "btn btn-secondary btn-sm", false)
+      ])
+    ]);
+  }
+
+  // --- Filtered Library Section ---
+  function getFilteredSermons() {
+    const q = state.searchQuery.trim().toLowerCase();
+    return DATA.sermons.filter((s) => {
+      if (state.filterBook !== "all" && s.book !== state.filterBook) return false;
+      if (state.filterSeries !== "all" && s.seriesId !== state.filterSeries) return false;
+      if (state.filterTopic !== "all" && !s.topics.includes(state.filterTopic)) return false;
+      if (q) {
+        const hay = [s.title, s.scripture, s.book, s.summary, s.topics.join(" ")].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderSermonListOnly() {
+    const listWrap = document.getElementById("library-list");
+    const countEl = document.getElementById("library-count");
+    if (!listWrap) return;
+    clearNode(listWrap);
+
+    const items = getFilteredSermons();
+    if (countEl) countEl.textContent = "Показано: " + pluralizeRecords(items.length);
+
+    if (items.length === 0) {
+      listWrap.appendChild(el("div", { className: "empty-state" }, [
+        el("p", { text: "По этому запросу пока ничего не нашлось." }),
+        el("button", {
+          type: "button",
+          className: "btn btn-secondary btn-sm",
+          text: "Сбросить фильтры",
+          onClick: () => {
+            state.searchQuery = "";
+            state.filterBook = "all";
+            state.filterSeries = "all";
+            state.filterTopic = "all";
+            renderMain();
+          }
+        })
+      ]));
+      return;
+    }
+
+    for (const sermon of items) {
+      listWrap.appendChild(buildSermonCard(sermon));
+    }
+  }
+
+  function buildLibrarySection() {
+    const books = Array.from(new Set(DATA.sermons.map((s) => s.book)));
+
+    // Pick top 10 most frequent topics so filter bar stays calm on mobile
+    const topicFreq = new Map();
+    for (const s of DATA.sermons) {
+      for (const t of s.topics) {
+        topicFreq.set(t, (topicFreq.get(t) || 0) + 1);
+      }
+    }
+    const topTopics = Array.from(topicFreq.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map((entry) => entry[0]);
+
+    const searchInput = el("input", {
+      type: "search",
+      className: "search-input",
+      placeholder: "Поиск по названию, теме или отрывку Писания (например, «крест», «Еф. 5», «доверие»)",
+      "aria-label": "Поиск по проповедям",
+      value: state.searchQuery
+    });
+
+    const clearBtn = el("button", {
+      type: "button",
+      className: "search-clear",
+      "aria-label": "Очистить поиск",
+      hidden: !state.searchQuery,
+      onClick: () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearBtn.hidden = true;
+        renderSermonListOnly();
+        searchInput.focus();
+      }
+    }, [icon("close", 16)]);
+
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      clearBtn.hidden = !state.searchQuery;
+      renderSermonListOnly();
+    });
+
+    const makePillRow = (label, options, activeVal, onSelect) => {
+      const pills = el("div", { className: "pill-list" });
+      for (const opt of options) {
+        pills.appendChild(el("button", {
+          type: "button",
+          className: "pill",
+          "aria-pressed": opt.value === activeVal ? "true" : "false",
+          text: opt.label,
+          onClick: () => {
+            onSelect(opt.value);
+            renderMain();
+          }
+        }));
+      }
+      return el("div", { className: "filter-row" }, [
+        el("span", { className: "filter-label", text: label }),
+        pills
+      ]);
+    };
+
+    const bookOpts = [{ value: "all", label: "Все книги" }].concat(books.map((b) => ({ value: b, label: b })));
+    const seriesOpts = [{ value: "all", label: "Все серии" }].concat(DATA.series.map((s) => ({ value: s.id, label: s.title })));
+    const topicOpts = [{ value: "all", label: "Все темы" }].concat(topTopics.map((t) => ({ value: t, label: t })));
+
+    const filterPanel = el("div", { className: "filter-panel" }, [
+      el("div", { className: "search-row" }, [
+        el("span", { className: "search-icon" }, [icon("search", 18)]),
+        searchInput,
+        clearBtn
+      ]),
+      el("div", { className: "filter-groups" }, [
+        makePillRow("Книга", bookOpts, state.filterBook, (v) => { state.filterBook = v; }),
+        makePillRow("Серия", seriesOpts, state.filterSeries, (v) => { state.filterSeries = v; }),
+        makePillRow("Тема", topicOpts, state.filterTopic, (v) => { state.filterTopic = v; })
+      ])
+    ]);
+
+    const listWrap = el("div", { className: "sermon-list", id: "library-list" });
+
+    const section = el("section", { className: "section", id: "library-section" }, [
+      el("div", { className: "container" }, [
+        el("div", { className: "section-head" }, [
+          el("h2", { className: "section-title", text: "Все проповеди 2026 года" }),
+          el("p", { className: "section-meta", id: "library-count", text: "" })
+        ]),
+        filterPanel,
+        listWrap
+      ])
+    ]);
+
+    setTimeout(renderSermonListOnly, 0);
+    return section;
+  }
+
+  // --- Series Detail View ---
+  function buildSeriesDetailView() {
+    const series = getSeriesById(state.activeSeriesId);
+    if (!series) {
+      openHome();
+      return el("div");
+    }
+
+    const items = DATA.sermons
+      .filter((s) => s.seriesId === series.id)
+      .slice()
+      .sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+
+    const listWrap = el("div", { className: "sermon-list" });
+    for (const sermon of items) {
+      listWrap.appendChild(buildSermonCard(sermon));
+    }
+
+    return el("section", { className: "section hero-section" }, [
+      el("div", { className: "container" }, [
+        el("div", { className: "back-bar" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-secondary btn-sm",
+            onClick: () => openHome()
+          }, [
+            icon("back", 15),
+            el("span", { text: "Ко всем сериям и проповедям" })
+          ])
+        ]),
+        el("article", { className: "series-detail-hero" }, [
+          el("div", { className: "hero-media" }, [
+            el("img", {
+              src: coverUrl(series.coverKey),
+              alt: "Обложка серии «" + series.title + "»"
+            }),
+            el("div", { className: "hero-scrim", "aria-hidden": "true" })
+          ]),
+          el("div", { className: "hero-content" }, [
+            el("div", { className: "hero-kicker" }, [
+              el("span", { className: "hero-kicker-dot", "aria-hidden": "true" }),
+              el("span", { text: series.badge })
+            ]),
+            el("h1", { className: "hero-title", text: series.title }),
+            el("p", { className: "hero-summary", text: series.description }),
+            el("div", { className: "hero-actions" }, [
+              el("button", {
+                type: "button",
+                className: "btn btn-gold",
+                onClick: () => { if (items[0]) playSermon(items[0].id); }
+              }, [
+                icon("play", 16),
+                el("span", { text: "Начать с первой проповеди" })
+              ])
+            ])
+          ])
+        ]),
+        el("div", { className: "section-head" }, [
+          el("h2", { className: "section-title", text: "Проповеди серии (по порядку)" }),
+          el("p", { className: "section-meta", text: pluralizeRecords(items.length) })
+        ]),
+        listWrap
+      ])
+    ]);
+  }
+
+  // --- Sermon Detail Modal (<dialog>) ---
+  function openSermonDialog(sermonId) {
+    const sermon = getSermonById(sermonId);
+    const dialog = document.getElementById("sermon-dialog");
+    if (!sermon || !dialog) return;
+
+    const series = getSeriesById(sermon.seriesId);
+    const isPlaying = state.currentSermonId === sermon.id && state.isPlaying;
+
+    clearNode(dialog);
+    const content = el("div", { className: "dialog-scroll" }, [
+      el("div", { className: "dialog-cover" }, [
+        el("img", {
+          src: coverUrl(sermon.coverKey),
+          alt: "Обложка проповеди «" + sermon.title + "»"
+        }),
+        el("button", {
+          type: "button",
+          className: "dialog-close",
+          "aria-label": "Закрыть окно",
+          onClick: () => dialog.close()
+        }, [icon("close", 18)])
+      ]),
+      el("div", { className: "dialog-body" }, [
+        el("div", { className: "dialog-meta" }, [
+          el("span", { className: "sermon-scripture", text: sermon.scripture }),
+          el("span", { text: sermon.dateDisplay }),
+          el("span", { text: sermon.durationDisplay + (sermon.sizeMb ? " · " + sermon.sizeMb + " МБ" : "") }),
+          series ? el("span", { className: "sermon-series-tag", text: series.title }) : null
+        ]),
+        el("h2", { className: "dialog-title", text: sermon.title }),
+        el("p", { className: "dialog-summary", text: sermon.summary }),
+        el("div", { className: "sermon-topics", style: "margin-bottom: 18px;" },
+          sermon.topics.map((t) => el("span", { className: "topic-tag", text: "#" + t }))
+        ),
+        el("div", { className: "dialog-actions" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-primary",
+            onClick: () => {
+              playSermon(sermon.id);
+              openSermonDialog(sermon.id);
+            }
+          }, [
+            icon(isPlaying ? "pause" : "play", 16),
+            el("span", { text: isPlaying ? "Пауза" : "Слушать проповедь" })
+          ]),
+          makeDownloadLink(sermon, "btn btn-secondary", false),
+          el("button", {
+            type: "button",
+            className: "btn btn-secondary",
+            onClick: () => handleShare(sermon)
+          }, [
+            icon("share", 16),
+            el("span", { text: "Поделиться" })
+          ])
+        ])
+      ])
+    ]);
+
+    dialog.appendChild(content);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  // --- Sticky Bottom Audio Player ---
+  function updatePlayerTimeUI() {
+    const curEl = document.getElementById("player-cur");
+    const durEl = document.getElementById("player-dur");
+    const slider = document.getElementById("player-seek");
+    if (curEl) curEl.textContent = formatTime(state.currentTime);
+    if (durEl) durEl.textContent = formatTime(state.duration);
+    if (slider) {
+      slider.max = String(Math.max(1, Math.floor(state.duration)));
+      slider.value = String(Math.floor(state.currentTime));
+    }
+  }
+
+  function renderPlayer() {
+    const dock = document.getElementById("player-dock");
+    if (!dock) return;
+
+    const sermon = getSermonById(state.currentSermonId);
+    if (!sermon) {
+      dock.hidden = true;
+      return;
+    }
+
+    dock.hidden = false;
+    clearNode(dock);
+
+    const slider = el("input", {
+      type: "range",
+      id: "player-seek",
+      className: "seek-slider",
+      min: "0",
+      max: String(Math.max(1, Math.floor(state.duration))),
+      value: String(Math.floor(state.currentTime)),
+      "aria-label": "Перемотка проповеди"
+    });
+    slider.addEventListener("input", (e) => seekTo(Number(e.target.value)));
+
+    const inner = el("div", { className: "player-inner" }, [
+      el("div", { className: "player-info" }, [
+        el("div", { className: "player-title", text: sermon.title }),
+        el("div", { className: "player-sub", text: sermon.scripture + " · " + sermon.dateDisplay }),
+        state.isBuffering ? el("div", { className: "player-demo-note", text: "Загрузка аудио…" }) : null
+      ]),
+      el("div", { className: "player-controls" }, [
+        el("div", { className: "player-buttons" }, [
+          el("button", {
+            type: "button",
+            className: "p-btn",
+            text: "−15с",
+            "aria-label": "Назад на 15 секунд",
+            onClick: () => seekTo(state.currentTime - 15)
+          }),
+          el("button", {
+            type: "button",
+            className: "p-btn p-play",
+            "aria-label": state.isPlaying ? "Пауза" : "Воспроизвести",
+            onClick: () => (state.isPlaying ? pausePlayback() : playSermon(sermon.id))
+          }, [icon(state.isPlaying ? "pause" : "play", 18)]),
+          el("button", {
+            type: "button",
+            className: "p-btn",
+            text: "+30с",
+            "aria-label": "Вперёд на 30 секунд",
+            onClick: () => seekTo(state.currentTime + 30)
+          })
+        ]),
+        el("div", { className: "player-progress" }, [
+          el("span", { className: "time-code", id: "player-cur", text: formatTime(state.currentTime) }),
+          slider,
+          el("span", { className: "time-code", id: "player-dur", text: formatTime(state.duration) })
+        ])
+      ]),
+      el("div", { className: "player-extra" }, [
+        el("button", {
+          type: "button",
+          className: "p-btn",
+          "aria-label": "Скорость воспроизведения",
+          text: state.playbackRate + "×",
+          onClick: cycleSpeed
+        }),
+        makeDownloadLink(sermon, "p-btn", true),
+        el("button", {
+          type: "button",
+          className: "p-btn",
+          "aria-label": "Закрыть плеер",
+          onClick: () => {
+            if (!audioEl.paused) audioEl.pause();
+            state.isPlaying = false;
+            state.currentSermonId = null;
+            renderPlayer();
+            refreshPlayingStates();
+          }
+        }, [icon("close", 15)])
+      ])
+    ]);
+
+    dock.appendChild(inner);
+  }
+
+  function refreshPlayingStates() {
+    document.querySelectorAll("[data-sermon-card]").forEach((card) => {
+      const id = card.getAttribute("data-sermon-card");
+      card.classList.toggle("is-playing", id === state.currentSermonId);
+    });
+
+    document.querySelectorAll("[data-card-play]").forEach((badge) => {
+      const id = badge.getAttribute("data-card-play");
+      const active = id === state.currentSermonId && state.isPlaying;
+      clearNode(badge);
+      badge.appendChild(icon(active ? "pause" : "play", 18));
+    });
+
+    document.querySelectorAll("[data-play-btn]").forEach((btn) => {
+      const id = btn.getAttribute("data-play-btn");
+      const sermon = getSermonById(id);
+      if (!sermon) return;
+      const active = id === state.currentSermonId && state.isPlaying;
+      clearNode(btn);
+      btn.appendChild(icon(active ? "pause" : "play", 16));
+      btn.appendChild(el("span", { text: active ? "Пауза" : "Слушать · " + sermon.durationDisplay }));
+    });
+  }
+
+  // --- Main Render ---
+  function renderMain() {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    clearNode(main);
+
+    if (state.view === "series" && state.activeSeriesId) {
+      main.appendChild(buildSeriesDetailView());
+    } else {
+      main.appendChild(buildHeroSection());
+      main.appendChild(buildSeriesSection());
+      main.appendChild(buildLibrarySection());
+    }
+  }
+
+  // --- Init ---
+  function init() {
+    if (DATA.site) {
+      const t = document.getElementById("brand-title");
+      const s = document.getElementById("brand-sub");
+      const f = document.getElementById("footer-brand");
+      if (t) t.textContent = DATA.site.title;
+      if (s) s.textContent = DATA.site.subtitle;
+      if (f) f.textContent = DATA.site.title + " · " + DATA.site.subtitle;
+      document.title = DATA.site.title + " — " + DATA.site.subtitle;
+    }
+
+    renderMain();
+    renderPlayer();
+
+    document.querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-nav");
+        if (target === "home") openHome();
+        else openHome(target);
+      });
+    });
+
+    const brand = document.getElementById("brand-link");
+    if (brand) {
+      brand.addEventListener("click", (e) => {
+        e.preventDefault();
+        openHome();
+      });
+    }
+
+    const dialog = document.getElementById("sermon-dialog");
+    if (dialog) {
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+
+    if (window.location.hash.startsWith("#series/")) {
+      const sid = window.location.hash.slice(8);
+      if (getSeriesById(sid)) openSeries(sid);
+    } else if (window.location.hash.startsWith("#sermon/")) {
+      const id = window.location.hash.slice(8);
+      if (getSermonById(id)) openSermonDialog(id);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

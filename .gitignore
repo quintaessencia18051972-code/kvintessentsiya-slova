@@ -1,0 +1,4 @@
+.env
+audio_release_*/
+*.DS_Store
+__pycache__/

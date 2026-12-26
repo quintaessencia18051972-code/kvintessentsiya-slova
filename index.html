@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Квинтэссенция Слова — Аудиобиблиотека проповедей</title>
+  <meta name="description" content="Квинтэссенция Слова — спокойная аудиобиблиотека проповедей: серии по книгам Библии, Вечеря Господня, праздники, удобное прослушивание и скачивание MP3." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Квинтэссенция Слова — Аудиобиблиотека проповедей" />
+  <meta property="og:description" content="Серии по книгам Библии, Вечеря Господня и праздничные проповеди. Удобно слушать с телефона и скачивать в MP3." />
+  <meta property="og:image" content="assets/covers/home.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F4ECD8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div id="preview-bar" class="preview-bar" hidden></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" id="brand-link" class="brand">
+        <span id="brand-title" class="brand-title">Квинтэссенция Слова</span>
+        <span id="brand-sub" class="brand-sub">Аудиобиблиотека проповедей</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button type="button" class="nav-btn" data-nav="home" aria-current="page">Главная</button>
+        <button type="button" class="nav-btn" data-nav="series-section">Серии</button>
+        <button type="button" class="nav-btn" data-nav="library-section">Все проповеди</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footer-brand">Квинтэссенция Слова · Аудиобиблиотека проповедей</div>
+      <div>Все записи свободны для прослушивания и скачивания в MP3</div>
+    </div>
+  </footer>
+
+  <dialog id="sermon-dialog" class="sermon-dialog" aria-label="Карточка проповеди"></dialog>
+
+  <aside id="player-dock" class="player-dock" aria-label="Аудиоплеер" hidden></aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
