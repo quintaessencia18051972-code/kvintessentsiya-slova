@@ -152,8 +152,16 @@
     return DATA.covers[key] || DATA.covers.home;
   }
 
+  function sermonYear(sermon) {
+    return String(sermon.year || (sermon.dateIso ? sermon.dateIso.slice(0, 4) : "2026"));
+  }
+
   function sermonAudioUrl(sermon) {
     if (sermon.audioUrl) return sermon.audioUrl;
+    const yr = sermonYear(sermon);
+    if (DATA.audioBaseUrls && DATA.audioBaseUrls[yr]) {
+      return DATA.audioBaseUrls[yr] + sermon.id + ".mp3";
+    }
     if (DATA.audioBaseUrl) return DATA.audioBaseUrl + sermon.id + ".mp3";
     return "";
   }
@@ -171,6 +179,7 @@
     view: "home",
     activeSeriesId: null,
     searchQuery: "",
+    filterYear: "all",
     filterBook: "all",
     filterSeries: "all",
     filterTopic: "all",
@@ -339,18 +348,102 @@
     ]);
   }
 
-  function handleShare(sermon) {
-    const hashUrl = window.location.href.split("#")[0] + "#sermon/" + sermon.id;
-    const text = sermon.title + " (" + sermon.scripture + ")";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text + " — " + hashUrl).then(() => {
-        showToast("Ссылка на проповедь скопирована.");
-      }).catch(() => {
-        showToast("Ссылка готова: " + text);
-      });
-    } else {
-      showToast("Ссылка готова: " + text);
+  function sermonShareUrl(sermon) {
+    return window.location.href.split("#")[0] + "#sermon/" + sermon.id;
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
     }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function triggerShare(sermon, shareMount, shareBtnLabel) {
+    const url = sermonShareUrl(sermon);
+    const title = sermon.title + " (" + sermon.scripture + ")";
+    const shareText = title + " — Квинтэссенция Слова";
+
+    // On mobile & supported desktop browsers, open native Share sheet first
+    if (navigator.share) {
+      navigator.share({ title: title, text: shareText, url: url }).catch((err) => {
+        if (err && err.name === "AbortError") return;
+        renderInlineShareBox(sermon, shareMount, shareBtnLabel);
+      });
+      return;
+    }
+
+    renderInlineShareBox(sermon, shareMount, shareBtnLabel);
+  }
+
+  function renderInlineShareBox(sermon, shareMount, shareBtnLabel) {
+    if (!shareMount) return;
+    const url = sermonShareUrl(sermon);
+    const title = sermon.title + " (" + sermon.scripture + ")";
+    const tgHref = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title);
+
+    shareMount.hidden = false;
+    clearNode(shareMount);
+
+    const statusEl = el("div", { className: "share-status", text: "Копирую ссылку…" });
+    const urlInput = el("input", {
+      type: "text",
+      className: "share-url-input",
+      value: url,
+      readonly: "readonly",
+      "aria-label": "Прямая ссылка на проповедь"
+    });
+    urlInput.addEventListener("focus", () => urlInput.select());
+
+    const copyBtn = el("button", {
+      type: "button",
+      className: "btn btn-secondary btn-sm",
+      text: "Скопировать",
+      onClick: () => {
+        copyTextToClipboard(url).then((ok) => {
+          statusEl.textContent = ok
+            ? "✓ Ссылка скопирована в буфер обмена"
+            : "Выделите и скопируйте ссылку ниже";
+        });
+      }
+    });
+
+    const tgBtn = el("a", {
+      href: tgHref,
+      target: "_blank",
+      rel: "noopener",
+      className: "btn btn-primary btn-sm",
+      text: "Отправить в Telegram"
+    });
+
+    shareMount.appendChild(statusEl);
+    shareMount.appendChild(el("div", { className: "share-url-row" }, [urlInput, copyBtn, tgBtn]));
+
+    copyTextToClipboard(url).then((ok) => {
+      if (ok) {
+        statusEl.textContent = "✓ Ссылка скопирована в буфер обмена — можно вставлять в мессенджер";
+        if (shareBtnLabel) shareBtnLabel.textContent = "Скопировано ✓";
+      } else {
+        statusEl.textContent = "Скопируйте ссылку ниже или отправьте сразу в Telegram:";
+      }
+    });
   }
 
   // --- Navigation ---
@@ -547,11 +640,12 @@
   function getFilteredSermons() {
     const q = state.searchQuery.trim().toLowerCase();
     return DATA.sermons.filter((s) => {
+      if (state.filterYear !== "all" && sermonYear(s) !== state.filterYear) return false;
       if (state.filterBook !== "all" && s.book !== state.filterBook) return false;
       if (state.filterSeries !== "all" && s.seriesId !== state.filterSeries) return false;
       if (state.filterTopic !== "all" && !s.topics.includes(state.filterTopic)) return false;
       if (q) {
-        const hay = [s.title, s.scripture, s.book, s.summary, s.topics.join(" ")].join(" ").toLowerCase();
+        const hay = [s.title, s.scripture, s.book, sermonYear(s), s.summary, s.topics.join(" ")].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -576,6 +670,7 @@
           text: "Сбросить фильтры",
           onClick: () => {
             state.searchQuery = "";
+            state.filterYear = "all";
             state.filterBook = "all";
             state.filterSeries = "all";
             state.filterTopic = "all";
@@ -592,6 +687,7 @@
   }
 
   function buildLibrarySection() {
+    const years = Array.from(new Set(DATA.sermons.map(sermonYear))).sort((a, b) => b.localeCompare(a));
     const books = Array.from(new Set(DATA.sermons.map((s) => s.book)));
 
     // Pick top 10 most frequent topics so filter bar stays calm on mobile
@@ -654,9 +750,18 @@
       ]);
     };
 
+    const yearOpts = [{ value: "all", label: "Все годы" }].concat(years.map((y) => ({ value: y, label: y })));
     const bookOpts = [{ value: "all", label: "Все книги" }].concat(books.map((b) => ({ value: b, label: b })));
     const seriesOpts = [{ value: "all", label: "Все серии" }].concat(DATA.series.map((s) => ({ value: s.id, label: s.title })));
     const topicOpts = [{ value: "all", label: "Все темы" }].concat(topTopics.map((t) => ({ value: t, label: t })));
+
+    const filterRows = [];
+    if (years.length > 1) {
+      filterRows.push(makePillRow("Год", yearOpts, state.filterYear, (v) => { state.filterYear = v; }));
+    }
+    filterRows.push(makePillRow("Книга", bookOpts, state.filterBook, (v) => { state.filterBook = v; }));
+    filterRows.push(makePillRow("Серия", seriesOpts, state.filterSeries, (v) => { state.filterSeries = v; }));
+    filterRows.push(makePillRow("Тема", topicOpts, state.filterTopic, (v) => { state.filterTopic = v; }));
 
     const filterPanel = el("div", { className: "filter-panel" }, [
       el("div", { className: "search-row" }, [
@@ -664,19 +769,16 @@
         searchInput,
         clearBtn
       ]),
-      el("div", { className: "filter-groups" }, [
-        makePillRow("Книга", bookOpts, state.filterBook, (v) => { state.filterBook = v; }),
-        makePillRow("Серия", seriesOpts, state.filterSeries, (v) => { state.filterSeries = v; }),
-        makePillRow("Тема", topicOpts, state.filterTopic, (v) => { state.filterTopic = v; })
-      ])
+      el("div", { className: "filter-groups" }, filterRows)
     ]);
 
     const listWrap = el("div", { className: "sermon-list", id: "library-list" });
+    const libHeading = years.length > 1 ? "Все проповеди" : "Все проповеди " + years[0] + " года";
 
     const section = el("section", { className: "section", id: "library-section" }, [
       el("div", { className: "container" }, [
         el("div", { className: "section-head" }, [
-          el("h2", { className: "section-title", text: "Все проповеди 2026 года" }),
+          el("h2", { className: "section-title", text: libHeading }),
           el("p", { className: "section-meta", id: "library-count", text: "" })
         ]),
         filterPanel,
@@ -762,6 +864,8 @@
 
     const series = getSeriesById(sermon.seriesId);
     const isPlaying = state.currentSermonId === sermon.id && state.isPlaying;
+    const shareMount = el("div", { className: "share-box", hidden: true });
+    const shareBtnLabel = el("span", { text: "Поделиться" });
 
     clearNode(dialog);
     const content = el("div", { className: "dialog-scroll" }, [
@@ -805,16 +909,178 @@
           el("button", {
             type: "button",
             className: "btn btn-secondary",
-            onClick: () => handleShare(sermon)
+            onClick: () => triggerShare(sermon, shareMount, shareBtnLabel)
           }, [
             icon("share", 16),
-            el("span", { text: "Поделиться" })
+            shareBtnLabel
           ])
-        ])
+        ]),
+        shareMount
       ])
     ]);
 
     dialog.appendChild(content);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  // --- Private Feedback Modal (<dialog>) ---
+  function openFeedbackDialog() {
+    const dialog = document.getElementById("feedback-dialog");
+    if (!dialog) return;
+
+    clearNode(dialog);
+
+    const body = el("div", { className: "feedback-body" });
+    const nameInput = el("input", {
+      type: "text",
+      className: "field-input",
+      placeholder: "Как к вам обратиться (необязательно)",
+      maxlength: "80",
+      autocomplete: "name"
+    });
+    const msgInput = el("textarea", {
+      className: "field-textarea",
+      placeholder: "Напишите ваш отзыв, вопрос или пожелание…",
+      required: "required",
+      maxlength: "3000"
+    });
+    const gotchaInput = el("input", {
+      type: "text",
+      tabindex: "-1",
+      autocomplete: "off",
+      hidden: true
+    });
+    const errorEl = el("p", { className: "feedback-error", hidden: true });
+    const submitBtn = el("button", {
+      type: "submit",
+      className: "btn btn-primary",
+      text: "Отправить"
+    });
+
+    const form = el("form", { className: "feedback-form" }, [
+      el("p", {
+        className: "feedback-note",
+        text: "Сообщение уходит напрямую пастору на почту. Оно нигде не публикуется и не сохраняется на сайте — после отправки его не увидит никто, включая отправителя."
+      }),
+      el("div", { className: "field-group" }, [
+        el("label", { className: "field-label", text: "Имя (необязательно)" }),
+        nameInput
+      ]),
+      el("div", { className: "field-group" }, [
+        el("label", { className: "field-label", text: "Сообщение" }),
+        msgInput
+      ]),
+      gotchaInput,
+      errorEl,
+      el("div", { className: "dialog-actions", style: "padding-top: 8px; border-top: none;" }, [
+        submitBtn,
+        el("button", {
+          type: "button",
+          className: "btn btn-secondary",
+          text: "Отмена",
+          onClick: () => dialog.close()
+        })
+      ])
+    ]);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (gotchaInput.value) {
+        dialog.close();
+        return;
+      }
+
+      const message = msgInput.value.trim();
+      const senderName = nameInput.value.trim();
+      if (!message) {
+        errorEl.textContent = "Пожалуйста, напишите текст сообщения.";
+        errorEl.hidden = false;
+        msgInput.focus();
+        return;
+      }
+
+      if (!DATA.feedbackEndpoint) {
+        errorEl.textContent = "Почтовый шлюз ещё подключается пастором — скоро форма заработает.";
+        errorEl.hidden = false;
+        return;
+      }
+
+      errorEl.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправка…";
+
+      const isAppsScript = DATA.feedbackEndpoint.indexOf("script.google.com") !== -1;
+      const payload = {
+        name: senderName || "Без имени",
+        message: message,
+        page: window.location.href,
+        _subject: "Отзыв с сайта «Квинтэссенция Слова»"
+      };
+
+      const reqOpts = isAppsScript
+        ? {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }
+        : {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          };
+
+      fetch(DATA.feedbackEndpoint, reqOpts)
+        .then((res) => {
+          if (!isAppsScript && !res.ok) throw new Error("HTTP " + res.status);
+          // Wipe all field values immediately so nothing remains visible even to the sender
+          nameInput.value = "";
+          msgInput.value = "";
+          clearNode(body);
+          body.appendChild(el("div", { className: "feedback-done" }, [
+            el("p", {
+              style: "margin: 0 0 16px; font-weight: 600;",
+              text: "Спасибо! Ваше сообщение отправлено."
+            }),
+            el("p", {
+              style: "margin: 0 0 20px; color: var(--ink-secondary); font-size: 0.92rem;",
+              text: "Оно передано напрямую на почту и нигде на сайте не сохраняется."
+            }),
+            el("button", {
+              type: "button",
+              className: "btn btn-primary btn-sm",
+              text: "Закрыть",
+              onClick: () => dialog.close()
+            })
+          ]));
+        })
+        .catch(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Отправить";
+          errorEl.textContent = "Не удалось отправить сообщение. Попробуйте ещё раз чуть позже.";
+          errorEl.hidden = false;
+        });
+    });
+
+    body.appendChild(form);
+
+    const wrapper = el("div", { className: "dialog-scroll" }, [
+      el("div", { className: "feedback-head" }, [
+        el("h2", { className: "feedback-title", text: "Оставить отзыв" }),
+        el("button", {
+          type: "button",
+          className: "feedback-close",
+          "aria-label": "Закрыть окно",
+          onClick: () => dialog.close()
+        }, [icon("close", 16)])
+      ]),
+      body
+    ]);
+
+    dialog.appendChild(wrapper);
     if (!dialog.open) dialog.showModal();
   }
 
@@ -994,13 +1260,30 @@
       });
     }
 
-    if (window.location.hash.startsWith("#series/")) {
-      const sid = window.location.hash.slice(8);
-      if (getSeriesById(sid)) openSeries(sid);
-    } else if (window.location.hash.startsWith("#sermon/")) {
-      const id = window.location.hash.slice(8);
-      if (getSermonById(id)) openSermonDialog(id);
+    const fbDialog = document.getElementById("feedback-dialog");
+    if (fbDialog) {
+      fbDialog.addEventListener("click", (e) => {
+        if (e.target === fbDialog) fbDialog.close();
+      });
     }
+
+    const fbTrigger = document.getElementById("feedback-trigger");
+    if (fbTrigger) {
+      fbTrigger.addEventListener("click", openFeedbackDialog);
+    }
+
+    function applyHashRoute() {
+      if (window.location.hash.startsWith("#series/")) {
+        const sid = window.location.hash.slice(8);
+        if (getSeriesById(sid)) openSeries(sid);
+      } else if (window.location.hash.startsWith("#sermon/")) {
+        const id = window.location.hash.slice(8);
+        if (getSermonById(id)) openSermonDialog(id);
+      }
+    }
+
+    applyHashRoute();
+    window.addEventListener("hashchange", applyHashRoute);
   }
 
   if (document.readyState === "loading") {

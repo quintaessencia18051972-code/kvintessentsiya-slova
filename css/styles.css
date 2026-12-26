@@ -981,6 +981,138 @@ dialog.sermon-dialog::backdrop {
   border-top: 1px solid var(--border-soft);
 }
 
+/* Inline Share Panel inside <dialog> (always above backdrop) */
+.share-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.share-status {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.share-url-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.share-url-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-input);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+}
+
+/* Private Feedback Modal (<dialog>) */
+dialog.feedback-dialog {
+  width: min(500px, calc(100vw - 24px));
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.feedback-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.feedback-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback-close:hover {
+  background: var(--bg-subtle);
+}
+
+.feedback-body {
+  padding: 18px 24px 24px;
+}
+
+.feedback-note {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-input);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.field-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.feedback-error {
+  font-size: 0.86rem;
+  color: #8C2D19;
+  margin: 0;
+}
+
+.feedback-done {
+  padding: 12px 0 4px;
+  color: var(--ink-primary);
+  line-height: 1.6;
+}
+
 /* --- Sticky Bottom Audio Player --- */
 .player-dock {
   position: fixed;
@@ -1135,6 +1267,34 @@ dialog.sermon-dialog::backdrop {
   justify-content: space-between;
   align-items: center;
   gap: 12px 24px;
+}
+
+.footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.footer-sep {
+  opacity: 0.5;
+}
+
+.footer-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* --- Responsive: Mobile & Narrow Viewports (< 760px) --- */
