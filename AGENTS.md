@@ -34,6 +34,9 @@
 ## 4. Архитектура и публикация
 - Статический сайт без тяжёлых фреймворков (`index.html`, `css/styles.css`, `js/data.js`, `js/app.js`, `assets/covers/`).
 - Совместим с `file://` и GitHub Pages (`<script defer>`, без ES-модулей, DOM API через `textContent` без `innerHTML`).
-- Хостинг: **GitHub Pages** (`kvintessentsiya-slova` — сам сайт < 5 МБ; аудиофайлы MP3 разложены по отдельным годовым репозиториям с GitHub Pages `kvintessentsiya-slova-audio-2026`, `...-2025` и т.д., каждый строго < 1 ГБ, с прямой потоковой отдачей `audio/mpeg` + `Accept-Ranges: bytes` без редиректов).
+- Хостинг:
+  - **Движок сайта и обложки:** **GitHub Pages** (`quintaessencia18051972-code/kvintessentsiya-slova`, < 10 МБ).
+  - **Аудиоархив (MP3):** **Yandex Object Storage** (бакет `kvintessentsiya-audio`, папки по годам `2026/`, `2025/`, `2024/`…, `Content-Type: audio/mpeg`, `Accept-Ranges: bytes`, CORS `*`, прямой доступ без VPN в РФ и за рубежом).
+  - **Приватные отзывы:** Google Apps Script под `logosofgod@gmail.com` (внутри каждой проповеди + общая ссылка в подвале; текст нигде на сайте не хранится).
 - Публикация новых проповедей выполняется агентом (Джем) по команде Anthony; перед любым деплоем или публикацией — обязательное подтверждение «делаем?».
 - Никаких секретов, токенов или паролей в репозитории и чате.

@@ -1,4 +1,5 @@
 .env
 audio_release_*/
+audio_staging_*/
 *.DS_Store
 __pycache__/

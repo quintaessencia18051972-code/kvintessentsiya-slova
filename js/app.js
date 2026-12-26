@@ -583,11 +583,14 @@
       grid.appendChild(card);
     }
 
+    const years = Array.from(new Set(DATA.sermons.map(sermonYear))).sort();
+    const yearSpan = years.length > 1 ? years[0] + "–" + years[years.length - 1] : (years[0] || "2026");
+
     return el("section", { className: "section", id: "series-section" }, [
       el("div", { className: "container" }, [
         el("div", { className: "section-head" }, [
           el("h2", { className: "section-title", text: "Серии и подборки" }),
-          el("p", { className: "section-meta", text: "Архив 2026 года · " + pluralizeRecords(DATA.sermons.length) })
+          el("p", { className: "section-meta", text: "Архив " + yearSpan + " · " + pluralizeRecords(DATA.sermons.length) })
         ]),
         grid
       ])
