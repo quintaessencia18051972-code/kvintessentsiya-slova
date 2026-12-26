@@ -185,8 +185,10 @@
     filterTopic: "all",
 
     currentSermonId: null,
+    renderedPlayerSermonId: null,
     isPlaying: false,
     isBuffering: false,
+    isSeeking: false,
     currentTime: 0,
     duration: 0,
     playbackRate: 1
@@ -298,7 +300,7 @@
   });
 
   audioEl.addEventListener("timeupdate", () => {
-    if (!state.currentSermonId) return;
+    if (!state.currentSermonId || state.isSeeking) return;
     state.currentTime = audioEl.currentTime;
     if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
       state.duration = audioEl.duration;
@@ -377,19 +379,6 @@
   }
 
   function triggerShare(sermon, shareMount, shareBtnLabel) {
-    const url = sermonShareUrl(sermon);
-    const title = sermon.title + " (" + sermon.scripture + ")";
-    const shareText = title + " — Квинтэссенция Слова";
-
-    // On mobile & supported desktop browsers, open native Share sheet first
-    if (navigator.share) {
-      navigator.share({ title: title, text: shareText, url: url }).catch((err) => {
-        if (err && err.name === "AbortError") return;
-        renderInlineShareBox(sermon, shareMount, shareBtnLabel);
-      });
-      return;
-    }
-
     renderInlineShareBox(sermon, shareMount, shareBtnLabel);
   }
 
@@ -397,7 +386,13 @@
     if (!shareMount) return;
     const url = sermonShareUrl(sermon);
     const title = sermon.title + " (" + sermon.scripture + ")";
+    const fullText = title + " — Квинтэссенция Слова\n" + url;
+
     const tgHref = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title);
+    const waHref = "https://wa.me/?text=" + encodeURIComponent(fullText);
+    const viberHref = "viber://forward?text=" + encodeURIComponent(fullText);
+    const fbHref = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    const mailHref = "mailto:?subject=" + encodeURIComponent(title + " — Квинтэссенция Слова") + "&body=" + encodeURIComponent(fullText);
 
     shareMount.hidden = false;
     clearNode(shareMount);
@@ -415,7 +410,7 @@
     const copyBtn = el("button", {
       type: "button",
       className: "btn btn-secondary btn-sm",
-      text: "Скопировать",
+      text: "Скопировать ссылку",
       onClick: () => {
         copyTextToClipboard(url).then((ok) => {
           statusEl.textContent = ok
@@ -425,23 +420,51 @@
       }
     });
 
-    const tgBtn = el("a", {
-      href: tgHref,
-      target: "_blank",
-      rel: "noopener",
-      className: "btn btn-primary btn-sm",
-      text: "Отправить в Telegram"
+    const imoBtn = el("button", {
+      type: "button",
+      className: "share-app-btn",
+      text: "IMO",
+      onClick: () => {
+        if (navigator.share) {
+          navigator.share({ title: title, text: title + " — Квинтэссенция Слова", url: url }).catch(() => {});
+          return;
+        }
+        copyTextToClipboard(fullText).then(() => {
+          statusEl.textContent = "✓ Название и ссылка скопированы — откройте IMO и вставьте в чат";
+        });
+      }
     });
 
+    const appsRow = el("div", { className: "share-apps" }, [
+      el("a", { href: tgHref, target: "_blank", rel: "noopener", className: "share-app-btn", text: "Telegram" }),
+      el("a", { href: waHref, target: "_blank", rel: "noopener", className: "share-app-btn", text: "WhatsApp" }),
+      el("a", { href: viberHref, className: "share-app-btn", text: "Viber" }),
+      el("a", { href: fbHref, target: "_blank", rel: "noopener", className: "share-app-btn", text: "Facebook" }),
+      imoBtn,
+      el("a", { href: mailHref, className: "share-app-btn", text: "Почта" })
+    ]);
+
+    if (navigator.share) {
+      appsRow.appendChild(el("button", {
+        type: "button",
+        className: "share-app-btn",
+        text: "Другое приложение…",
+        onClick: () => {
+          navigator.share({ title: title, text: title + " — Квинтэссенция Слова", url: url }).catch(() => {});
+        }
+      }));
+    }
+
     shareMount.appendChild(statusEl);
-    shareMount.appendChild(el("div", { className: "share-url-row" }, [urlInput, copyBtn, tgBtn]));
+    shareMount.appendChild(appsRow);
+    shareMount.appendChild(el("div", { className: "share-url-row" }, [urlInput, copyBtn]));
 
     copyTextToClipboard(url).then((ok) => {
       if (ok) {
-        statusEl.textContent = "✓ Ссылка скопирована в буфер обмена — можно вставлять в мессенджер";
-        if (shareBtnLabel) shareBtnLabel.textContent = "Скопировано ✓";
+        statusEl.textContent = "✓ Ссылка скопирована — выберите мессенджер или просто вставьте";
+        if (shareBtnLabel) shareBtnLabel.textContent = "Поделиться ✓";
       } else {
-        statusEl.textContent = "Скопируйте ссылку ниже или отправьте сразу в Telegram:";
+        statusEl.textContent = "Выберите мессенджер или скопируйте ссылку ниже:";
       }
     });
   }
@@ -915,7 +938,15 @@
             shareBtnLabel
           ])
         ]),
-        shareMount
+        shareMount,
+        el("div", { className: "dialog-feedback-row" }, [
+          el("button", {
+            type: "button",
+            className: "sermon-feedback-link",
+            text: "Оставить отзыв о проповеди",
+            onClick: () => openFeedbackDialog(sermon)
+          })
+        ])
       ])
     ]);
 
@@ -923,10 +954,10 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  // --- Private Feedback Modal (<dialog>) ---
-  function openFeedbackDialog() {
+  // --- Private Feedback Modal (<dialog>, bound strictly to a specific sermon) ---
+  function openFeedbackDialog(sermon) {
     const dialog = document.getElementById("feedback-dialog");
-    if (!dialog) return;
+    if (!dialog || !sermon) return;
 
     clearNode(dialog);
 
@@ -940,7 +971,7 @@
     });
     const msgInput = el("textarea", {
       className: "field-textarea",
-      placeholder: "Напишите ваш отзыв, вопрос или пожелание…",
+      placeholder: "Напишите ваш отзыв, вопрос или размышление по этой проповеди…",
       required: "required",
       maxlength: "3000"
     });
@@ -957,17 +988,19 @@
       text: "Отправить"
     });
 
+    const sermonLabel = sermon.title + " (" + sermon.scripture + " · " + sermon.dateDisplay + ")";
+
     const form = el("form", { className: "feedback-form" }, [
       el("p", {
         className: "feedback-note",
-        text: "Сообщение уходит напрямую пастору на почту. Оно нигде не публикуется и не сохраняется на сайте — после отправки его не увидит никто, включая отправителя."
+        text: "Проповедь: «" + sermon.title + "» (" + sermon.scripture + "). Сообщение уйдёт напрямую пастору на почту и нигде на сайте не сохраняется — после отправки его не увидит никто, включая отправителя."
       }),
       el("div", { className: "field-group" }, [
         el("label", { className: "field-label", text: "Имя (необязательно)" }),
         nameInput
       ]),
       el("div", { className: "field-group" }, [
-        el("label", { className: "field-label", text: "Сообщение" }),
+        el("label", { className: "field-label", text: "Отзыв" }),
         msgInput
       ]),
       gotchaInput,
@@ -1013,8 +1046,12 @@
       const payload = {
         name: senderName || "Без имени",
         message: message,
-        page: window.location.href,
-        _subject: "Отзыв с сайта «Квинтэссенция Слова»"
+        sermonId: sermon.id,
+        sermonTitle: sermon.title,
+        scripture: sermon.scripture,
+        dateDisplay: sermon.dateDisplay,
+        page: sermonShareUrl(sermon),
+        _subject: "Отзыв к проповеди: " + sermonLabel
       };
 
       const reqOpts = isAppsScript
@@ -1036,18 +1073,17 @@
       fetch(DATA.feedbackEndpoint, reqOpts)
         .then((res) => {
           if (!isAppsScript && !res.ok) throw new Error("HTTP " + res.status);
-          // Wipe all field values immediately so nothing remains visible even to the sender
           nameInput.value = "";
           msgInput.value = "";
           clearNode(body);
           body.appendChild(el("div", { className: "feedback-done" }, [
             el("p", {
               style: "margin: 0 0 16px; font-weight: 600;",
-              text: "Спасибо! Ваше сообщение отправлено."
+              text: "Спасибо! Ваш отзыв отправлен."
             }),
             el("p", {
               style: "margin: 0 0 20px; color: var(--ink-secondary); font-size: 0.92rem;",
-              text: "Оно передано напрямую на почту и нигде на сайте не сохраняется."
+              text: "Сообщение передано напрямую пастору на почту и нигде на сайте не сохраняется."
             }),
             el("button", {
               type: "button",
@@ -1084,17 +1120,31 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  // --- Sticky Bottom Audio Player ---
+  // --- Sticky Bottom Audio Player (preserves <input type="range"> DOM while dragging) ---
   function updatePlayerTimeUI() {
     const curEl = document.getElementById("player-cur");
     const durEl = document.getElementById("player-dur");
     const slider = document.getElementById("player-seek");
-    if (curEl) curEl.textContent = formatTime(state.currentTime);
+    if (curEl && !state.isSeeking) curEl.textContent = formatTime(state.currentTime);
     if (durEl) durEl.textContent = formatTime(state.duration);
-    if (slider) {
+    if (slider && !state.isSeeking) {
       slider.max = String(Math.max(1, Math.floor(state.duration)));
       slider.value = String(Math.floor(state.currentTime));
     }
+  }
+
+  function syncPlayerControlsInPlace() {
+    const playBtn = document.getElementById("player-play-btn");
+    if (playBtn) {
+      playBtn.setAttribute("aria-label", state.isPlaying ? "Пауза" : "Воспроизвести");
+      clearNode(playBtn);
+      playBtn.appendChild(icon(state.isPlaying ? "pause" : "play", 18));
+    }
+    const speedBtn = document.getElementById("player-speed-btn");
+    if (speedBtn) speedBtn.textContent = state.playbackRate + "×";
+    const statusNote = document.getElementById("player-status-note");
+    if (statusNote) statusNote.hidden = !state.isBuffering;
+    updatePlayerTimeUI();
   }
 
   function renderPlayer() {
@@ -1104,10 +1154,19 @@
     const sermon = getSermonById(state.currentSermonId);
     if (!sermon) {
       dock.hidden = true;
+      state.renderedPlayerSermonId = null;
       return;
     }
 
     dock.hidden = false;
+
+    // If same sermon is already mounted, update icons/status in place without destroying the seek slider!
+    if (state.renderedPlayerSermonId === sermon.id && document.getElementById("player-seek")) {
+      syncPlayerControlsInPlace();
+      return;
+    }
+
+    state.renderedPlayerSermonId = sermon.id;
     clearNode(dock);
 
     const slider = el("input", {
@@ -1119,13 +1178,40 @@
       value: String(Math.floor(state.currentTime)),
       "aria-label": "Перемотка проповеди"
     });
-    slider.addEventListener("input", (e) => seekTo(Number(e.target.value)));
+
+    const beginSeek = () => { state.isSeeking = true; };
+    const commitSeek = () => {
+      if (!state.isSeeking) return;
+      state.isSeeking = false;
+      seekTo(Number(slider.value));
+    };
+
+    slider.addEventListener("pointerdown", beginSeek);
+    slider.addEventListener("mousedown", beginSeek);
+    slider.addEventListener("touchstart", beginSeek, { passive: true });
+    slider.addEventListener("input", () => {
+      state.isSeeking = true;
+      const curEl = document.getElementById("player-cur");
+      if (curEl) curEl.textContent = formatTime(Number(slider.value));
+    });
+    slider.addEventListener("change", () => {
+      state.isSeeking = false;
+      seekTo(Number(slider.value));
+    });
+    slider.addEventListener("pointerup", commitSeek);
+    slider.addEventListener("mouseup", commitSeek);
+    slider.addEventListener("touchend", commitSeek);
 
     const inner = el("div", { className: "player-inner" }, [
       el("div", { className: "player-info" }, [
         el("div", { className: "player-title", text: sermon.title }),
         el("div", { className: "player-sub", text: sermon.scripture + " · " + sermon.dateDisplay }),
-        state.isBuffering ? el("div", { className: "player-demo-note", text: "Загрузка аудио…" }) : null
+        el("div", {
+          id: "player-status-note",
+          className: "player-demo-note",
+          text: "Загрузка аудио…",
+          hidden: !state.isBuffering
+        })
       ]),
       el("div", { className: "player-controls" }, [
         el("div", { className: "player-buttons" }, [
@@ -1138,6 +1224,7 @@
           }),
           el("button", {
             type: "button",
+            id: "player-play-btn",
             className: "p-btn p-play",
             "aria-label": state.isPlaying ? "Пауза" : "Воспроизвести",
             onClick: () => (state.isPlaying ? pausePlayback() : playSermon(sermon.id))
@@ -1159,6 +1246,7 @@
       el("div", { className: "player-extra" }, [
         el("button", {
           type: "button",
+          id: "player-speed-btn",
           className: "p-btn",
           "aria-label": "Скорость воспроизведения",
           text: state.playbackRate + "×",
@@ -1172,7 +1260,9 @@
           onClick: () => {
             if (!audioEl.paused) audioEl.pause();
             state.isPlaying = false;
+            state.isSeeking = false;
             state.currentSermonId = null;
+            state.renderedPlayerSermonId = null;
             renderPlayer();
             refreshPlayingStates();
           }
@@ -1265,11 +1355,6 @@
       fbDialog.addEventListener("click", (e) => {
         if (e.target === fbDialog) fbDialog.close();
       });
-    }
-
-    const fbTrigger = document.getElementById("feedback-trigger");
-    if (fbTrigger) {
-      fbTrigger.addEventListener("click", openFeedbackDialog);
     }
 
     function applyHashRoute() {

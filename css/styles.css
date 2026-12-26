@@ -1016,6 +1016,59 @@ dialog.sermon-dialog::backdrop {
   font-size: 0.84rem;
 }
 
+.share-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.share-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.share-app-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-dark);
+}
+
+.dialog-feedback-row {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-soft);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sermon-feedback-link {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sermon-feedback-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 /* Private Feedback Modal (<dialog>) */
 dialog.feedback-dialog {
   width: min(500px, calc(100vw - 24px));
