@@ -174,6 +174,14 @@
     return n + " проповедей";
   }
 
+  function pluralizeSeries(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return n + " серия";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + " серии";
+    return n + " серий";
+  }
+
   const PAGE_SIZE = 20;
 
   const OT_BOOKS = [
@@ -678,12 +686,12 @@
     }
 
     const headRight = showAll
-      ? el("p", { className: "section-meta", text: DATA.series.length + " серий · " + pluralizeRecords(DATA.sermons.length) })
+      ? el("p", { className: "section-meta", text: pluralizeSeries(DATA.series.length) + " · " + pluralizeRecords(DATA.sermons.length) })
       : el("div", { className: "section-head-actions" }, [
           el("button", {
             type: "button",
             className: "section-link-btn",
-            text: "Смотреть все " + DATA.series.length + " серий →",
+            text: "Смотреть все серии (" + DATA.series.length + ") →",
             onClick: openAllSeries
           })
         ]);

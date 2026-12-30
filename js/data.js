@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Квинтэссенция Слова — Полный каталог 2020–2026 годов (226 проповедей)
+   Квинтэссенция Слова — Полный каталог 2016–2026 годов (327 проповедей)
    Аудио: Yandex Object Storage (kvintessentsiya-audio) | Аннотации из Sermons/
    ========================================================================== */
 
@@ -10,13 +10,17 @@ window.SERMON_SITE_DATA = {
     "subtitle": "Аудиобиблиотека проповедей"
   },
   "audioBaseUrls": {
+    "2016": "https://storage.yandexcloud.net/kvintessentsiya-audio/2016/",
+    "2017": "https://storage.yandexcloud.net/kvintessentsiya-audio/2017/",
+    "2018": "https://storage.yandexcloud.net/kvintessentsiya-audio/2018/",
+    "2019": "https://storage.yandexcloud.net/kvintessentsiya-audio/2019/",
+    "2020": "https://storage.yandexcloud.net/kvintessentsiya-audio/2020/",
+    "2021": "https://storage.yandexcloud.net/kvintessentsiya-audio/2021/",
+    "2022": "https://storage.yandexcloud.net/kvintessentsiya-audio/2022/",
+    "2023": "https://storage.yandexcloud.net/kvintessentsiya-audio/2023/",
     "2024": "https://storage.yandexcloud.net/kvintessentsiya-audio/2024/",
     "2025": "https://storage.yandexcloud.net/kvintessentsiya-audio/2025/",
-    "2026": "https://storage.yandexcloud.net/kvintessentsiya-audio/2026/",
-    "2023": "https://storage.yandexcloud.net/kvintessentsiya-audio/2023/",
-    "2022": "https://storage.yandexcloud.net/kvintessentsiya-audio/2022/",
-    "2021": "https://storage.yandexcloud.net/kvintessentsiya-audio/2021/",
-    "2020": "https://storage.yandexcloud.net/kvintessentsiya-audio/2020/"
+    "2026": "https://storage.yandexcloud.net/kvintessentsiya-audio/2026/"
   },
   "feedbackEndpoint": "https://script.google.com/macros/s/AKfycbwk7hJX5uevY3l8cEdv-pZxgKHjIg_HDTqkholNSi1Iu8IAlWU2ov4DwSkVBycnts7f/exec",
   "covers": {
@@ -73,7 +77,10 @@ window.SERMON_SITE_DATA = {
     "series_mark": "assets/covers/series_mark.jpg",
     "series_2peter": "assets/covers/series_2peter.jpg",
     "series_heroes_ot": "assets/covers/series_heroes_ot.jpg",
-    "series_parables_john": "assets/covers/series_parables_john.jpg"
+    "series_parables_john": "assets/covers/series_parables_john.jpg",
+    "style_2019_gothic_hall": "assets/covers/style_2019_gothic_hall.jpg",
+    "style_2018_medieval_library": "assets/covers/style_2018_medieval_library.jpg",
+    "style_2017_stained_window": "assets/covers/style_2017_stained_window.jpg"
   },
   "series": [
     {
@@ -95,18 +102,18 @@ window.SERMON_SITE_DATA = {
     {
       "id": "communion",
       "title": "Вечеря Господня",
-      "badge": "Подборка у стола Вечери · Лк. 23",
-      "book": "Луки",
+      "badge": "Подборка у стола Вечери · Лк. 23 / Ин. 19",
+      "book": "Луки / Иоанна / Евреям",
       "coverKey": "communion",
-      "description": "Сосредоточенные размышления у стола Причастия над 23-й главой Евангелия от Луки: крест, насмешки толпы, разбойник на кресте, полдень тьмы, разорванная завеса и доверие Отцу."
+      "description": "Сосредоточенные размышления у стола Причастия (2016–2026): крест в Лк. 23 и Ин. 19, насмешки толпы, разбойник на кресте, разорванная завеса и вера, выраженная в молитве."
     },
     {
       "id": "holidays",
       "title": "Праздники",
-      "badge": "Рождество · Пасха · Троица (2020–2026)",
+      "badge": "Рождество · Пасха · Троица (2016–2026)",
       "book": "4 Царств / Исаия / Евангелия / Деяния",
       "coverKey": "holidays",
-      "description": "Праздничные проповеди 2020–2026 годов о ключевых событиях спасения: Рождество, Вербное воскресенье, Пасха, Вознесение Христа и сошествие Духа Святого."
+      "description": "Праздничные проповеди 2016–2026 годов о ключевых событиях спасения: Рождество, Богоявление, Вербное воскресенье, Пасха, Вознесение Христа, Пятидесятница и Новый год."
     },
     {
       "id": "names-of-god",
@@ -143,10 +150,10 @@ window.SERMON_SITE_DATA = {
     {
       "id": "heroes-of-faith",
       "title": "Герои веры Ветхого Завета",
-      "badge": "Серия 2020–2021 · 10 проповедей",
+      "badge": "Серия 2018–2021 · 11 проповедей",
       "book": "Бытие / Судей / Царств / Неемия / Есфирь",
       "coverKey": "series_heroes_ot",
-      "description": "Живые библейские портреты веры в испытаниях: Иаков у потока Иавок, Гедеон, Давид, Елисей, Исаия, Иосиф, Неемия и Есфирь."
+      "description": "Живые библейские портреты веры в испытаниях: Иаков у потока Иавок, Гедеон, Давид и Ионафан, Елисей, Исаия, Иосиф, Неемия и Есфирь."
     },
     {
       "id": "parables-john",
@@ -189,12 +196,60 @@ window.SERMON_SITE_DATA = {
       "description": "Размышления о промежутке между спасением и вечностью: зачем мы живём здесь, как евангельское призвание выводит из тесной клетки и почему одной земной успешности мало."
     },
     {
+      "id": "james",
+      "title": "Послание Иакова",
+      "badge": "Полный цикл · гл. 1–5 (2018)",
+      "book": "Иакова",
+      "coverKey": "style_2022_carpenter",
+      "description": "Семь проповедей по всему Посланию Иакова: радость в испытаниях, зеркало Слова, живая вера и её плоды, власть языка, смирение перед Богом и забота о заблудшем брате."
+    },
+    {
+      "id": "elisha",
+      "title": "Пророк Елисей",
+      "badge": "Цикл 2018 года · 4 Царств 2–13",
+      "book": "4 Царств",
+      "coverKey": "style_2021_hearth",
+      "description": "Девять проповедей о служении пророка Елисея: механика чуда, призвание у Иордана, спасение трёх царей, вдова и сонамитянка, осаждённая Самария и призыв бить стрелами по земле."
+    },
+    {
+      "id": "kings-lessons",
+      "title": "Царские уроки",
+      "badge": "Цикл 2017 года · 2 Пар. / пророки",
+      "book": "2 Паралипоменон / Даниил / Иеремия / Малахия",
+      "coverKey": "style_2018_medieval_library",
+      "description": "Десять проповедей об истории царей Иудеи и пророков: верность Даниила, очищение храма при Езекии, покаяние Манассии, найденный свиток Иосии, письмо Иеремии в плен и книга Малахии."
+    },
+    {
+      "id": "philippians",
+      "title": "Послание к Филиппийцам",
+      "badge": "Полный цикл · гл. 1–4 (2019)",
+      "book": "Филиппийцам",
+      "coverKey": "style_2019_gothic_hall",
+      "description": "Десять проповедей по всему Посланию к Филиппийцам: радость в узах, смирение и мировоззрение Христа, превосходство познания Его, небесное гражданство и мир Божий, превосходящий всякий ум."
+    },
+    {
+      "id": "genesis",
+      "title": "Книга Бытие",
+      "badge": "Экспозиционный цикл · гл. 1–50 (2016–2017)",
+      "book": "Бытие",
+      "coverKey": "style_2017_stained_window",
+      "description": "Тринадцать проповедей по всей Книге Бытие: творение и образ Божий, грехопадение, Ной, Вавилон, путь веры Авраама, Исаак, борьба Иакова и прощение Иосифа."
+    },
+    {
+      "id": "john-gospel",
+      "title": "Евангелие от Иоанна",
+      "badge": "Большой цикл · гл. 1–17 (2017–2019)",
+      "book": "Иоанна",
+      "coverKey": "style_2019_gothic_hall",
+      "description": "Глубокий последовательный разбор Евангелия от Иоанна (2017–2019): от Нафанаила, Каны и Никодима через самарянку, Хлеб жизни, Доброго Пастыря и Лазаря до омовения ног, жизни в Духе и Первосвященнической молитвы."
+    },
+    {
       "id": "standalone",
       "title": "Отдельные проповеди",
-      "badge": "Псалмы и Послания · 2020–2025",
+      "badge": "Псалмы, пророки и Послания · 2016–2025",
       "book": "Разные книги",
       "coverKey": "style_2025_window",
-      "description": "Отдельные пасторские проповеди 2020–2025 годов по Псалмам, Притчам, Руфи, пророкам и Посланиям: о молитве, доверии в трудные времена, мире Божьем и верности Христу."
+      "description": "Отдельные пасторские проповеди 2016–2025 годов по Псалмам, Притчам, пророкам, Руфи и Посланиям: о молитве, доверии в трудные времена, христианском мировоззрении и верности Христу."
     }
   ],
   "sermons": [
@@ -1160,7 +1215,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2548,
       "durationDisplay": "42 мин",
       "sizeMb": 19.5,
-      "coverKey": "style_2025_window",
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "молитва",
         "доверие",
@@ -1179,7 +1234,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2081,
       "durationDisplay": "35 мин",
       "sizeMb": 15.9,
-      "coverKey": "style_2025_window",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "молитва",
         "мудрость",
@@ -1198,7 +1253,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2242,
       "durationDisplay": "37 мин",
       "sizeMb": 17.2,
-      "coverKey": "style_2025_window",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "вера",
         "молитва",
@@ -1217,7 +1272,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2732,
       "durationDisplay": "46 мин",
       "sizeMb": 20.9,
-      "coverKey": "style_2025_window",
+      "coverKey": "style_2021_hearth",
       "topics": [
         "доверие",
         "мир",
@@ -1236,7 +1291,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 1950,
       "durationDisplay": "33 мин",
       "sizeMb": 14.9,
-      "coverKey": "style_2025_window",
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "мир",
         "молитва",
@@ -1540,7 +1595,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2406,
       "durationDisplay": "40 мин",
       "sizeMb": 18.4,
-      "coverKey": "style_2024_arch",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "вера",
         "Христос",
@@ -1920,7 +1975,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2078,
       "durationDisplay": "35 мин",
       "sizeMb": 15.9,
-      "coverKey": "style_2024_arch",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "вера",
         "надежда",
@@ -2053,7 +2108,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2451,
       "durationDisplay": "41 мин",
       "sizeMb": 18.7,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "вера",
         "поклонение",
@@ -2072,7 +2127,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2191,
       "durationDisplay": "37 мин",
       "sizeMb": 16.7,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "вера",
         "творение",
@@ -2091,7 +2146,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2453,
       "durationDisplay": "41 мин",
       "sizeMb": 18.7,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "series_hebrews",
       "topics": [
         "вера",
         "уверенность",
@@ -2109,7 +2164,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "12 ноября 2023",
       "durationSec": 2492,
       "durationDisplay": "42 мин",
-      "sizeMb": 19.0,
+      "sizeMb": 19,
       "coverKey": "style_2023_traveler",
       "topics": [
         "вера",
@@ -2129,7 +2184,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2714,
       "durationDisplay": "45 мин",
       "sizeMb": 20.7,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "Христос",
         "крест",
@@ -2148,7 +2203,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2244,
       "durationDisplay": "37 мин",
       "sizeMb": 17.1,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "вера",
         "терпение",
@@ -2167,7 +2222,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2026,
       "durationDisplay": "34 мин",
       "sizeMb": 15.5,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "верность",
         "предостережение",
@@ -2186,7 +2241,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2895,
       "durationDisplay": "48 мин",
       "sizeMb": 22.1,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "series_hebrews",
       "topics": [
         "церковь",
         "общение",
@@ -2224,7 +2279,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2444,
       "durationDisplay": "41 мин",
       "sizeMb": 18.7,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "верность Божья",
         "завет",
@@ -2243,7 +2298,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2604,
       "durationDisplay": "43 мин",
       "sizeMb": 19.9,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "совесть",
         "искупление",
@@ -2262,7 +2317,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2443,
       "durationDisplay": "41 мин",
       "sizeMb": 18.6,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "series_hebrews",
       "topics": [
         "скиния",
         "Первосвященник",
@@ -2300,7 +2355,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2540,
       "durationDisplay": "42 мин",
       "sizeMb": 19.4,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "Новый Завет",
         "сердце",
@@ -2319,7 +2374,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2140,
       "durationDisplay": "36 мин",
       "sizeMb": 16.3,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "Новый Завет",
         "благодать",
@@ -2338,7 +2393,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2270,
       "durationDisplay": "38 мин",
       "sizeMb": 17.3,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "series_hebrews",
       "topics": [
         "Новый Завет",
         "Христос",
@@ -2376,7 +2431,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 1324,
       "durationDisplay": "22 мин",
       "sizeMb": 10.1,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "ходатайство",
         "спасение",
@@ -2394,7 +2449,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "4 июня 2023",
       "durationSec": 2626,
       "durationDisplay": "44 мин",
-      "sizeMb": 20.0,
+      "sizeMb": 20,
       "coverKey": "style_2023_traveler",
       "topics": [
         "Троица",
@@ -2414,7 +2469,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2036,
       "durationDisplay": "34 мин",
       "sizeMb": 15.5,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "Мелхиседек",
         "Первосвященник",
@@ -2433,7 +2488,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2653,
       "durationDisplay": "44 мин",
       "sizeMb": 20.2,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "series_hebrews",
       "topics": [
         "Мелхиседек",
         "Христос",
@@ -2566,7 +2621,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 3262,
       "durationDisplay": "54 мин",
       "sizeMb": 24.9,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "провидение",
         "верность",
@@ -2623,7 +2678,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2665,
       "durationDisplay": "44 мин",
       "sizeMb": 20.3,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "надежда",
         "верность",
@@ -2642,7 +2697,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2510,
       "durationDisplay": "42 мин",
       "sizeMb": 19.2,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "зрелость",
         "рост",
@@ -2680,7 +2735,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2338,
       "durationDisplay": "39 мин",
       "sizeMb": 17.8,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "series_hebrews",
       "topics": [
         "Первосвященник",
         "послушание",
@@ -2718,7 +2773,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 1988,
       "durationDisplay": "33 мин",
       "sizeMb": 15.2,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "Слово Божье",
         "покой",
@@ -2737,7 +2792,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2528,
       "durationDisplay": "42 мин",
       "sizeMb": 19.3,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "покой",
         "вера",
@@ -2756,7 +2811,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2170,
       "durationDisplay": "36 мин",
       "sizeMb": 16.6,
-      "coverKey": "style_2023_traveler",
+      "coverKey": "style_2021_hearth",
       "topics": [
         "защита",
         "доверие",
@@ -2774,7 +2829,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "18 декабря 2022",
       "durationSec": 2621,
       "durationDisplay": "44 мин",
-      "sizeMb": 20.0,
+      "sizeMb": 20,
       "coverKey": "style_2022_carpenter",
       "topics": [
         "неверие",
@@ -2794,7 +2849,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2464,
       "durationDisplay": "41 мин",
       "sizeMb": 18.8,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "послушание",
         "сердце",
@@ -2813,7 +2868,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2141,
       "durationDisplay": "36 мин",
       "sizeMb": 16.3,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "Христос",
         "церковь",
@@ -2832,7 +2887,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2602,
       "durationDisplay": "43 мин",
       "sizeMb": 19.9,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "series_hebrews",
       "topics": [
         "воплощение",
         "свобода",
@@ -2889,7 +2944,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2437,
       "durationDisplay": "41 мин",
       "sizeMb": 18.6,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "спасение",
         "внимательность",
@@ -2908,7 +2963,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 3023,
       "durationDisplay": "50 мин",
       "sizeMb": 23.1,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "спасение",
         "Слово Божье",
@@ -2927,7 +2982,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2728,
       "durationDisplay": "45 мин",
       "sizeMb": 20.8,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "series_hebrews",
       "topics": [
         "величие Христа",
         "ангелы",
@@ -2965,7 +3020,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2600,
       "durationDisplay": "43 мин",
       "sizeMb": 19.8,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "верность",
         "истина",
@@ -2983,7 +3038,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "28 августа 2022",
       "durationSec": 2758,
       "durationDisplay": "46 мин",
-      "sizeMb": 21.0,
+      "sizeMb": 21,
       "coverKey": "series_parables_john",
       "topics": [
         "притчи",
@@ -3021,7 +3076,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "14 августа 2022",
       "durationSec": 2090,
       "durationDisplay": "35 мин",
-      "sizeMb": 16.0,
+      "sizeMb": 16,
       "coverKey": "series_joshua",
       "topics": [
         "Иисус Навин",
@@ -3059,7 +3114,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "31 июля 2022",
       "durationSec": 3150,
       "durationDisplay": "52 мин",
-      "sizeMb": 24.0,
+      "sizeMb": 24,
       "coverKey": "series_joshua",
       "topics": [
         "Иисус Навин",
@@ -3078,7 +3133,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "24 июля 2022",
       "durationSec": 2496,
       "durationDisplay": "42 мин",
-      "sizeMb": 19.0,
+      "sizeMb": 19,
       "coverKey": "series_joshua",
       "topics": [
         "Иисус Навин",
@@ -3154,7 +3209,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "19 июня 2022",
       "durationSec": 2354,
       "durationDisplay": "39 мин",
-      "sizeMb": 18.0,
+      "sizeMb": 18,
       "coverKey": "series_joshua",
       "topics": [
         "Иисус Навин",
@@ -3174,7 +3229,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2556,
       "durationDisplay": "43 мин",
       "sizeMb": 19.5,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "искушение",
         "верность Божья",
@@ -3250,7 +3305,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2141,
       "durationDisplay": "36 мин",
       "sizeMb": 16.3,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2021_hearth",
       "topics": [
         "молитва",
         "милость",
@@ -3345,7 +3400,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2457,
       "durationDisplay": "41 мин",
       "sizeMb": 18.8,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "утешение",
         "любовь Божья",
@@ -3364,7 +3419,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2910,
       "durationDisplay": "48 мин",
       "sizeMb": 22.2,
-      "coverKey": "style_2022_carpenter",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "ходатайство",
         "молитва",
@@ -3401,7 +3456,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "6 марта 2022",
       "durationSec": 3145,
       "durationDisplay": "52 мин",
-      "sizeMb": 24.0,
+      "sizeMb": 24,
       "coverKey": "style_2022_carpenter",
       "topics": [
         "молитва",
@@ -3497,7 +3552,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2600,
       "durationDisplay": "43 мин",
       "sizeMb": 19.8,
-      "coverKey": "style_2021_hearth",
+      "coverKey": "style_2019_gothic_hall",
       "topics": [
         "мудрость",
         "Псалтирь",
@@ -3515,7 +3570,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "31 октября 2021",
       "durationSec": 2229,
       "durationDisplay": "37 мин",
-      "sizeMb": 17.0,
+      "sizeMb": 17,
       "coverKey": "series_heroes_ot",
       "topics": [
         "герои веры",
@@ -3686,8 +3741,8 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "30 мая 2021",
       "durationSec": 2752,
       "durationDisplay": "46 мин",
-      "sizeMb": 21.0,
-      "coverKey": "style_2021_hearth",
+      "sizeMb": 21,
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "мудрость",
         "Притчи",
@@ -3724,7 +3779,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "2 мая 2021",
       "durationSec": 1701,
       "durationDisplay": "28 мин",
-      "sizeMb": 13.0,
+      "sizeMb": 13,
       "coverKey": "style_2021_hearth",
       "topics": [
         "Пасха",
@@ -3762,7 +3817,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "18 апреля 2021",
       "durationSec": 2496,
       "durationDisplay": "42 мин",
-      "sizeMb": 19.0,
+      "sizeMb": 19,
       "coverKey": "series_heroes_ot",
       "topics": [
         "герои веры",
@@ -3876,8 +3931,8 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "7 марта 2021",
       "durationSec": 2229,
       "durationDisplay": "37 мин",
-      "sizeMb": 17.0,
-      "coverKey": "style_2021_hearth",
+      "sizeMb": 17,
+      "coverKey": "style_2017_stained_window",
       "topics": [
         "молитва",
         "вера",
@@ -4142,7 +4197,7 @@ window.SERMON_SITE_DATA = {
       "dateDisplay": "1 ноября 2020",
       "durationSec": 2360,
       "durationDisplay": "39 мин",
-      "sizeMb": 18.0,
+      "sizeMb": 18,
       "coverKey": "series_mark",
       "topics": [
         "Марка",
@@ -4352,7 +4407,7 @@ window.SERMON_SITE_DATA = {
       "durationSec": 2317,
       "durationDisplay": "39 мин",
       "sizeMb": 17.7,
-      "coverKey": "style_2020_hourglass",
+      "coverKey": "style_2018_medieval_library",
       "topics": [
         "доверие",
         "уныние",
@@ -4492,6 +4547,1925 @@ window.SERMON_SITE_DATA = {
         "благодать"
       ],
       "summary": "Рождественская проповедь о Боге, Который превращает долину Ахор — место боли и поражения — в двери надежды через пришествие Иисуса Христа."
+    },
+    {
+      "id": "2019-12-29-christmas-2019-hope",
+      "title": "Надежда Рождества: расцветёт пустыня",
+      "scripture": "Исаия 35",
+      "book": "Исаия",
+      "seriesId": "holidays",
+      "dateIso": "2019-12-29",
+      "dateDisplay": "29 декабря 2019",
+      "durationSec": 1772,
+      "durationDisplay": "30 мин",
+      "sizeMb": 13.5,
+      "coverKey": "holidays",
+      "topics": [
+        "Рождество",
+        "надежда",
+        "Исаия"
+      ],
+      "summary": "Второе рождественское размышление по 35-й главе Исаии: «Укрепите ослабевшие руки… вот Бог ваш, Он придёт и спасёт вас». Обетование о Христе, Который превращает сухую пустыню человеческого сердца в цветущий сад."
+    },
+    {
+      "id": "2019-12-22-christmas-2019-light",
+      "title": "Свет Рождества: пошли свет Твой и истину Твою",
+      "scripture": "Псалтирь 35; 42:3–4",
+      "book": "Псалтирь",
+      "seriesId": "holidays",
+      "dateIso": "2019-12-22",
+      "dateDisplay": "22 декабря 2019",
+      "durationSec": 2506,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.1,
+      "coverKey": "holidays",
+      "topics": [
+        "Рождество",
+        "свет",
+        "Псалтирь"
+      ],
+      "summary": "Первое предрождественское размышление декабря 2019 года по 35-му и 42-му псалмам. В свете Божьем мы видим свет: пришествие Христа ведёт уставшую душу к жертвеннику Божьему, к Богу радости и веселья."
+    },
+    {
+      "id": "2019-12-15-hebr-11-deystvennaya-vera",
+      "title": "Божье Слово и действенная вера",
+      "scripture": "Евреям 11:1–6",
+      "book": "Евреям",
+      "seriesId": "standalone",
+      "dateIso": "2019-12-15",
+      "dateDisplay": "15 декабря 2019",
+      "durationSec": 2174,
+      "durationDisplay": "36 мин",
+      "sizeMb": 16.6,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Евреям",
+        "вера",
+        "Слово Божье"
+      ],
+      "summary": "Что Библия называет верой — осуществлением ожидаемого и уверенностью в невидимом? Размышление о том, как вера, опирающаяся на Божье Слово, угождает Богу и преображает жизнь."
+    },
+    {
+      "id": "2019-12-08-matt-4-spirit-scripture",
+      "title": "Святой Дух и Святой текст: победа в пустыне",
+      "scripture": "Матфея 4:1–11",
+      "book": "Матфея",
+      "seriesId": "standalone",
+      "dateIso": "2019-12-08",
+      "dateDisplay": "8 декабря 2019",
+      "durationSec": 2378,
+      "durationDisplay": "40 мин",
+      "sizeMb": 18.1,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Матфея",
+        "Дух Святой",
+        "Писание"
+      ],
+      "summary": "Искушение Иисуса в пустыне показывает неразрывное единство Духа Святого и написанного Слова Божьего. Как Христос отражал искушения словами «написано», и почему нам одинаково нужны и Дух, и Писание."
+    },
+    {
+      "id": "2019-12-01-phil-2-mirovozzrenie-hrista",
+      "title": "Мировоззрение Христа: те же чувствования, какие и во Христе Иисусе",
+      "scripture": "Филиппийцам 2:1–11",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-12-01",
+      "dateDisplay": "1 декабря 2019",
+      "durationSec": 2267,
+      "durationDisplay": "38 мин",
+      "sizeMb": 17.3,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "мировоззрение",
+        "Филиппийцам",
+        "смирение"
+      ],
+      "summary": "Продолжение темы христианского мировоззрения через призму Филиппийцам 2:1–11. Взгляд Христа на власть, достоинство и ближнего переворачивает земную логику эгоизма и учит жертвенному смирению."
+    },
+    {
+      "id": "2019-11-24-hebr-6-mirovozzrenie",
+      "title": "Христианское мировоззрение: верность и надежда до конца",
+      "scripture": "Евреям 6:10–20",
+      "book": "Евреям",
+      "seriesId": "standalone",
+      "dateIso": "2019-11-24",
+      "dateDisplay": "24 ноября 2019",
+      "durationSec": 2270,
+      "durationDisplay": "38 мин",
+      "sizeMb": 17.3,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "мировоззрение",
+        "Евреям",
+        "надежда"
+      ],
+      "summary": "Как формируется библейское мировоззрение в современном мире? Отправная точка — Евреям 6:10–20: Бог помнит труд любви Своих детей, а наша надежда, как якорь безопасный и крепкий, уходит за завесу."
+    },
+    {
+      "id": "2019-11-17-phil-4-14-20",
+      "title": "Филиппийцам 4:14–20 — Щедрость любви и верность Бога",
+      "scripture": "Филиппийцам 4:14–20",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-11-17",
+      "dateDisplay": "17 ноября 2019",
+      "durationSec": 1690,
+      "durationDisplay": "28 мин",
+      "sizeMb": 12.9,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Филиппийцам",
+        "щедрость",
+        "благодарность"
+      ],
+      "summary": "Завершение Послания к Филиппийцам: благодарность за жертвенное участие церкви и обетование о том, что Бог восполнит всякую нужду нашу по богатству Своему в славе, Христом Иисусом."
+    },
+    {
+      "id": "2019-11-10-phil-4-8-13",
+      "title": "Филиппийцам 4:8–13 — Тайна довольства и «Всё могу в укрепляющем меня»",
+      "scripture": "Филиппийцам 4:8–13",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-11-10",
+      "dateDisplay": "10 ноября 2019",
+      "durationSec": 2519,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.2,
+      "coverKey": "style_2020_hourglass",
+      "topics": [
+        "Филиппийцам",
+        "довольство",
+        "сила во Христе"
+      ],
+      "summary": "О чём помышлять верующему уму и в чём секрет Павла, научившегося быть довольным и в скудости, и в изобилии. Истинный смысл стиха «Всё могу в укрепляющем меня Иисусе Христе»."
+    },
+    {
+      "id": "2019-11-03-phil-4-1-7",
+      "title": "Филиппийцам 4:1–7 — Жить как устроители Божьего Царства",
+      "scripture": "Филиппийцам 4:1–7",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-11-03",
+      "dateDisplay": "3 ноября 2019",
+      "durationSec": 2823,
+      "durationDisplay": "47 мин",
+      "sizeMb": 21.5,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Филиппийцам",
+        "мир Божий",
+        "молитва"
+      ],
+      "summary": "Примирение в общине, кротость, радость в Господе и лекарство от тревоги: «Не заботьтесь ни о чём, но всегда в молитве и прошении с благодарением открывайте свои желания пред Богом»."
+    },
+    {
+      "id": "2019-10-27-phil-3-17-21",
+      "title": "Филиппийцам 3:17–21 — Мудрое сердце и небесное гражданство",
+      "scripture": "Филиппийцам 3:17–21",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-10-27",
+      "dateDisplay": "27 октября 2019",
+      "durationSec": 2710,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.7,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Филиппийцам",
+        "вечность",
+        "мудрость"
+      ],
+      "summary": "«Наше же жительство — на небесах». Как память о небесном гражданстве и ожидании Спасителя формирует мудрое сердце, не порабощённое земными кумирами."
+    },
+    {
+      "id": "2019-10-20-phil-3-1-16",
+      "title": "Филиппийцам 3:1–16 — Превосходство познания Христа",
+      "scripture": "Филиппийцам 3:1–16",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-10-20",
+      "dateDisplay": "20 октября 2019",
+      "durationSec": 2689,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.5,
+      "coverKey": "style_2020_hourglass",
+      "topics": [
+        "Филиппийцам",
+        "познание Христа",
+        "цель"
+      ],
+      "summary": "Павел пересматривает все прежние заслуги и почести в свете встречи со Христом. Забывая заднее и простираясь вперёд, христианин стремится к главному сокровищу — знать Христа и силу воскресения Его."
+    },
+    {
+      "id": "2019-09-29-phil-2",
+      "title": "Филиппийцам 2 — Смирение Христа и сияние среди мира",
+      "scripture": "Филиппийцам 2",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-09-29",
+      "dateDisplay": "29 сентября 2019",
+      "durationSec": 2037,
+      "durationDisplay": "34 мин",
+      "sizeMb": 15.5,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Филиппийцам",
+        "смирение",
+        "Христос"
+      ],
+      "summary": "Величественный гимн о Христе, уничижившем Себя до смерти крестной, и практический призыв к церкви: совершать своё спасение со страхом и трепетом, сияя, как светила в мире, без ропота и сомнений."
+    },
+    {
+      "id": "2019-09-15-phil-1-27-2-1",
+      "title": "Филиппийцам 1:27–2:1 — Наставление в единстве",
+      "scripture": "Филиппийцам 1:27–2:1",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-09-15",
+      "dateDisplay": "15 сентября 2019",
+      "durationSec": 1708,
+      "durationDisplay": "28 мин",
+      "sizeMb": 13,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Филиппийцам",
+        "единство",
+        "Церковь"
+      ],
+      "summary": "Жить достойно благовествования Христова значит стоять в одном духе и единодушно подвизаться за веру евангельскую. О природе подлинного церковного единства, основанного на утешении во Христе."
+    },
+    {
+      "id": "2019-09-01-phil-1-12-26",
+      "title": "Филиппийцам 1:12–26 — Для меня жизнь — Христос",
+      "scripture": "Филиппийцам 1:12–26",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-09-01",
+      "dateDisplay": "1 сентября 2019",
+      "durationSec": 2337,
+      "durationDisplay": "39 мин",
+      "sizeMb": 17.8,
+      "coverKey": "style_2020_hourglass",
+      "topics": [
+        "Филиппийцам",
+        "призвание",
+        "Христос"
+      ],
+      "summary": "Даже римские узы послужили к большему успеху благовествования. Разбор знаменитых слов «для меня жизнь — Христос, и смерть — приобретение»: как центр жизни определяет нашу стойкость в любых обстоятельствах."
+    },
+    {
+      "id": "2019-07-28-phil-1-1-11",
+      "title": "Филиппийцам 1:1–11 — Основание нашей жизни",
+      "scripture": "Филиппийцам 1:1–11",
+      "book": "Филиппийцам",
+      "seriesId": "philippians",
+      "dateIso": "2019-07-28",
+      "dateDisplay": "28 июля 2019",
+      "durationSec": 2168,
+      "durationDisplay": "36 мин",
+      "sizeMb": 16.5,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Филиппийцам",
+        "благодарность",
+        "радость"
+      ],
+      "summary": "Начало серии по Посланию к Филиппийцам: апостол Павел пишет из темницы, но начинает с радости и уверенности, что «начавший в вас доброе дело будет совершать его даже до дня Иисуса Христа»."
+    },
+    {
+      "id": "2019-06-16-john-13-washing-feet",
+      "title": "Евангелие от Иоанна 13 — Иисус умывает ноги ученикам",
+      "scripture": "Иоанна 13",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-06-16",
+      "dateDisplay": "16 июня 2019",
+      "durationSec": 2328,
+      "durationDisplay": "39 мин",
+      "sizeMb": 17.8,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "смирение",
+        "служение"
+      ],
+      "summary": "Зная, что Отец всё отдал в руки Его, Господь берёт полотенце и умывает ноги ученикам — даже Иуде. Незабываемый урок христианского величия через смиренное служение друг другу."
+    },
+    {
+      "id": "2019-06-09-john-12-reckless-love",
+      "title": "Евангелие от Иоанна 12 — Безрассудная любовь",
+      "scripture": "Иоанна 12",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-06-09",
+      "dateDisplay": "9 июня 2019",
+      "durationSec": 2558,
+      "durationDisplay": "43 мин",
+      "sizeMb": 19.5,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иоанна",
+        "любовь",
+        "поклонение"
+      ],
+      "summary": "Мария в Вифании разбивает драгоценный сосуд мира у ног Иисуса — поступок, который расчётливому Иуде кажется расточительством. О том, как жертвенная любовь отвечает на безмерную любовь Христа, идущего на крест."
+    },
+    {
+      "id": "2019-06-02-john-11-jesus-lazarus",
+      "title": "Евангелие от Иоанна 11 — Иисус и Лазарь: слёзы и власть Жизни",
+      "scripture": "Иоанна 11",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-06-02",
+      "dateDisplay": "2 июня 2019",
+      "durationSec": 2567,
+      "durationDisplay": "43 мин",
+      "sizeMb": 19.6,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иоанна",
+        "воскресение",
+        "сострадание"
+      ],
+      "summary": "Возвращение к 11-й главе Иоанна: перед лицом утраты Христос не предлагает сухих формул, но входит в скорбь Марфы и Марии и являет славу Бога, побеждающего смерть."
+    },
+    {
+      "id": "2019-05-26-john-15-9-17-ending",
+      "title": "Евангелие от Иоанна 15:9–17 — Жизнь в Духе: пребудьте в любви Моей",
+      "scripture": "Иоанна 15:9–17",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-05-26",
+      "dateDisplay": "26 мая 2019",
+      "durationSec": 2670,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.4,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Иоанна",
+        "любовь",
+        "дружба с Богом"
+      ],
+      "summary": "Завершение размышлений о жизни в Духе: Иисус называет учеников не рабами, а друзьями и оставляет главную заповедь — любить друг друга той же жертвенной любовью, которой Он возлюбил нас."
+    },
+    {
+      "id": "2019-05-19-john-15-abide",
+      "title": "Евангелие от Иоанна 15:1–17 — Пребудьте во Мне",
+      "scripture": "Иоанна 15:1–17",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-05-19",
+      "dateDisplay": "19 мая 2019",
+      "durationSec": 2527,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.3,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "лоза",
+        "плод"
+      ],
+      "summary": "Образ виноградной лозы и ветвей: духовный плод рождается не от надрывного самопринуждения, а от постоянного пребывания во Христе и в Его слове."
+    },
+    {
+      "id": "2019-05-12-john-14-16-spirit-life",
+      "title": "Евангелие от Иоанна 14, 16 — Жизнь в Духе (размышление)",
+      "scripture": "Иоанна 14; 16",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-05-12",
+      "dateDisplay": "12 мая 2019",
+      "durationSec": 2452,
+      "durationDisplay": "41 мин",
+      "sizeMb": 18.7,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иоанна",
+        "Дух Святой",
+        "Утешитель"
+      ],
+      "summary": "Обетование Христа о Другом Утешителе в Прощальной беседе. Как Дух Истины наставляет, обличает, утешает и делает присутствие Христа живой реальностью в повседневной жизни христианина."
+    },
+    {
+      "id": "2019-05-05-john-17-selective-blindness",
+      "title": "Евангелие от Иоанна 17 — Избирательная слепота и молитва Христа",
+      "scripture": "Иоанна 17",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-05-05",
+      "dateDisplay": "5 мая 2019",
+      "durationSec": 2705,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.6,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иоанна",
+        "молитва",
+        "единство"
+      ],
+      "summary": "Погружение в Первосвященническую молитву Иисуса Христа: почему мы так легко не замечаем главного и как молитва Спасителя о нашем единстве и освящении истиной исцеляет духовную близорукость."
+    },
+    {
+      "id": "2019-04-28-easter-2019-john-20",
+      "title": "Пасха 2019: Мир вам! — Встречи с Воскресшим",
+      "scripture": "Иоанна 20",
+      "book": "Иоанна",
+      "seriesId": "holidays",
+      "dateIso": "2019-04-28",
+      "dateDisplay": "28 апреля 2019",
+      "durationSec": 2423,
+      "durationDisplay": "40 мин",
+      "sizeMb": 18.5,
+      "coverKey": "holidays",
+      "topics": [
+        "Пасха",
+        "Иоанна",
+        "воскресение"
+      ],
+      "summary": "Пасхальное размышление по 20-й главе Евангелия от Иоанна: Мария Магдалина у гроба, испуганные ученики за запертыми дверями и сомневающийся Фома. Воскресший Христос каждому дарит Свой мир и возрождает веру."
+    },
+    {
+      "id": "2019-04-14-3john-1-5-life-of-spirit",
+      "title": "Жизнь в Духе: преуспевание души и хождение в истине",
+      "scripture": "3 Иоанна 1–5",
+      "book": "3 Иоанна",
+      "seriesId": "standalone",
+      "dateIso": "2019-04-14",
+      "dateDisplay": "14 апреля 2019",
+      "durationSec": 2990,
+      "durationDisplay": "50 мин",
+      "sizeMb": 22.8,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "3 Иоанна",
+        "духовная жизнь",
+        "истина"
+      ],
+      "summary": "Письмо апостола Иоанна возлюбленному Гаию: подлинное благополучие начинается с преуспевания души и верного хождения в истине. О связи внутренней духовной жизни с гостеприимством и любовью к братьям."
+    },
+    {
+      "id": "2019-04-07-john-10-22-42",
+      "title": "Евангелие от Иоанна 10:22–42 — Господь — Пастырь мой: в Его руке",
+      "scripture": "Иоанна 10:22–42",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-04-07",
+      "dateDisplay": "7 апреля 2019",
+      "durationSec": 2728,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.8,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Иоанна",
+        "безопасность",
+        "верность"
+      ],
+      "summary": "«Овцы Мои слушаются голоса Моего… и никто не похитит их из руки Моей». Утешительное обетование о незыблемой сохранности верующих в руках Христа и Небесного Отца."
+    },
+    {
+      "id": "2019-03-10-john-10-1-18",
+      "title": "Евангелие от Иоанна 10:1–18 — Пастырь Добрый",
+      "scripture": "Иоанна 10:1–18",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-03-10",
+      "dateDisplay": "10 марта 2019",
+      "durationSec": 2327,
+      "durationDisplay": "39 мин",
+      "sizeMb": 17.8,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "Добрый Пастырь",
+        "забота"
+      ],
+      "summary": "Контраст между наёмником, бегущим в час опасности, и Добрым Пастырем, Который знает Своих овец по имени и полагает за них Свою жизнь. О жизни с избытком под водительством Христа."
+    },
+    {
+      "id": "2019-02-24-john-9-13-41",
+      "title": "Евангелие от Иоанна 9:13–41 — Прозрение сердца и духовная слепота (ч. 2)",
+      "scripture": "Иоанна 9:13–41",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-02-24",
+      "dateDisplay": "24 февраля 2019",
+      "durationSec": 2218,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.9,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иоанна",
+        "вера",
+        "смирение"
+      ],
+      "summary": "Бывший слепец шаг за шагом узнаёт в Иисусе Сына Божьего, пока уверенные в своей правоте фарисеи остаются слепы. Самая опасная слепота — считать, что мы уже всё видим без Христа."
+    },
+    {
+      "id": "2019-02-10-john-9-1-12",
+      "title": "Евангелие от Иоанна 9:1–12 — Исцеление слепорождённого (ч. 1)",
+      "scripture": "Иоанна 9:1–12",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-02-10",
+      "dateDisplay": "10 февраля 2019",
+      "durationSec": 1910,
+      "durationDisplay": "32 мин",
+      "sizeMb": 14.6,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иоанна",
+        "исцеление",
+        "страдания"
+      ],
+      "summary": "Ученики спрашивают о виновнике беды, а Иисус отвечает: «Чтобы на нём явились дела Божии». Первая часть разбора 9-й главы Иоанна — о взгляде Бога на человеческую немощь и силе послушания."
+    },
+    {
+      "id": "2019-01-27-john-8-light",
+      "title": "Евангелие от Иоанна 8 — Свет миру и истинная свобода (ч. 2)",
+      "scripture": "Иоанна 8:12–59",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2019-01-27",
+      "dateDisplay": "27 января 2019",
+      "durationSec": 2497,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Иоанна",
+        "свет",
+        "свобода"
+      ],
+      "summary": "«Я свет миру; кто последует за Мною, тот не будет ходить во тьме». Разбор 8-й главы Иоанна о познании истины, освобождающей от рабства греха, и о вечном величии Христа «прежде нежели был Авраам»."
+    },
+    {
+      "id": "2019-01-20-epiphany-lamb-of-god",
+      "title": "Богоявление: Вот Агнец Божий",
+      "scripture": "Иоанна 1:29–34",
+      "book": "Иоанна",
+      "seriesId": "holidays",
+      "dateIso": "2019-01-20",
+      "dateDisplay": "20 января 2019",
+      "durationSec": 1828,
+      "durationDisplay": "30 мин",
+      "sizeMb": 13.9,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Богоявление",
+        "любовь",
+        "Агнец Божий"
+      ],
+      "summary": "В праздник Богоявления мы вслушиваемся в свидетельство Иоанна Крестителя — «Вот Агнец Божий, Который берёт на Себя грех мира» — и видим, как встреча с этой любовью преобразила «сына грома» Иоанна в апостола любви."
+    },
+    {
+      "id": "2019-01-06-christmas-2019",
+      "title": "Рождество Христово 2019",
+      "scripture": "Евангелия",
+      "book": "Евангелия",
+      "seriesId": "holidays",
+      "dateIso": "2019-01-06",
+      "dateDisplay": "6 января 2019",
+      "durationSec": 2535,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.3,
+      "coverKey": "holidays",
+      "topics": [
+        "Рождество",
+        "воплощение",
+        "надежда"
+      ],
+      "summary": "Рождественское слово 2019 года о приходе Спасителя в мир. Тайна Вифлеема напоминает: Бог не остался далёким наблюдателем, но вошёл в нашу историю, чтобы спасти и исцелить Свой народ."
+    },
+    {
+      "id": "2018-12-23-john-8-1-12",
+      "title": "Евангелие от Иоанна 8:1–12 — Христос и грешница: благодать и истина",
+      "scripture": "Иоанна 8:1–12",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-12-23",
+      "dateDisplay": "23 декабря 2018",
+      "durationSec": 2222,
+      "durationDisplay": "37 мин",
+      "sizeMb": 17,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "милость",
+        "прощение"
+      ],
+      "summary": "«И Я не осуждаю тебя; иди и впредь не греши». Встреча Христа с женщиной, взятой в прелюбодеянии, открывает совершенное равновесие Божьей милости и святости, перед которой падают камни лицемерия."
+    },
+    {
+      "id": "2018-12-09-john-6-bread-2",
+      "title": "Евангелие от Иоанна 6:26–71 — «К кому нам идти?» (ч. 2)",
+      "scripture": "Иоанна 6:26–71",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-12-09",
+      "dateDisplay": "9 декабря 2018",
+      "durationSec": 2339,
+      "durationDisplay": "39 мин",
+      "sizeMb": 17.8,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иоанна",
+        "ученичество",
+        "верность"
+      ],
+      "summary": "Когда слова Христа кажутся трудными, многие ученики отходят назад — но Пётр отвечает: «Господи! к кому нам идти? Ты имеешь глаголы вечной жизни». О подлинной верности, когда вера перестаёт быть удобной."
+    },
+    {
+      "id": "2018-11-25-john-6-bread-1",
+      "title": "Евангелие от Иоанна 6:26–71 — Хлеб жизни (ч. 1)",
+      "scripture": "Иоанна 6:26–71",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-11-25",
+      "dateDisplay": "25 ноября 2018",
+      "durationSec": 2816,
+      "durationDisplay": "47 мин",
+      "sizeMb": 21.5,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иоанна",
+        "Хлеб жизни",
+        "спасение"
+      ],
+      "summary": "Толпа ищет Христа ради земного хлеба, но Он предлагает Себя Самого как Хлеб, сшедший с небес. Первая часть беседы о том, что значит приходить ко Христу и питаться Им верою."
+    },
+    {
+      "id": "2018-11-11-john-6-5000",
+      "title": "Евангелие от Иоанна 6:1–21 — Насыщение пяти тысяч и хождение по водам",
+      "scripture": "Иоанна 6:1–21",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-11-11",
+      "dateDisplay": "11 ноября 2018",
+      "durationSec": 2194,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.7,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Иоанна",
+        "чудеса",
+        "доверие"
+      ],
+      "summary": "Пять хлебов и две рыбки в руках Иисуса кормят тысячи, а в ночном шторме звучит Его голос: «Это Я, не бойтесь». Господь испытывает нашу веру не чтобы унизить, а чтобы научить доверять Ему в нужде и буре."
+    },
+    {
+      "id": "2018-11-04-john-5-jesus-is-god",
+      "title": "Евангелие от Иоанна 5:16–47 — Иисус есть Бог",
+      "scripture": "Иоанна 5:16–47",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-11-04",
+      "dateDisplay": "4 ноября 2018",
+      "durationSec": 2276,
+      "durationDisplay": "38 мин",
+      "sizeMb": 17.4,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "Христос",
+        "божественность"
+      ],
+      "summary": "После исцеления в субботу Иисус прямо свидетельствует о Своём единстве с Отцом. Разбор свидетельств Писания о божественной природе Христа и о том, почему знание букв Библии без любви к Нему оставляет сердце пустым."
+    },
+    {
+      "id": "2018-10-28-john-4-nobleman",
+      "title": "Евангелие от Иоанна 4:31–54 — Сын царедворца: верить слову до чуда",
+      "scripture": "Иоанна 4:31–54",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-10-28",
+      "dateDisplay": "28 октября 2018",
+      "durationSec": 2158,
+      "durationDisplay": "36 мин",
+      "sizeMb": 16.5,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иоанна",
+        "вера",
+        "Слово Божье"
+      ],
+      "summary": "Второе знамение в Галилее: царедворец просит Иисуса прийти к умирающему сыну, но слышит лишь слово — «пойди, сын твой здоров». О росте веры, которая опирается на слово Христа прежде видимого знака."
+    },
+    {
+      "id": "2018-10-21-john-4-samaritan",
+      "title": "Евангелие от Иоанна 4:1–30 — Самарянка и источник воды живой",
+      "scripture": "Иоанна 4:1–30",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-10-21",
+      "dateDisplay": "21 октября 2018",
+      "durationSec": 1923,
+      "durationDisplay": "32 мин",
+      "sizeMb": 14.7,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иоанна",
+        "живая вода",
+        "благодать"
+      ],
+      "summary": "Почему Христос намеренно проходит через Самарию и говорит с отверженной женщиной у колодца? Глубокое исследование того, как Спаситель мягко прикасается к нашей боли и дарует воду, утоляющую жажду навеки."
+    },
+    {
+      "id": "2018-10-14-john-3-nicodemus",
+      "title": "Евангелие от Иоанна 3 — Никодим: родиться свыше",
+      "scripture": "Иоанна 3",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-10-14",
+      "dateDisplay": "14 октября 2018",
+      "durationSec": 2494,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Иоанна",
+        "рождение свыше",
+        "благодать"
+      ],
+      "summary": "Ночной разговор с учителем Израиля Никодимом. Религиозного опыта и добрых намерений недостаточно — человеку нужно новое сердце, рождённое от Духа, и взгляд веры на вознесённого Христа."
+    },
+    {
+      "id": "2018-09-30-john-2-12-25",
+      "title": "Евангелие от Иоанна 2:12–25 — Очищение храма и истинный Храм",
+      "scripture": "Иоанна 2:12–25",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-09-30",
+      "dateDisplay": "30 сентября 2018",
+      "durationSec": 2704,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.6,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "поклонение",
+        "храм"
+      ],
+      "summary": "Ревность Иисуса о доме Отца и загадочные слова о храме тела Его. Проповедь о том, как легко превратить веру в торговлю и как Христос Сам становится местом нашей встречи с Богом."
+    },
+    {
+      "id": "2018-09-23-john-2-1-11",
+      "title": "Евангелие от Иоанна 2:1–11 — Брак в Кане: лучшее вино доселе",
+      "scripture": "Иоанна 2:1–11",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-09-23",
+      "dateDisplay": "23 сентября 2018",
+      "durationSec": 2661,
+      "durationDisplay": "44 мин",
+      "sizeMb": 20.3,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иоанна",
+        "чудеса",
+        "радость"
+      ],
+      "summary": "Первое знамение Иисуса в Кане Галилейской: превращение воды очищения в вино радости. Христос приходит не отнять радость жизни, а преобразить обыденность и явить Свою славу."
+    },
+    {
+      "id": "2018-09-09-john-1-nathanael",
+      "title": "Евангелие от Иоанна 1:45–51 — Нафанаил: «Пойди и посмотри»",
+      "scripture": "Иоанна 1:45–51",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-09-09",
+      "dateDisplay": "9 сентября 2018",
+      "durationSec": 2690,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.5,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иоанна",
+        "ученичество",
+        "встреча"
+      ],
+      "summary": "Начало большого цикла по Евангелию от Иоанна: честный скептик Нафанаил встречает Того, Кто видел его ещё под смоковницей. Как личная встреча со Христом разрушает предубеждения и открывает небо."
+    },
+    {
+      "id": "2018-08-26-1tsar-23-david-jonathan",
+      "title": "Надежда: Давид и Ионафан — укрепить руки в Боге",
+      "scripture": "1 Царств 23",
+      "book": "1 Царств",
+      "seriesId": "heroes-of-faith",
+      "dateIso": "2018-08-26",
+      "dateDisplay": "26 августа 2018",
+      "durationSec": 2172,
+      "durationDisplay": "36 мин",
+      "sizeMb": 16.6,
+      "coverKey": "series_heroes_ot",
+      "topics": [
+        "герои веры",
+        "дружба",
+        "надежда"
+      ],
+      "summary": "В самый тёмный час скитаний Давида в пустыне Зиф к нему приходит Ионафан, чтобы «укрепить его упованием на Бога». Проповедь о жертвенной христианской дружбе, которая возвращает надежду."
+    },
+    {
+      "id": "2018-08-19-james-5-19-20",
+      "title": "Послание Иакова 5:19–20 — Вернуть заблудшего брата",
+      "scripture": "Иакова 5:19–20",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-08-19",
+      "dateDisplay": "19 августа 2018",
+      "durationSec": 1643,
+      "durationDisplay": "27 мин",
+      "sizeMb": 12.5,
+      "coverKey": "style_2022_carpenter",
+      "topics": [
+        "Иакова",
+        "Церковь",
+        "любовь"
+      ],
+      "summary": "Финальный аккорд Послания Иакова: взаимная забота в церкви. Не равнодушие и не злорадство, а деятельная любовь, способная бережно вернуть оступившегося человека на путь истины."
+    },
+    {
+      "id": "2018-08-12-james-4-11-5-11",
+      "title": "Послание Иакова 4:11–5:11 — «Если угодно будет Господу» и долготерпение",
+      "scripture": "Иакова 4:11–5:11",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-08-12",
+      "dateDisplay": "12 августа 2018",
+      "durationSec": 2197,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.8,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иакова",
+        "терпение",
+        "воля Божья"
+      ],
+      "summary": "Отказ от осуждения брата, трезвость в земных планах («жизнь ваша — пар») и призыв к терпению подобно земледельцу, ожидающему драгоценного плода. Господь весьма милосерд и сострадателен."
+    },
+    {
+      "id": "2018-07-22-james-4-1-10",
+      "title": "Послание Иакова 4:1–10 — Источник вражды и приближение к Богу",
+      "scripture": "Иакова 4:1–10",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-07-22",
+      "dateDisplay": "22 июля 2018",
+      "durationSec": 2079,
+      "durationDisplay": "35 мин",
+      "sizeMb": 15.9,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иакова",
+        "смирение",
+        "покаяние"
+      ],
+      "summary": "Откуда берутся вражда и распри среди людей? Иаков вскрывает корень конфликтов в неудовлетворённых вожделениях сердца и указывает путь исцеления: смириться перед Господом и приблизиться к Нему."
+    },
+    {
+      "id": "2018-07-08-james-3",
+      "title": "Послание Иакова 3 — Власть языка и мудрость, сходящая свыше",
+      "scripture": "Иакова 3",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-07-08",
+      "dateDisplay": "8 июля 2018",
+      "durationSec": 2050,
+      "durationDisplay": "34 мин",
+      "sizeMb": 15.6,
+      "coverKey": "style_2022_carpenter",
+      "topics": [
+        "Иакова",
+        "слова",
+        "мудрость"
+      ],
+      "summary": "Маленький руль направляет огромный корабль, а маленькая искра сжигает лес. Третья глава Иакова говорит об ответственности за наши слова и противопоставляет земную зависть мирной мудрости свыше."
+    },
+    {
+      "id": "2018-07-01-james-2-14-23",
+      "title": "Послание Иакова 2:14–23 — Живая вера и её плоды",
+      "scripture": "Иакова 2:14–23",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-07-01",
+      "dateDisplay": "1 июля 2018",
+      "durationSec": 1204,
+      "durationDisplay": "20 мин",
+      "sizeMb": 9.2,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Иакова",
+        "вера",
+        "дела"
+      ],
+      "summary": "Противоречит ли Иаков апостолу Павлу? Глубокий разбор знаменитого отрывка о вере без дел: спасает одна живая вера во Христа, но подлинная вера никогда не остаётся бездейственной и холодной."
+    },
+    {
+      "id": "2018-06-17-james-1-19-27",
+      "title": "Послание Иакова 1:19–27 — Зеркало Слова и чистое благочестие",
+      "scripture": "Иакова 1:19–27",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-06-17",
+      "dateDisplay": "17 июня 2018",
+      "durationSec": 2443,
+      "durationDisplay": "41 мин",
+      "sizeMb": 18.6,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Иакова",
+        "Слово Божье",
+        "благочестие"
+      ],
+      "summary": "Быть скорым на слышание, медленным на слова и медленным на гнев. Иаков сравнивает Писание с зеркалом и показывает, как подлинная вера проявляется в обуздании языка и милосердии к нуждающимся."
+    },
+    {
+      "id": "2018-06-03-james-1-1-22",
+      "title": "Послание Иакова 1:1–22 — Радость в испытаниях и мудрость свыше",
+      "scripture": "Иакова 1:1–22",
+      "book": "Иакова",
+      "seriesId": "james",
+      "dateIso": "2018-06-03",
+      "dateDisplay": "3 июня 2018",
+      "durationSec": 2960,
+      "durationDisplay": "49 мин",
+      "sizeMb": 22.6,
+      "coverKey": "style_2022_carpenter",
+      "topics": [
+        "Иакова",
+        "испытания",
+        "мудрость"
+      ],
+      "summary": "Начало разбора Послания Иакова: как проходить через искушения и скорби с терпением, просить мудрости без сомнения и быть не только слушателем, но исполнителем Слова."
+    },
+    {
+      "id": "2018-05-27-4kings-13-arrows",
+      "title": "Елисей: Бей стрелами по земле",
+      "scripture": "4 Царств 13:14–21",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-05-27",
+      "dateDisplay": "27 мая 2018",
+      "durationSec": 2203,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.8,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Елисей",
+        "ревностность",
+        "победа"
+      ],
+      "summary": "Последняя встреча умирающего пророка Елисея с царём Иоасом. Почему полусердечная вера, остановившаяся после трёх ударов стрелами, лишает нас полноты побед, приготовленных Богом."
+    },
+    {
+      "id": "2018-05-20-4kings-8-who-am-i",
+      "title": "Елисей: Кто я такой?",
+      "scripture": "4 Царств 8:7–15",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-05-20",
+      "dateDisplay": "20 мая 2018",
+      "durationSec": 2490,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19,
+      "coverKey": "style_2023_traveler",
+      "topics": [
+        "Елисей",
+        "сердце",
+        "бодрствование"
+      ],
+      "summary": "Азаил искренне ужасается пророчеству Елисея о зле, которое он сам вскоре совершит: «Что такое раб твой, пёс, чтобы мог сделать такое великое дело?». Трезвый библейский взгляд на обманчивость человеческого сердца."
+    },
+    {
+      "id": "2018-05-13-4kings-8-history",
+      "title": "Елисей: В какой истории мы живём?",
+      "scripture": "4 Царств 8:1–6",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-05-13",
+      "dateDisplay": "13 мая 2018",
+      "durationSec": 2876,
+      "durationDisplay": "48 мин",
+      "sizeMb": 21.9,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Елисей",
+        "провидение",
+        "история"
+      ],
+      "summary": "Удивительное совпадение в 4 Царств 8:1–6: женщина возвращается просить о своём доме ровно в ту минуту, когда царь слушает рассказ о чуде в её семье. В Божьей истории нет случайностей."
+    },
+    {
+      "id": "2018-05-09-4kings-7-believe-word",
+      "title": "Елисей: Верить слову человека Божьего",
+      "scripture": "4 Царств 7",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-05-09",
+      "dateDisplay": "9 мая 2018",
+      "durationSec": 2215,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.9,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Елисей",
+        "вера",
+        "Слово Божье"
+      ],
+      "summary": "Осаждённая и голодающая Самария слышит невероятное обещание изобилия уже на завтрашний день. История четырёх прокажённых и неверующего сановника — яркий урок доверия Слову Божьему вопреки безнадёжности."
+    },
+    {
+      "id": "2018-04-29-4kings-4-miracles",
+      "title": "Елисей: С кем случаются чудеса?",
+      "scripture": "4 Царств 4",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-04-29",
+      "dateDisplay": "29 апреля 2018",
+      "durationSec": 2712,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.7,
+      "coverKey": "style_2023_traveler",
+      "topics": [
+        "Елисей",
+        "чудеса",
+        "нужда"
+      ],
+      "summary": "Вдова пророка с одним сосудом масла и сонамитянка, принявшая человека Божьего. Четвёртая глава 4 Царств показывает, как Божья милость приходит в простые дома, где есть искренность, нужда и вера."
+    },
+    {
+      "id": "2018-04-22-4kings-3-three-kings",
+      "title": "Елисей: Спасение трёх царей",
+      "scripture": "4 Царств 3",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-04-22",
+      "dateDisplay": "22 апреля 2018",
+      "durationSec": 2884,
+      "durationDisplay": "48 мин",
+      "sizeMb": 22,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Елисей",
+        "чудеса",
+        "послушание"
+      ],
+      "summary": "Трое царей в безводной пустыне оказываются на грани гибели, но Господь велит: «Делайте на сей долине ров за рвом». Иногда Бог посылает воду благодати без ветра и дождя, но ждёт нашего шага веры."
+    },
+    {
+      "id": "2018-04-08-easter-2018",
+      "title": "Пасха 2018: Воскресение Христово",
+      "scripture": "Евангелия",
+      "book": "Евангелия",
+      "seriesId": "holidays",
+      "dateIso": "2018-04-08",
+      "dateDisplay": "8 апреля 2018",
+      "durationSec": 2152,
+      "durationDisplay": "36 мин",
+      "sizeMb": 16.4,
+      "coverKey": "holidays",
+      "topics": [
+        "Пасха",
+        "воскресение",
+        "радость"
+      ],
+      "summary": "Пасхальная проповедь 2018 года о победе Иисуса Христа над грехом и смертью. Пустая гробница меняет взгляд на прошлое, настоящее и вечность каждого верующего."
+    },
+    {
+      "id": "2018-03-25-4kings-2-elisha-2",
+      "title": "Елисей: Где Господь, Бог Илии? (ч. 2)",
+      "scripture": "4 Царств 2",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-03-25",
+      "dateDisplay": "25 марта 2018",
+      "durationSec": 2400,
+      "durationDisplay": "40 мин",
+      "sizeMb": 18.3,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Елисей",
+        "призвание",
+        "сила Божья"
+      ],
+      "summary": "Илия взят на небо, а перед Елисеем — воды Иордана и упавшая милоть. Бог меняет людей и поколения, но Его сила и верность остаются неизменными для тех, кто доверяет Ему."
+    },
+    {
+      "id": "2018-03-11-4kings-2-elisha-1",
+      "title": "Елисей: Призвание пророка (ч. 1)",
+      "scripture": "4 Царств 2",
+      "book": "4 Царств",
+      "seriesId": "elisha",
+      "dateIso": "2018-03-11",
+      "dateDisplay": "11 марта 2018",
+      "durationSec": 2676,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.4,
+      "coverKey": "style_2023_traveler",
+      "topics": [
+        "Елисей",
+        "призвание",
+        "верность"
+      ],
+      "summary": "Последний путь Илии и Елисея от Галгала до Иордана. История верного ученика, который отказывается оставить своего наставника и ищет не внешнего статуса, а двойного духа служения."
+    },
+    {
+      "id": "2018-02-25-hebr-2-elisha-mechanics",
+      "title": "Елисей: Механика чуда",
+      "scripture": "Евреям 2:1–12; 4 Царств",
+      "book": "Евреям",
+      "seriesId": "elisha",
+      "dateIso": "2018-02-25",
+      "dateDisplay": "25 февраля 2018",
+      "durationSec": 3299,
+      "durationDisplay": "55 мин",
+      "sizeMb": 25.2,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Елисей",
+        "чудеса",
+        "вера"
+      ],
+      "summary": "Вступительная проповедь к серии о пророке Елисее: зачем Бог совершает чудеса в Писании и как не пройти мимо самого главного чуда — живого спасения во Христе."
+    },
+    {
+      "id": "2018-02-11-luke-2-simeon",
+      "title": "Мечта Симеона",
+      "scripture": "Луки 2:25–32",
+      "book": "Луки",
+      "seriesId": "standalone",
+      "dateIso": "2018-02-11",
+      "dateDisplay": "11 февраля 2018",
+      "durationSec": 2541,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.4,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Луки",
+        "ожидание",
+        "Христос"
+      ],
+      "summary": "Праведный Симеон прожил долгую жизнь в ожидании утешения Израилева и обрёл полный мир, взяв на руки Младенца Иисуса. О том, какая мечта достойна целой человеческой жизни."
+    },
+    {
+      "id": "2018-02-04-1pet-4-stradaniya",
+      "title": "Страдания по воле Божьей",
+      "scripture": "1 Петра 4:1–2",
+      "book": "1 Петра",
+      "seriesId": "standalone",
+      "dateIso": "2018-02-04",
+      "dateDisplay": "4 февраля 2018",
+      "durationSec": 1751,
+      "durationDisplay": "29 мин",
+      "sizeMb": 13.4,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "1 Петра",
+        "испытания",
+        "святость"
+      ],
+      "summary": "Что значит «вооружиться той же мыслью», что и страдавший плотью Христос? Апостол Пётр показывает, как верность Богу в скорбях очищает желания сердца и освобождает от власти греха."
+    },
+    {
+      "id": "2018-01-21-john-4-outlook-change",
+      "title": "Перемена взгляда: встреча у колодца",
+      "scripture": "Иоанна 4:4–26",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2018-01-21",
+      "dateDisplay": "21 января 2018",
+      "durationSec": 2130,
+      "durationDisplay": "35 мин",
+      "sizeMb": 16.2,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Иоанна",
+        "живая вода",
+        "поклонение"
+      ],
+      "summary": "Беседа Иисуса с самарянкой шаг за шагом меняет её представление о себе, о религии и о Боге. Встреча со Христом снимает жажду сердца и открывает истинное поклонение в духе и истине."
+    },
+    {
+      "id": "2018-01-07-christmas-2018",
+      "title": "Рождество Христово 2018",
+      "scripture": "Евангелия",
+      "book": "Евангелия",
+      "seriesId": "holidays",
+      "dateIso": "2018-01-07",
+      "dateDisplay": "7 января 2018",
+      "durationSec": 1313,
+      "durationDisplay": "22 мин",
+      "sizeMb": 10,
+      "coverKey": "holidays",
+      "topics": [
+        "Рождество",
+        "воплощение",
+        "мир"
+      ],
+      "summary": "Рождественская проповедь 2018 года о Боге, Который стал человеком, чтобы вернуть нам мир с Отцом и живую надежду посреди тревожного мира."
+    },
+    {
+      "id": "2017-12-31-galatians-4-4-new-year",
+      "title": "Полнота времени: новогоднее размышление",
+      "scripture": "Галатам 4:4–7",
+      "book": "Галатам",
+      "seriesId": "holidays",
+      "dateIso": "2017-12-31",
+      "dateDisplay": "31 декабря 2017",
+      "durationSec": 1818,
+      "durationDisplay": "30 мин",
+      "sizeMb": 13.9,
+      "coverKey": "style_2020_hourglass",
+      "topics": [
+        "Новый год",
+        "время",
+        "усыновление"
+      ],
+      "summary": "На рубеже уходящего и нового года апостол Павел напоминает о «полноте времени», в которую Бог послал Сына Своего. Наше время не случайно и не пусто — оно находится в руках Отца, усыновившего нас во Христе."
+    },
+    {
+      "id": "2017-12-24-malachi",
+      "title": "Книга Малахии: диалог с уставшим сердцем",
+      "scripture": "Малахия 1–4",
+      "book": "Малахия",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-12-24",
+      "dateDisplay": "24 декабря 2017",
+      "durationSec": 3330,
+      "durationDisplay": "56 мин",
+      "sizeMb": 25.4,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "пророки",
+        "верность",
+        "ожидание"
+      ],
+      "summary": "Заключительная книга Ветхого Завета звучит как честный разговор Бога с народом, чья вера стала формальной. Над усталостью и цинизмом восходит обетование о Солнце правды и исцелении в лучах Его."
+    },
+    {
+      "id": "2017-11-19-jeremiah-29",
+      "title": "Царские уроки: Иеремия 29 — письмо в плен и надежда на будущее",
+      "scripture": "Иеремия 29",
+      "book": "Иеремия",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-11-19",
+      "dateDisplay": "19 ноября 2017",
+      "durationSec": 2103,
+      "durationDisplay": "35 мин",
+      "sizeMb": 16,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Царские уроки",
+        "надежда",
+        "молитва"
+      ],
+      "summary": "Как жить, трудиться и молиться за благосостояние города, когда ты оказался в плену обстоятельств? Письмо Иеремии изгнанникам раскрывает Божьи намерения во благо и обетование: «Взыщете Меня и найдёте»."
+    },
+    {
+      "id": "2017-11-12-sedekia",
+      "title": "Царские уроки: Седекия — трагедия ожесточённого сердца",
+      "scripture": "2 Паралипоменон 36",
+      "book": "2 Паралипоменон",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-11-12",
+      "dateDisplay": "12 ноября 2017",
+      "durationSec": 2728,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.8,
+      "coverKey": "style_2020_hourglass",
+      "topics": [
+        "Царские уроки",
+        "верность",
+        "суд"
+      ],
+      "summary": "Последний царь Иудеи, не захотевший смириться перед словом пророка Иеремии. Урок Седекии показывает, куда ведёт пренебрежение голосом Божьим и малодушная попытка усидеть на двух стульях."
+    },
+    {
+      "id": "2017-11-12-kupit-li-mech",
+      "title": "Купить ли меч? Слово после трагедии в Техасе",
+      "scripture": "Луки 22:36–38; Писание",
+      "book": "Луки",
+      "seriesId": "standalone",
+      "dateIso": "2017-11-12",
+      "dateDisplay": "12 ноября 2017",
+      "durationSec": 549,
+      "durationDisplay": "9 мин",
+      "sizeMb": 4.2,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "мир",
+        "доверие",
+        "Церковь"
+      ],
+      "summary": "Короткое пасторское размышление после трагического расстрела в церкви Сазерленд-Спрингс. Чем призвана отвечать Церковь в мире насилия и страха, и на чём на самом деле стоит безопасность верующего."
+    },
+    {
+      "id": "2017-11-05-iosia",
+      "title": "Царские уроки: Иосия — найденная книга Закона",
+      "scripture": "2 Паралипоменон 34",
+      "book": "2 Паралипоменон",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-11-05",
+      "dateDisplay": "5 ноября 2017",
+      "durationSec": 3034,
+      "durationDisplay": "51 мин",
+      "sizeMb": 23.1,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Царские уроки",
+        "Писание",
+        "покаяние"
+      ],
+      "summary": "Юный царь Иосия находит забытый свиток Слова Божьего, и его сердце трепещет перед услышанным. Подлинная реформация всегда начинается с возвращения к авторитету Писания и мягкого, послушного сердца."
+    },
+    {
+      "id": "2017-10-29-manassia",
+      "title": "Царские уроки: Манассия — бездна греха и чудо покаяния",
+      "scripture": "2 Паралипоменон 33",
+      "book": "2 Паралипоменон",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-10-29",
+      "dateDisplay": "29 октября 2017",
+      "durationSec": 2343,
+      "durationDisplay": "39 мин",
+      "sizeMb": 17.9,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Царские уроки",
+        "покаяние",
+        "милость"
+      ],
+      "summary": "История одного из самых нечестивых царей Иудеи, который в оковах вавилонского плена глубоко смирился и воззвал к Богу. Поразительное свидетельство того, что Божье милосердие достигает даже самого дна."
+    },
+    {
+      "id": "2017-10-22-ezekia-2",
+      "title": "Царские уроки: Езекия — испытание страхом и успехом (ч. 2)",
+      "scripture": "2 Паралипоменон 32",
+      "book": "2 Паралипоменон",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-10-22",
+      "dateDisplay": "22 октября 2017",
+      "durationSec": 2509,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.1,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Царские уроки",
+        "доверие",
+        "смирение"
+      ],
+      "summary": "Перед лицом ассирийского вторжения Езекия и Исаия взывают к Богу и видят чудесное избавление. Но затем приходит испытание славой и богатством — напоминание беречь сердце от гордости и после побед."
+    },
+    {
+      "id": "2017-10-15-ezekia-1",
+      "title": "Царские уроки: Езекия — очищение храма и пробуждение (ч. 1)",
+      "scripture": "2 Паралипоменон 29",
+      "book": "2 Паралипоменон",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-10-15",
+      "dateDisplay": "15 октября 2017",
+      "durationSec": 2767,
+      "durationDisplay": "46 мин",
+      "sizeMb": 21.1,
+      "coverKey": "style_2020_hourglass",
+      "topics": [
+        "Царские уроки",
+        "пробуждение",
+        "поклонение"
+      ],
+      "summary": "В первый же месяц царствования Езекия открывает запертые двери храма и возвращает народ к живому поклонению. Урок решительного обновления веры после лет духовного упадка."
+    },
+    {
+      "id": "2017-10-08-rovoam",
+      "title": "Царские уроки: Ровоам — цена глупости и гордости",
+      "scripture": "2 Паралипоменон 10–12",
+      "book": "2 Паралипоменон",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-10-08",
+      "dateDisplay": "8 октября 2017",
+      "durationSec": 2371,
+      "durationDisplay": "40 мин",
+      "sizeMb": 18.1,
+      "coverKey": "style_2024_arch",
+      "topics": [
+        "Царские уроки",
+        "мудрость",
+        "смирение"
+      ],
+      "summary": "Отвергнув совет старцев ради жёсткого самоутверждения, Ровоам раскалывает царство. Его история предупреждает о том, как непостоянное сердце, не утверждённое в поиске Господа, легко теряет благословения."
+    },
+    {
+      "id": "2017-10-01-zahariya-3",
+      "title": "Захария 3: Бог с тобой ещё не закончил",
+      "scripture": "Захария 3",
+      "book": "Захария",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-10-01",
+      "dateDisplay": "1 октября 2017",
+      "durationSec": 2373,
+      "durationDisplay": "40 мин",
+      "sizeMb": 18.1,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Захария",
+        "оправдание",
+        "благодать"
+      ],
+      "summary": "Первосвященник Иисус стоит перед Господом в запятнанных одеждах, и сатана обвиняет его — но Господь снимает грех и облекает его в торжественные ризы. Проповедь об оправдании по благодати и восстановлении в служении."
+    },
+    {
+      "id": "2017-09-24-daniil-1-menshinstvo",
+      "title": "Даниил 1: Влиятельное меньшинство",
+      "scripture": "Даниил 1",
+      "book": "Даниил",
+      "seriesId": "kings-lessons",
+      "dateIso": "2017-09-24",
+      "dateDisplay": "24 сентября 2017",
+      "durationSec": 2760,
+      "durationDisplay": "46 мин",
+      "sizeMb": 21.1,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Даниил",
+        "верность",
+        "призвание"
+      ],
+      "summary": "Как остаться верным Богу в чуждой культуре, не скатившись ни в озлобленную изоляцию, ни в духовный компромисс? Пример Даниила и его друзей в Вавилоне показывает силу тихой, бескомпромиссной верности."
+    },
+    {
+      "id": "2017-08-20-john-11-lazarus",
+      "title": "Воскрешение Лазаря: Я есмь воскресение и жизнь",
+      "scripture": "Иоанна 11:1–51",
+      "book": "Иоанна",
+      "seriesId": "john-gospel",
+      "dateIso": "2017-08-20",
+      "dateDisplay": "20 августа 2017",
+      "durationSec": 2772,
+      "durationDisplay": "46 мин",
+      "sizeMb": 21.2,
+      "coverKey": "style_2019_gothic_hall",
+      "topics": [
+        "Иоанна",
+        "воскресение",
+        "утешение"
+      ],
+      "summary": "Почему Христос медлит прийти в Вифанию, плачет у гроба друга и вызывает Лазаря из смерти? 11-я глава Иоанна открывает Спасителя, Который сострадает нашей скорби и властен над самой смертью."
+    },
+    {
+      "id": "2017-08-06-vecherya-vera-v-molitve",
+      "title": "Вечеря Господня: Вера, выраженная в молитве",
+      "scripture": "Евреям 3:14; 6:4; 2 Петра 1:4",
+      "book": "Евреям",
+      "seriesId": "communion",
+      "dateIso": "2017-08-06",
+      "dateDisplay": "6 августа 2017",
+      "durationSec": 2222,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.9,
+      "coverKey": "communion",
+      "topics": [
+        "Вечеря Господня",
+        "молитва",
+        "причастие"
+      ],
+      "summary": "Размышление перед Причастием о том, что значит быть причастниками Христа, Духа Святого и Божеского естества. Живое причастие Богу неизбежно находит своё выражение и утверждение в искренней молитве."
+    },
+    {
+      "id": "2017-06-11-pritch-24-mudriy-sovet",
+      "title": "Мудрый совет — благословение от Бога",
+      "scripture": "Притчи 24:5–6",
+      "book": "Притчи",
+      "seriesId": "standalone",
+      "dateIso": "2017-06-11",
+      "dateDisplay": "11 июня 2017",
+      "durationSec": 2221,
+      "durationDisplay": "37 мин",
+      "sizeMb": 16.9,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Притчи",
+        "мудрость",
+        "община"
+      ],
+      "summary": "Библейское размышление по Притчам 24:5–6 о силе мудрости и значении доброго совета. Христианская зрелость немыслима в гордом одиночестве — Бог часто хранит и направляет нас через мудрых братьев и сестёр."
+    },
+    {
+      "id": "2017-06-04-pentecost-2017",
+      "title": "Пятидесятница: дар Духа Святого",
+      "scripture": "Деяния 2",
+      "book": "Деяния",
+      "seriesId": "holidays",
+      "dateIso": "2017-06-04",
+      "dateDisplay": "4 июня 2017",
+      "durationSec": 2771,
+      "durationDisplay": "46 мин",
+      "sizeMb": 21.1,
+      "coverKey": "holidays",
+      "topics": [
+        "Троица",
+        "Дух Святой",
+        "Церковь"
+      ],
+      "summary": "Проповедь в день Пятидесятницы о сошествии Духа Святого и рождении Церкви. Дух Божий не просто даёт духовные переживания, но созидает живую общину свидетелей Христа."
+    },
+    {
+      "id": "2017-05-27-genesis-42-50-joseph-2",
+      "title": "Бытие 42–50 — Иосиф: прощение и Божий замысел во благо (ч. 2)",
+      "scripture": "Бытие 42–50",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-05-27",
+      "dateDisplay": "27 мая 2017",
+      "durationSec": 2849,
+      "durationDisplay": "47 мин",
+      "sizeMb": 21.7,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Бытие",
+        "Иосиф",
+        "прощение"
+      ],
+      "summary": "Завершение цикла по Книге Бытие: встреча Иосифа с братьями и великое свидетельство веры — «Вы умышляли против меня зло, но Бог обратил это в добро». Благодать сильнее обиды и человеческого греха."
+    },
+    {
+      "id": "2017-05-21-genesis-37-41-joseph-1",
+      "title": "Бытие 37–41 — Иосиф: из рва и темницы к призванию (ч. 1)",
+      "scripture": "Бытие 37–41",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-05-21",
+      "dateDisplay": "21 мая 2017",
+      "durationSec": 2716,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.7,
+      "coverKey": "style_2025_window",
+      "topics": [
+        "Бытие",
+        "Иосиф",
+        "верность"
+      ],
+      "summary": "Предательство братьев, рабство в доме Потифара и несправедливая темница. В каждом испытании звучит рефрен Писания: «И был Господь с Иосифом», готовя его к великому служению спасения."
+    },
+    {
+      "id": "2017-05-14-genesis-32-37-jacob-2",
+      "title": "Бытие 32–37 — Иаков становится Израилем (ч. 2)",
+      "scripture": "Бытие 32–37",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-05-14",
+      "dateDisplay": "14 мая 2017",
+      "durationSec": 2434,
+      "durationDisplay": "41 мин",
+      "sizeMb": 18.6,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Бытие",
+        "Иаков",
+        "преображение"
+      ],
+      "summary": "Ночная борьба у потока Иавок, примирение с Исавом и возвращение в Вефиль. Истинная сила приходит к Иакову в тот момент, когда он перестаёт опираться на себя и держится только за Господа."
+    },
+    {
+      "id": "2017-05-07-genesis-28-32-jacob-1",
+      "title": "Бытие 28–32 — Иаков: лестница в Вефиле и школа веры (ч. 1)",
+      "scripture": "Бытие 28–32",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-05-07",
+      "dateDisplay": "7 мая 2017",
+      "durationSec": 3234,
+      "durationDisplay": "54 мин",
+      "sizeMb": 24.7,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Бытие",
+        "Иаков",
+        "благодать"
+      ],
+      "summary": "Бегство Иакова, сон о лестнице до неба и долгие годы у Лавана. Бог встречает беглеца не с упрёком, а с обетованием присутствия, шаг за шагом переплавляя его хитрый характер."
+    },
+    {
+      "id": "2017-04-16-easter-2017",
+      "title": "Пасха 2017: Христос воскрес!",
+      "scripture": "Евангелия",
+      "book": "Евангелия",
+      "seriesId": "holidays",
+      "dateIso": "2017-04-16",
+      "dateDisplay": "16 апреля 2017",
+      "durationSec": 852,
+      "durationDisplay": "14 мин",
+      "sizeMb": 6.5,
+      "coverKey": "holidays",
+      "topics": [
+        "Пасха",
+        "воскресение",
+        "победа"
+      ],
+      "summary": "Пасхальная проповедь о торжестве жизни над смертью. Воскресение Иисуса Христа — не символ и не метафора, а живое основание христианской веры, прощения и вечной надежды."
+    },
+    {
+      "id": "2017-04-09-genesis-24-27-isaac",
+      "title": "Бытие 24–27 — Исаак: тихая верность и Божье избрание",
+      "scripture": "Бытие 24–27",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-04-09",
+      "dateDisplay": "9 апреля 2017",
+      "durationSec": 2901,
+      "durationDisplay": "48 мин",
+      "sizeMb": 22.1,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Бытие",
+        "Исаак",
+        "провидение"
+      ],
+      "summary": "Жизнь Исаака — история наследования обетований, семейных противоречий и Божьего провидения, которое действует даже сквозь человеческие слабости и ошибки."
+    },
+    {
+      "id": "2017-03-26-genesis-18-22-abraham",
+      "title": "Бытие 18–22 — Гора Мориа: Господь усмотрит",
+      "scripture": "Бытие 18–22",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-03-26",
+      "dateDisplay": "26 марта 2017",
+      "durationSec": 2981,
+      "durationDisplay": "50 мин",
+      "sizeMb": 22.7,
+      "coverKey": "style_2025_window",
+      "topics": [
+        "Бытие",
+        "Авраам",
+        "жертва"
+      ],
+      "summary": "От заступничества за Содом до величайшего испытания веры на горе Мориа. История Авраама и Исаака пророчески указывает на Голгофу, где Бог Сам усмотрел Себе Агнца для спасения мира."
+    },
+    {
+      "id": "2017-03-12-genesis-13-17-abraham",
+      "title": "Бытие 13–17 — Завет верности и новое имя Авраама",
+      "scripture": "Бытие 13–17",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-03-12",
+      "dateDisplay": "12 марта 2017",
+      "durationSec": 2547,
+      "durationDisplay": "42 мин",
+      "sizeMb": 19.4,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Бытие",
+        "Авраам",
+        "завет"
+      ],
+      "summary": "Годы ожидания обетованного сына, сомнения и попытка «помочь Богу» своими силами не отменяют Его верности. Господь утверждает завет с Авраамом по Своей благодати и учит доверять Ему вопреки обстоятельствам."
+    },
+    {
+      "id": "2017-03-05-genesis-12-13-abraham",
+      "title": "Бытие 12–13 — Призвание Авраама: выйти по слову веры",
+      "scripture": "Бытие 12–13",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-03-05",
+      "dateDisplay": "5 марта 2017",
+      "durationSec": 1485,
+      "durationDisplay": "25 мин",
+      "sizeMb": 11.3,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Бытие",
+        "Авраам",
+        "вера"
+      ],
+      "summary": "Бог призывает Аврама оставить привычную опору и идти в землю, которую Он укажет. Через испытания Египта и разделение с Лотом формируется вера, которая выбирает Божье обетование, а не видимую выгоду."
+    },
+    {
+      "id": "2017-02-19-genesis-11",
+      "title": "Бытие 11 — Вавилонская башня и гордость без Бога",
+      "scripture": "Бытие 11",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-02-19",
+      "dateDisplay": "19 февраля 2017",
+      "durationSec": 2696,
+      "durationDisplay": "45 мин",
+      "sizeMb": 20.6,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Бытие",
+        "гордость",
+        "смирение"
+      ],
+      "summary": "Попытка человечества «сделать себе имя» и построить единство без Бога неизбежно оборачивается смешением и рассеянием. История Вавилона открывает контраст между самонадеянностью человека и Божьим путём благословения."
+    },
+    {
+      "id": "2017-02-05-genesis-6",
+      "title": "Бытие 6 — Ной обрёл благодать пред очами Господа",
+      "scripture": "Бытие 6",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-02-05",
+      "dateDisplay": "5 февраля 2017",
+      "durationSec": 2818,
+      "durationDisplay": "47 мин",
+      "sizeMb": 21.5,
+      "coverKey": "style_2025_window",
+      "topics": [
+        "Бытие",
+        "Ной",
+        "благодать"
+      ],
+      "summary": "На фоне всеобщего развращения и грядущего потопа звучит поразительная строка о Ное, обретшем благодать. Ковчег спасения становится прообразом Христа — единственного убежища от праведного суда."
+    },
+    {
+      "id": "2017-01-22-genesis-3",
+      "title": "Бытие 3 — Грехопадение и первое обетование",
+      "scripture": "Бытие 3",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-01-22",
+      "dateDisplay": "22 января 2017",
+      "durationSec": 2230,
+      "durationDisplay": "37 мин",
+      "sizeMb": 17,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Бытие",
+        "грехопадение",
+        "искупление"
+      ],
+      "summary": "Как сомнение в благости Божьего слова разрушило гармонию Эдема и изменило всё человечество. Но даже среди суда в 3-й главе Бытия звучит Первоевангелие — обетование о Семени жены, Которое сокрушит власть зла."
+    },
+    {
+      "id": "2017-01-08-genesis-1-27",
+      "title": "Бытие 1:27–31 — Образ Божий в человеке",
+      "scripture": "Бытие 1:27–31",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2017-01-08",
+      "dateDisplay": "8 января 2017",
+      "durationSec": 2740,
+      "durationDisplay": "46 мин",
+      "sizeMb": 20.9,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Бытие",
+        "образ Божий",
+        "творение"
+      ],
+      "summary": "Венец Божьего творения — человек, сотворённый по образу и подобию Творца. Проповедь раскрывает библейское достоинство мужчины и женщины, их призвание к общению с Богом и ответственность за вверенный мир."
+    },
+    {
+      "id": "2017-01-07-christmas-2017",
+      "title": "Рождество Христово 2017",
+      "scripture": "Евангелия",
+      "book": "Евангелия",
+      "seriesId": "holidays",
+      "dateIso": "2017-01-07",
+      "dateDisplay": "7 января 2017",
+      "durationSec": 1361,
+      "durationDisplay": "23 мин",
+      "sizeMb": 10.4,
+      "coverKey": "holidays",
+      "topics": [
+        "Рождество",
+        "благодать",
+        "свет"
+      ],
+      "summary": "Праздничное слово на Рождество 2017 года о тайне Боговоплощения. Приход Иисуса Христа — это не просто воспоминание о прошлом, а живое свидетельство Божьей любви, обращённой к нам сегодня."
+    },
+    {
+      "id": "2016-12-25-christmas-2016",
+      "title": "Рождество Христово 2016",
+      "scripture": "Евангелия",
+      "book": "Евангелия",
+      "seriesId": "holidays",
+      "dateIso": "2016-12-25",
+      "dateDisplay": "25 декабря 2016",
+      "durationSec": 1261,
+      "durationDisplay": "21 мин",
+      "sizeMb": 9.6,
+      "coverKey": "holidays",
+      "topics": [
+        "Рождество",
+        "воплощение",
+        "радость"
+      ],
+      "summary": "Рождественское размышление о пришествии Спасителя в мир. Бог входит в человеческую историю не с шумом земной власти, но тихо и близко, даруя надежду и мир каждому верующему сердцу."
+    },
+    {
+      "id": "2016-12-11-genesis-intro",
+      "title": "Книга Бытие: Введение — начало начал",
+      "scripture": "Бытие 1:1",
+      "book": "Бытие",
+      "seriesId": "genesis",
+      "dateIso": "2016-12-11",
+      "dateDisplay": "11 декабря 2016",
+      "durationSec": 3130,
+      "durationDisplay": "52 мин",
+      "sizeMb": 23.9,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "Бытие",
+        "творение",
+        "мировоззрение"
+      ],
+      "summary": "Вступительная проповедь цикла по Книге Бытие: почему именно первая книга Писания отвечает на главные вопросы о происхождении мира, достоинстве человека и смысле истории. Всё Божье откровение укоренено в истине «В начале сотворил Бог»."
+    },
+    {
+      "id": "2016-02-21-zah-2-velikiy-geometr",
+      "title": "Великий геометр",
+      "scripture": "Захария 2",
+      "book": "Захария",
+      "seriesId": "standalone",
+      "dateIso": "2016-02-21",
+      "dateDisplay": "21 февраля 2016",
+      "durationSec": 1013,
+      "durationDisplay": "17 мин",
+      "sizeMb": 7.7,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "пророки",
+        "Церковь",
+        "надежда"
+      ],
+      "summary": "Видение мужа с землемерной вервью во 2-й главе Захарии открывает масштаб Божьего замысла о Своём народе. Господь не ограничивает Свою милость человеческими стенами, но Сам обещает быть огненной стеной вокруг и славою посреди Своих."
+    },
+    {
+      "id": "2016-02-14-zah-1-obraschenie",
+      "title": "Обращение Бога и обращение к Богу",
+      "scripture": "Захария 1",
+      "book": "Захария",
+      "seriesId": "standalone",
+      "dateIso": "2016-02-14",
+      "dateDisplay": "14 февраля 2016",
+      "durationSec": 1174,
+      "durationDisplay": "20 мин",
+      "sizeMb": 9,
+      "coverKey": "style_2017_stained_window",
+      "topics": [
+        "пророки",
+        "покаяние",
+        "верность"
+      ],
+      "summary": "Открытие чтения самой мессианской и эсхатологической книги Ветхого Завета — пророчества Захарии. Первая глава напоминает: покаяние начинается не со страха, а с живого призыва Самого Бога: «Обратитесь ко Мне — и Я обращусь к вам»."
+    },
+    {
+      "id": "2016-02-07-in-19-vecherya",
+      "title": "Вечеря Господня: Слово на кресте исполнилось",
+      "scripture": "Иоанна 19:31–37",
+      "book": "Иоанна",
+      "seriesId": "communion",
+      "dateIso": "2016-02-07",
+      "dateDisplay": "7 февраля 2016",
+      "durationSec": 1099,
+      "durationDisplay": "18 мин",
+      "sizeMb": 8.4,
+      "coverKey": "communion",
+      "topics": [
+        "Вечеря Господня",
+        "крест",
+        "Писание"
+      ],
+      "summary": "Размышление у стола Причастия над событиями, последовавшими за смертью Спасителя в 19-й главе Евангелия от Иоанна. Даже в самой глубине страданий и кажущегося торжества тьмы каждая деталь исполняла Писание и утверждала верность Божьего замысла."
+    },
+    {
+      "id": "2016-01-24-ps-7-plachevnaya-pesn",
+      "title": "Плачевная песнь Давида",
+      "scripture": "Псалтирь 7",
+      "book": "Псалтирь",
+      "seriesId": "standalone",
+      "dateIso": "2016-01-24",
+      "dateDisplay": "24 января 2016",
+      "durationSec": 2419,
+      "durationDisplay": "40 мин",
+      "sizeMb": 18.5,
+      "coverKey": "style_2021_hearth",
+      "topics": [
+        "Псалтирь",
+        "молитва",
+        "испытания"
+      ],
+      "summary": "Когда несправедливые обвинения и клевета грозят растерзать душу, Давид приносит свою боль не людям, а Праведному Судье. 7-й псалом учит честной молитве в час гонений и твёрдому упованию на Бога, Который защищает правых сердцем."
+    },
+    {
+      "id": "2016-01-10-ps-44-osyazaemaya-nevidimost",
+      "title": "Осязаемая невидимость",
+      "scripture": "Псалтирь 44",
+      "book": "Псалтирь",
+      "seriesId": "standalone",
+      "dateIso": "2016-01-10",
+      "dateDisplay": "10 января 2016",
+      "durationSec": 2331,
+      "durationDisplay": "39 мин",
+      "sizeMb": 17.8,
+      "coverKey": "style_2018_medieval_library",
+      "topics": [
+        "Псалтирь",
+        "Христос",
+        "поклонение"
+      ],
+      "summary": "Размышление над мессианским 44-м псалмом — песнью о Царе, Который превосходит земных правителей красотой, истиной и милостью. Слово Божье становится живым колодцем, который утоляет жажду духа и открывает сердцу реальность невидимого Царя."
     }
   ]
 };
