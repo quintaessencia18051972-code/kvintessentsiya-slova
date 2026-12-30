@@ -98,6 +98,16 @@
         addPath("M16 6l-4-4-4 4");
         addPath("M12 2v13");
         break;
+      case "volume":
+        addPath("M11 5L6 9H2v6h4l5 4V5z");
+        addPath("M15.54 8.46a5 5 0 0 1 0 7.07");
+        addPath("M19.07 4.93a10 10 0 0 1 0 14.14");
+        break;
+      case "volume-muted":
+        addPath("M11 5L6 9H2v6h4l5 4V5z");
+        addPath("M23 9l-6 6");
+        addPath("M17 9l6 6");
+        break;
     }
     return svg;
   }
@@ -222,12 +232,59 @@
     isSeeking: false,
     currentTime: 0,
     duration: 0,
-    playbackRate: 1
+    playbackRate: 1,
+    volume: (() => {
+      const saved = Number(storageGet("sermon_volume", "1"));
+      return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 1;
+    })(),
+    isMuted: storageGet("sermon_muted", "0") === "1"
   };
 
   // --- Real HTML5 Audio Engine ---
   const audioEl = new Audio();
   audioEl.preload = "metadata";
+  audioEl.volume = state.volume;
+  audioEl.muted = state.isMuted;
+
+  function setVolume(val) {
+    const v = Math.max(0, Math.min(1, Number(val)));
+    state.volume = v;
+    state.isMuted = v === 0;
+    audioEl.volume = v;
+    audioEl.muted = state.isMuted;
+    storageSet("sermon_volume", v.toFixed(2));
+    storageSet("sermon_muted", state.isMuted ? "1" : "0");
+    updateVolumeUI();
+  }
+
+  function toggleMute() {
+    if (state.isMuted || state.volume === 0) {
+      state.isMuted = false;
+      if (state.volume === 0) state.volume = 0.8;
+    } else {
+      state.isMuted = true;
+    }
+    audioEl.volume = state.volume;
+    audioEl.muted = state.isMuted;
+    storageSet("sermon_volume", state.volume.toFixed(2));
+    storageSet("sermon_muted", state.isMuted ? "1" : "0");
+    updateVolumeUI();
+  }
+
+  function updateVolumeUI() {
+    const btn = document.getElementById("player-mute-btn");
+    const slider = document.getElementById("player-volume-slider");
+    const eff = state.isMuted ? 0 : state.volume;
+    if (btn) {
+      clearNode(btn);
+      btn.appendChild(icon(eff === 0 ? "volume-muted" : "volume", 16));
+      btn.setAttribute("aria-label", eff === 0 ? "Включить звук" : "Выключить звук");
+      btn.setAttribute("aria-pressed", eff === 0 ? "true" : "false");
+    }
+    if (slider) {
+      slider.value = String(Math.round(eff * 100));
+    }
+  }
 
   let pendingSeekSec = null;
 
@@ -1635,6 +1692,27 @@
         ])
       ]),
       el("div", { className: "player-extra" }, [
+        el("div", { className: "player-volume" }, [
+          el("button", {
+            type: "button",
+            id: "player-mute-btn",
+            className: "p-btn p-vol-btn",
+            "aria-label": state.isMuted || state.volume === 0 ? "Включить звук" : "Выключить звук",
+            "aria-pressed": state.isMuted || state.volume === 0 ? "true" : "false",
+            onClick: toggleMute
+          }, [icon(state.isMuted || state.volume === 0 ? "volume-muted" : "volume", 16)]),
+          el("input", {
+            type: "range",
+            id: "player-volume-slider",
+            className: "volume-slider",
+            min: "0",
+            max: "100",
+            step: "1",
+            value: String(Math.round((state.isMuted ? 0 : state.volume) * 100)),
+            "aria-label": "Громкость воспроизведения",
+            onInput: (e) => setVolume(Number(e.target.value) / 100)
+          })
+        ]),
         el("button", {
           type: "button",
           id: "player-speed-btn",

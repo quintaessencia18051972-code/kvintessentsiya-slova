@@ -1597,6 +1597,30 @@ dialog.feedback-dialog {
   gap: 8px;
 }
 
+.player-volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.p-vol-btn {
+  padding: 6px 8px;
+}
+
+.volume-slider {
+  width: 74px;
+  accent-color: var(--accent-gold);
+  cursor: pointer;
+  height: 4px;
+}
+
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  .player-volume {
+    display: none;
+  }
+}
+
 /* --- Toast Notification --- */
 .toast {
   position: fixed;
