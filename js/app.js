@@ -616,6 +616,16 @@
     openHome("library-section");
   }
 
+  function makeCompanionLink(sermon, className) {
+    if (!sermon || !sermon.companionUrl) return null;
+    return el("a", {
+      href: sermon.companionUrl,
+      target: "_blank",
+      rel: "noopener",
+      className: className || "btn btn-secondary"
+    }, [el("span", { text: sermon.companionLabel || "Материалы и подкаст ↗" })]);
+  }
+
   // --- Hero Section ---
   function buildHeroSection() {
     const latest = DATA.sermons[0];
@@ -639,6 +649,8 @@
       onClick: () => openSermonDialog(latest.id)
     }, [el("span", { text: "Подробнее" })]);
 
+    const companionBtn = makeCompanionLink(latest, "btn btn-ghost-dark");
+
     return el("section", { className: "section hero-section", id: "home-hero", "aria-label": "Свежая проповедь" }, [
       el("div", { className: "container" }, [
         el("article", { className: "hero-card" }, [
@@ -660,7 +672,7 @@
               el("span", { className: "hero-date", text: "· " + latest.dateDisplay })
             ]),
             el("p", { className: "hero-summary", text: latest.summary }),
-            el("div", { className: "hero-actions" }, [playBtn, dlBtn, detailBtn])
+            el("div", { className: "hero-actions" }, [playBtn, dlBtn, companionBtn, detailBtn])
           ])
         ])
       ])
@@ -903,7 +915,8 @@
           icon("clock", 14),
           el("span", { text: sermon.durationDisplay + (sermon.sizeMb ? " · " + sermon.sizeMb + " МБ" : "") })
         ]),
-        makeDownloadLink(sermon, "btn btn-secondary btn-sm", false)
+        makeDownloadLink(sermon, "btn btn-secondary btn-sm", false),
+        makeCompanionLink(sermon, "btn btn-secondary btn-sm")
       ])
     ]);
   }
@@ -1371,6 +1384,7 @@
             el("span", { text: isPlaying ? "Пауза" : "Слушать проповедь" })
           ]),
           makeDownloadLink(sermon, "btn btn-secondary", false),
+          makeCompanionLink(sermon, "btn btn-secondary"),
           el("button", {
             type: "button",
             className: "btn btn-secondary",

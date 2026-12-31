@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Квинтэссенция Слова — Декабрьский цикл проповедей 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #F4ECD8;
+      --surface-container-low: #EFE4CA;
+      --surface-container: #E6D7B7;
+      --surface-container-high: #D8C6A3;
+
+      /* Ink */
+      --on-surface: #2C241B;
+      --on-surface-variant: #5C4C3B;
+
+      /* Rules */
+      --outline: #5C4C3B;
+      --outline-variant: #D8C6A3;
+
+      /* Accents */
+      --primary: #8B571E;
+      --on-primary: #FAF5E8;
+      --primary-container: #EBDAC0;
+      --on-primary-container: #5A350E;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #8B571E;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: Georgia, 'Palatino Linotype', Palatino, serif;
+      --font-body: Georgia, 'Palatino Linotype', Palatino, serif;
+      --font-label: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-claret: 2px solid var(--primary);
+
+      /* Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #8B571E;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.52;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .tnum {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .masthead-kicker {
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .kpi-caption {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      line-height: 1.42;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons (square Broadsheet) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-tab.is-active {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Sermon Selector Grid */
+    .sermon-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .sermon-choice {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .sermon-choice:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .sermon-choice:hover {
+      background: var(--surface-container-low);
+    }
+    .sermon-choice.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 3px 0 0 var(--primary);
+    }
+    .sermon-choice:hover .tag,
+    .sermon-choice.is-active .tag {
+      color: var(--primary);
+    }
+    .sermon-choice-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .sermon-choice-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Pulpit Audio Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .player-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-claret);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .player-time-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .waveform-wrap {
+      position: relative;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      cursor: pointer;
+    }
+    #pulpit-wave {
+      display: block;
+      width: 100%;
+      height: 72px;
+      min-height: 72px;
+    }
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .audio-upload-bar {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .file-label input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapters list */
+    .chapters-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-ink);
+    }
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-sm);
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .chapter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chapter-btn.is-active .chapter-ts {
+      color: var(--on-primary-container);
+    }
+    .chapter-ts {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+    .chapter-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .chapter-summary-box {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .excerpt-quote {
+      border-left: var(--rule-claret);
+      padding-left: var(--space-md);
+      font-style: italic;
+      color: var(--on-surface);
+    }
+
+    /* Mind Map */
+    .mindmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .mindmap-stage {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      background: var(--background);
+      position: relative;
+      min-height: 540px;
+    }
+    #mindmap-svg {
+      display: block;
+      width: 100%;
+      height: 540px;
+      min-height: 540px;
+    }
+    .mm-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .mm-node:focus-visible rect {
+      stroke: var(--primary);
+      stroke-width: 2.5px;
+    }
+    .mm-node.is-dimmed {
+      opacity: 0.25;
+    }
+    .mm-edge {
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .mm-edge.is-dimmed {
+      opacity: 0.16;
+    }
+    .mm-inspector {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mm-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mm-chip-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mm-chip-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Infographic */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.96875rem;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface-variant);
+    }
+    .broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .infographic-split {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 290px;
+      height: 290px;
+      width: 100%;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Descent & Ascent Interactive Arc */
+    .arc-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .arc-step-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .arc-step-btn:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .arc-step-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .arc-step-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 -3px 0 0 var(--primary);
+    }
+    .arc-step-btn:hover .tag,
+    .arc-step-btn.is-active .tag {
+      color: var(--primary);
+    }
+    .arc-detail-strip {
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Four Names Strip */
+    .names-columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .names-col {
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .names-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .names-col:last-child {
+      padding-right: 0;
+    }
+
+    /* Resistance vs Spirit Fruit */
+    .contrast-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .contrast-col {
+      padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+    }
+    .contrast-col + .contrast-col {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      padding-right: 0;
+    }
+    .contrast-item {
+      border-top: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    .contrast-item:first-of-type {
+      border-top: 0;
+    }
+
+    /* Podcast Studio */
+    .podcast-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .podcast-console {
+      background: var(--surface-container-low);
+      border-top: var(--rule-claret);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .speaker-meter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    .speaker-card {
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 2px solid var(--outline-variant);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .speaker-card.is-speaking {
+      border-left-color: var(--primary);
+      background: var(--background);
+    }
+    .dialogue-feed {
+      border-top: var(--rule-ink);
+      display: flex;
+      flex-direction: column;
+    }
+    .dialogue-turn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-sm);
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dialogue-turn:hover {
+      background: var(--surface-container-low);
+    }
+    .dialogue-turn.is-active {
+      background: var(--primary-container);
+    }
+    .turn-speaker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+    .dialogue-turn[data-host="2"] .turn-speaker {
+      color: var(--tertiary);
+    }
+    .questions-box {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .questions-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+    }
+    .questions-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .source-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-md);
+    }
+    .source-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .columns,
+      .sermon-switcher,
+      .names-columns,
+      .arc-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns > *,
+      .sermon-choice,
+      .names-col,
+      .arc-step-btn {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-inline: 0;
+      }
+      .studio-grid,
+      .mindmap-layout,
+      .infographic-split,
+      .podcast-grid,
+      .contrast-columns,
+      .colophon,
+      .arc-detail-strip {
+        grid-template-columns: 1fr;
+      }
+      .chapter-summary-box,
+      .mm-inspector,
+      .contrast-col + .contrast-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .columns,
+      .sermon-switcher,
+      .names-columns,
+      .arc-steps {
+        grid-template-columns: 1fr;
+      }
+      .dialogue-turn {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      #mindmap-svg {
+        height: 440px;
+        min-height: 440px;
+      }
+      .mindmap-stage {
+        min-height: 440px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* === Extra styles for Spafford Media Gallery & Real Podcast Player === */
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .back-home-link:hover { border-bottom-color: var(--primary); }
+
+    .media-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .media-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+    }
+    .media-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a1510;
+      display: block;
+      object-fit: cover;
+    }
+    .media-card-cap {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .media-card-cap h3 {
+      font-size: 1.0625rem;
+      margin: 4px 0 6px;
+    }
+    .media-card-cap p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .spafford-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .photo-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #1a1510;
+    }
+    .photo-card-body {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .photo-card-body h3 {
+      font-size: 1.02rem;
+      margin: 4px 0 4px;
+    }
+    .photo-card-body p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .real-podcast-banner {
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .real-podcast-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .real-podcast-head h3 {
+      margin: 4px 0 6px;
+      font-size: 1.35rem;
+    }
+    .real-podcast-head p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: 0.96875rem;
+    }
+    .rp-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .rp-seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .rp-seek {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .rp-time {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      min-width: 108px;
+      text-align: right;
+    }
+
+    .lightbox-dialog {
+      max-width: min(94vw, 1080px);
+      padding: 0;
+      border: 2px solid var(--outline);
+      background: #1a1510;
+      color: #F4ECD8;
+    }
+    .lightbox-dialog::backdrop {
+      background: rgba(24, 18, 12, 0.82);
+    }
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 78vh;
+      margin: 0 auto;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 18px;
+      background: #2C241B;
+      border-top: 1px solid rgba(244, 236, 216, 0.2);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+    }
+    .lightbox-close {
+      background: transparent;
+      color: #F4ECD8;
+      border: 1px solid rgba(244, 236, 216, 0.45);
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .lightbox-close:hover { background: var(--primary); border-color: var(--primary); }
+
+    @media (max-width: 820px) {
+      .media-videos-grid, .spafford-photos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+ </head>
+ <body>
+  <div class="page-grid">
+   <!-- Masthead -->
+   <header>
+    <div class="masthead-line">
+     <div class="masthead-meta label-voice">
+      <a class="back-home-link" href="../index.html">← Квинтэссенция Слова</a> <span>·</span> <span>Декабрьский цикл · 2026</span>
+     </div>
+     <nav class="masthead-nav" aria-label="Разделы выпуска">
+      <a href="#pulpit-audio">Аудио с кафедры</a> <a href="#spafford-media">Спаффорды (1873)</a> <a href="#mind-map">Ментальная карта</a> <a href="#infographic">Инфографика</a> <a href="#podcast">Подкаст-обсуждение</a>
+     </nav>
+    </div>
+    <div class="masthead">
+     <span class="section-label masthead-kicker">Четыре проповеди · Адвент и Рождество</span>
+     <h1>Свет во мраке, благодарность в буре и закрытая комната Рождества</h1>
+     <p class="lede">Учебная и мультимедийная вкладка к декабрьским проповедям: от Ефесянам 5:18–6:9 через пророка Исаию к Сонаму и Вифлеему. Слушайте запись с кафедры по движениям, исследуйте общую богословскую карту, сравнивайте контрасты инфографики и включайте подкаст-разбор после проповеди.</p>
+    </div>
+   </header>
+   <!-- Key Figures Strip -->
+   <section aria-label="Ключевые показатели цикла" class="columns">
+    <div>
+     <span class="tag">Состав цикла</span>
+     <div class="kpi-value">4 проповеди</div>
+     <div class="kpi-caption">Еф. 5:20 · Еф. 5:21–6:9 · Ис. 8:16–9:7 · 4 Цар. 4:8–37</div>
+    </div>
+    <div>
+     <span class="tag">Время с кафедры</span>
+     <div class="kpi-value">~175 мин</div>
+     <div class="kpi-caption">От 42 до 48,5 минут живого разбора Писания в каждой встрече</div>
+    </div>
+    <div>
+     <span class="tag">Писание в опоре</span>
+     <div class="kpi-value">12 книг</div>
+     <div class="kpi-caption">От Бытия и Руфи до Псалтири, Исаии, Евангелий и Посланий</div>
+    </div>
+    <div>
+     <span class="tag">Сквозная нить</span>
+     <div class="kpi-value">1 Искупитель</div>
+     <div class="kpi-caption">Христос — наш Гоэль, Который сошёл в нашу смерть и пригвоздил долг ко кресту</div>
+    </div>
+   </section>
+   <!-- SECTION 1: PULPIT AUDIO -->
+   <section id="pulpit-audio" class="section-open reveal is-visible">
+    <div class="section-header">
+     <span class="section-label">Раздел I · Запись с кафедры и тайм-коды</span>
+     <h2>Слушайте проповедь с синхронным конспектом и переходом по движениям</h2>
+     <p>Выберите одну из четырёх проповедей. Плеер ведёт вас по реальным временным отрезкам и смысловым движениям текста, подсвечивает ключевую цитату и при желании озвучивает конспект голосом диктора. Нажмите «Слушать», чтобы включить живую запись проповеди с кафедры — тайм-коды и конспект синхронизируются автоматически.</p>
+    </div>
+    <!-- Sermon Selector -->
+    <div class="sermon-switcher" role="tablist" aria-label="Выбор проповеди">
+     <button type="button" class="sermon-choice" data-sermon="eph20" onclick="selectSermon('eph20')"> <span class="tag">Корень цикла</span> <span class="sermon-choice-title">Благодаря всегда за всё</span> <span class="sermon-choice-meta">Еф. 5:18–20 · Книга Руфь · ~42 мин</span> </button> <button type="button" class="sermon-choice" data-sermon="eph21" onclick="selectSermon('eph21')"> <span class="tag">13 декабря 2026</span> <span class="sermon-choice-title">Повиновение в страхе Христовом</span> <span class="sermon-choice-meta">Еф. 5:21–6:9 · 48:30</span> </button> <button type="button" class="sermon-choice" data-sermon="isa9" onclick="selectSermon('isa9')"> <span class="tag">20 декабря 2026</span> <span class="sermon-choice-title">Свет во мраке</span> <span class="sermon-choice-meta">Ис. 8:16–9:7 · 45:25</span> </button> <button type="button" class="sermon-choice is-active" data-sermon="kings4" onclick="selectSermon('kings4')"> <span class="tag">27 декабря 2026</span> <span class="sermon-choice-title">Рождество: закрытая комната</span> <span class="sermon-choice-meta">4 Цар. 4:8–37 · 42:00</span> </button>
+    </div>
+    <div class="studio-grid">
+     <!-- Left: Player & Chapters -->
+     <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+      <div class="player-panel">
+       <div class="player-top">
+        <div>
+         <span class="section-label" id="player-sermon-ref">4 Цар. 4:8–37 · 27 декабря 2026</span>
+         <h3 id="player-sermon-title">Рождество: Сонам и закрытая комната</h3>
+        </div>
+        <div class="player-time-readout" id="player-time-readout">00:00 / 42:00</div>
+       </div>
+       <div class="waveform-wrap" id="waveform-wrap" role="slider" aria-label="Шкала времени проповеди" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" onclick="seekWaveform(event)" onkeydown="handleWaveKey(event)">
+        <canvas id="pulpit-wave" width="600" height="72"></canvas>
+       </div>
+       <div class="player-controls">
+        <div class="btn-row">
+         <button type="button" class="btn btn-primary" id="pulpit-play-btn" onclick="togglePulpitPlay()"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> <span id="pulpit-play-label">Слушать</span> </button> <button type="button" class="btn" onclick="stepPulpit(-15)" aria-label="Назад на 15 секунд">-15 сек</button> <button type="button" class="btn" onclick="stepPulpit(15)" aria-label="Вперёд на 15 секунд">+15 сек</button>
+        </div>
+        <div class="btn-row">
+         <button type="button" class="btn btn-sm" id="pulpit-speed-btn" onclick="cyclePulpitSpeed()">1.0×</button> <button type="button" class="btn btn-sm" id="pulpit-voice-btn" onclick="togglePulpitVoice()">Озвучка: Выкл</button>
+        </div>
+       </div>
+       <div class="audio-upload-bar">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; width:100%;">
+         <div class="status-note" id="local-audio-status">Живая запись с кафедры подключена (потоковое MP3)</div>
+         <a class="btn btn-sm" id="pulpit-download-link" href="https://storage.yandexcloud.net/kvintessentsiya-audio/2026/2026-12-27-4tsar-4-8.mp3" download style="text-decoration:none;">Скачать MP3</a>
+        </div>
+       </div>
+       </div>
+      </div>
+      <div>
+       <span class="section-label">Движения проповеди</span>
+       <ul class="chapters-list" id="pulpit-chapters"><li><button type="button" class="chapter-btn is-active" onclick="jumpPulpitChapter(0)"><span class="chapter-ts">00:00</span><span class="chapter-title">«Спасена одна. Что мне делать?» — 2 декабря 1873 года</span></button></li><li><button type="button" class="chapter-btn" onclick="jumpPulpitChapter(1)"><span class="chapter-ts">07:00</span><span class="chapter-title">«Не обманывай рабы твоей» и слово «шалом» посреди утраты</span></button></li><li><button type="button" class="chapter-btn" onclick="jumpPulpitChapter(2)"><span class="chapter-ts">15:00</span><span class="chapter-title">Зачем давать, если потом отнимать? И предел посоха Гиезия</span></button></li><li><button type="button" class="chapter-btn" onclick="jumpPulpitChapter(3)"><span class="chapter-ts">21:00</span><span class="chapter-title">Простирание Елисея, тень Креста и плач Рахили</span></button></li><li><button type="button" class="chapter-btn" onclick="jumpPulpitChapter(4)"><span class="chapter-ts">31:00</span><span class="chapter-title">Когда чуда не случилось: третий куплет гимна и Кол. 2:14</span></button></li><li><button type="button" class="chapter-btn" onclick="jumpPulpitChapter(5)"><span class="chapter-ts">37:00</span><span class="chapter-title">Ты больше не один в своей закрытой комнате</span></button></li></ul>
+      </div>
+     </div>
+     <!-- Right: Active Movement Synopsis & Quote -->
+     <aside class="chapter-summary-box" aria-live="polite">
+      <div>
+       <span class="tag" id="chapter-badge">Движение 1 · Телеграмма</span>
+       <h3 id="chapter-heading" style="margin-top:var(--space-xs);">«Спасена одна. Что мне делать?» — 2 декабря 1873 года</h3>
+      </div>
+      <p id="chapter-body">Чикагский юрист Горацио Спаффорд получает от жены Анны телеграмму после гибели парохода «Виль дю Гавр» с четырьмя их дочерьми. Проходя на корабле над местом крушения в Атлантике, он пишет гимн «Хорошо душе моей». Как произнести эти слова честно — без самообмана? Книга Иова (1:21) открывает вход к Вифлеему через другую дверь — через дом, где ребёнок умер.</p>
+      <blockquote class="excerpt-quote" id="chapter-quote">«Подойдём к Вифлеему через другую дверь — через дом, где ребёнок умер».</blockquote>
+      <div style="border-top:var(--rule-column); padding-top:var(--space-md);">
+       <span class="section-label">Опорные места Писания</span>
+       <p id="chapter-refs" style="margin-top:var(--space-xs); color:var(--on-surface-variant); font-weight:600;">Иов 1:21</p>
+      </div>
+     </aside>
+    </div>
+   </section>
+
+   <!-- SECTION 1.5: SPAFFORD HISTORICAL MEDIA & VIDEO -->
+   <section id="spafford-media" class="section-open reveal is-visible">
+    <div class="section-header">
+     <span class="section-label">Медиаархив рождественской проповеди · 1873</span>
+     <h2>История гимна «Мир душе моей»: семья Спаффордов и Атлантика</h2>
+     <p>Кадры и архивные документы из рождественской презентации (27 декабря 2026): пароход «Виль дю Гавр», ночь крушения, портреты родителей и четырёх дочерей, телеграмма из Кардиффа и подлинная рукопись гимна.</p>
+    </div>
+
+    <div class="media-videos-grid">
+     <article class="media-card">
+      <video controls playsinline preload="metadata" muted loop poster="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/ship_poster.jpg">
+       <source src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/ship_ville_du_havre.mp4" type="video/mp4">
+      </video>
+      <div class="media-card-cap">
+       <span class="tag">Видео · Ноябрь 1873</span>
+       <h3>Пароход «Виль дю Гавр» (SS Ville du Havre)</h3>
+       <p>Французский трансатлантический пароход, на борту которого Анна Спаффорд и четыре дочери отправились из Нью-Йорка в Европу.</p>
+      </div>
+     </article>
+     <article class="media-card">
+      <video controls playsinline preload="metadata" muted loop poster="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/shipwreck_poster.jpg">
+       <source src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/shipwreck_1873.mp4" type="video/mp4">
+      </video>
+      <div class="media-card-cap">
+       <span class="tag">Видео · 22 ноября 1873</span>
+       <h3>Столкновение и гибель в Атлантике</h3>
+       <p>В два часа ночи «Виль дю Гавр» столкнулся с парусником «Лох Эрн» и затонул за двенадцать минут, унеся 226 жизней.</p>
+      </div>
+     </article>
+    </div>
+
+    <div class="spafford-photos-grid">
+     <button type="button" class="photo-card" onclick="openLightbox('https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_parents.jpg', 'Анна и Горацио Спаффорд')">
+      <img src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_parents.jpg" alt="Анна и Горацио Спаффорд" loading="lazy">
+      <div class="photo-card-body">
+       <span class="tag">Архивный портрет</span>
+       <h3>Анна и Горацио Спаффорд</h3>
+       <p>Чикагский юрист и его супруга, прошедшие через Великий чикагский пожар и потерю детей с верой во Христа.</p>
+      </div>
+     </button>
+     <button type="button" class="photo-card" onclick="openLightbox('https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_daughters.jpg', 'Четыре дочери Спаффордов: Энни (11), Мэгги (9), Бесси (5), Танетта (2)')">
+      <img src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_daughters.jpg" alt="Четыре дочери Спаффордов: Энни, Мэгги, Бесси и Танетта" loading="lazy">
+      <div class="photo-card-body">
+       <span class="tag">Архивный портрет</span>
+       <h3>Четыре дочери Спаффордов</h3>
+       <p>Энни (11 лет), Мэгги (9 лет), Бесси (5 лет) и маленькая Танетта (2 года). Нажмите, чтобы увеличить.</p>
+      </div>
+     </button>
+     <button type="button" class="photo-card" onclick="openLightbox('https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_telegram.jpg', 'Телеграмма Анны Спаффорд из Кардиффа (2 декабря 1873): «Saved alone...»')">
+      <img src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_telegram.jpg" alt="Телеграмма Анны Спаффорд: Saved alone" loading="lazy">
+      <div class="photo-card-body">
+       <span class="tag">Документ · 2 декабря 1873</span>
+       <h3>Телеграмма «Saved alone» («Спасена одна»)</h3>
+       <p>Два слова, пересёкшие Атлантику из Кардиффа в Чикаго: «Спасена одна. Что мне делать...»</p>
+      </div>
+     </button>
+     <button type="button" class="photo-card" onclick="openLightbox('https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_manuscript.jpg', 'Оригинальная рукопись гимна Горацио Спаффорда «Мир душе моей»')">
+      <img src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/spafford_manuscript.jpg" alt="Рукопись гимна Мир душе моей" loading="lazy">
+      <div class="photo-card-body">
+       <span class="tag">Рукопись · Атлантика</span>
+       <h3>Подлинная рукопись гимна «Мир душе моей»</h3>
+       <p>Написана Горацио, когда его корабль проходил над местом гибели дочерей. В третьем куплете — не забвение боли, а Кол. 2:14.</p>
+      </div>
+     </button>
+    </div>
+   </section>
+
+   <!-- SECTION 2: MIND MAP -->
+   <section id="mind-map" class="section-open reveal is-visible">
+    <div class="section-header">
+     <span class="section-label">Раздел II · Ментальная карта богословских связей</span>
+     <h2>Как четыре декабрьские проповеди сходятся в одном центре</h2>
+     <p>Нажмите на любой узел карты, чтобы увидеть ключевую мысль из проповеди, библейскую опору и перекрёстные мосты к другим воскресным встречам. Фильтр сверху позволяет сфокусироваться на одной ветви или видеть весь цикл целиком.</p>
+    </div>
+    <div class="btn-row" role="group" aria-label="Фильтр ветвей ментальной карты">
+     <button type="button" class="btn btn-sm btn-tab" data-mm-filter="all" onclick="filterMindMap('all')">Вся карта цикла</button> <button type="button" class="btn btn-sm btn-tab" data-mm-filter="eph20" onclick="filterMindMap('eph20')">Еф. 5:20 · Благодарность</button> <button type="button" class="btn btn-sm btn-tab" data-mm-filter="eph21" onclick="filterMindMap('eph21')">Еф. 5:21–6:9 · Повиновение</button> <button type="button" class="btn btn-sm btn-tab" data-mm-filter="isa9" onclick="filterMindMap('isa9')">Ис. 8–9 · Свет во мраке</button> <button type="button" class="btn btn-sm btn-tab is-active" data-mm-filter="kings4" onclick="filterMindMap('kings4')">4 Цар. 4 · Сонам и Крест</button>
+    </div>
+    <div class="mindmap-layout">
+     <div class="mindmap-stage">
+      <svg id="mindmap-svg" viewBox="0 0 920 560" role="img" aria-label="Интерактивная ментальная карта четырёх декабрьских проповедей"><path d="M 460 280 Q 460 120 205 120" fill="none" class="mm-edge" data-from="center" data-to="eph20_root" stroke="#9a6312" stroke-width="2"></path><path d="M 460 280 Q 460 430 205 430" fill="none" class="mm-edge" data-from="center" data-to="eph21_root" stroke="#990f3d" stroke-width="2"></path><path d="M 460 280 Q 460 120 715 120" fill="none" class="mm-edge" data-from="center" data-to="isa9_root" stroke="#0d7680" stroke-width="2"></path><path d="M 460 280 Q 460 430 715 430" fill="none" class="mm-edge" data-from="center" data-to="kings4_root" stroke="#0f5499" stroke-width="2"></path><path d="M 205 120 Q 205 34 118 34" fill="none" class="mm-edge is-dimmed" data-from="eph20_root" data-to="eph20_ruth" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 205 120 Q 205 34 335 34" fill="none" class="mm-edge is-dimmed" data-from="eph20_root" data-to="eph20_cup" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 205 430 Q 205 522 118 522" fill="none" class="mm-edge is-dimmed" data-from="eph21_root" data-to="eph21_spirit" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 205 430 Q 205 522 335 522" fill="none" class="mm-edge is-dimmed" data-from="eph21_root" data-to="eph21_resistance" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 205 430 Q 205 310 92 310" fill="none" class="mm-edge is-dimmed" data-from="eph21_root" data-to="eph21_towel" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 715 120 Q 715 34 580 34" fill="none" class="mm-edge is-dimmed" data-from="isa9_root" data-to="isa9_gideon" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 715 120 Q 715 34 795 34" fill="none" class="mm-edge is-dimmed" data-from="isa9_root" data-to="isa9_names" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 715 120 Q 715 245 828 245" fill="none" class="mm-edge is-dimmed" data-from="isa9_root" data-to="isa9_cross" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 715 430 Q 715 522 580 522" fill="none" class="mm-edge" data-from="kings4_root" data-to="kings4_spafford" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 715 430 Q 715 522 795 522" fill="none" class="mm-edge" data-from="kings4_root" data-to="kings4_room" stroke="#cdc3b2" stroke-width="1.5"></path><path d="M 335 34 Q 581.5 111.5 828 245" fill="none" class="mm-edge is-dimmed" data-from="eph20_cup" data-to="isa9_cross" stroke="#990f3d" stroke-width="1.25" stroke-dasharray="4 4"></path><path d="M 92 310 Q 443.5 388 795 522" fill="none" class="mm-edge" data-from="eph21_towel" data-to="kings4_room" stroke="#990f3d" stroke-width="1.25" stroke-dasharray="4 4"></path><path d="M 118 34 Q 349 250 580 522" fill="none" class="mm-edge" data-from="eph20_ruth" data-to="kings4_spafford" stroke="#990f3d" stroke-width="1.25" stroke-dasharray="4 4"></path><path d="M 335 522 Q 457.5 250 580 34" fill="none" class="mm-edge is-dimmed" data-from="eph21_resistance" data-to="isa9_gideon" stroke="#990f3d" stroke-width="1.25" stroke-dasharray="4 4"></path><g class="mm-node" tabindex="0" role="button" aria-label="Христос — Господь и Искупитель — Центр цикла"><rect x="358" y="243" width="204" height="74" fill="#efe8da" stroke="#1a1817" stroke-width="2.2"></rect><text x="460" y="274" text-anchor="middle" fill="#1a1817" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ЦЕНТР ЦИКЛА</text><text x="460" y="292" text-anchor="middle" fill="#1a1817" font-family="Bitter, serif" font-size="13" font-weight="700">Христос — Господь и Искупитель</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Благодаря всегда за всё — Еф. 5:18–20"><rect x="112" y="91" width="186" height="58" fill="#f7f3eb" stroke="#9a6312" stroke-width="1.2"></rect><text x="205" y="114" text-anchor="middle" fill="#9a6312" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ЕФ. 5:18–20</text><text x="205" y="132" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Благодаря всегда за всё</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Мара и наш Гоэль — Книга Руфь 1–4"><rect x="35" y="10" width="166" height="48" fill="#f7f3eb" stroke="#9a6312" stroke-width="1.2"></rect><text x="118" y="28" text-anchor="middle" fill="#9a6312" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">КНИГА РУФЬ 1–4</text><text x="118" y="46" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Мара и наш Гоэль</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Чаша благодарения — Горница и Голгофа"><rect x="252" y="10" width="166" height="48" fill="#f7f3eb" stroke="#9a6312" stroke-width="1.2"></rect><text x="335" y="28" text-anchor="middle" fill="#9a6312" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ГОРНИЦА И ГОЛГОФА</text><text x="335" y="46" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Чаша благодарения</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Повиновение в страхе Христовом — Еф. 5:21–6:9"><rect x="112" y="401" width="186" height="58" fill="#f7f3eb" stroke="#990f3d" stroke-width="1.2"></rect><text x="205" y="424" text-anchor="middle" fill="#990f3d" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ЕФ. 5:21–6:9</text><text x="205" y="442" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Повиновение в страхе Христовом</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Три пары под одним Господом — Семья и труд"><rect x="34" y="498" width="168" height="48" fill="#f7f3eb" stroke="#990f3d" stroke-width="1.2"></rect><text x="118" y="516" text-anchor="middle" fill="#990f3d" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">СЕМЬЯ И ТРУД</text><text x="118" y="534" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Три пары под одним Господом</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Торг, лесть и контроль — Диагностика сердца"><rect x="250" y="498" width="170" height="48" fill="#f7f3eb" stroke="#990f3d" stroke-width="1.2"></rect><text x="335" y="516" text-anchor="middle" fill="#990f3d" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ДИАГНОСТИКА СЕРДЦА</text><text x="335" y="534" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Торг, лесть и контроль</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Полотенце и Адвент — Ин. 13 · Флп. 4:5"><rect x="13" y="284" width="158" height="52" fill="#f7f3eb" stroke="#990f3d" stroke-width="1.2"></rect><text x="92" y="304" text-anchor="middle" fill="#990f3d" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ИН. 13 · ФЛП. 4:5</text><text x="92" y="322" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Полотенце и Адвент</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Свет во мраке — Ис. 8:16–9:7"><rect x="622" y="91" width="186" height="58" fill="#f7f3eb" stroke="#0d7680" stroke-width="1.2"></rect><text x="715" y="114" text-anchor="middle" fill="#0d7680" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ИС. 8:16–9:7</text><text x="715" y="132" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Свет во мраке</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="День Мадиама (32 000 → 300) — Ис. 9:4–5 · Суд. 7"><rect x="498" y="10" width="164" height="48" fill="#f7f3eb" stroke="#0d7680" stroke-width="1.2"></rect><text x="580" y="28" text-anchor="middle" fill="#0d7680" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ИС. 9:4–5 · СУД. 7</text><text x="580" y="46" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">День Мадиама (32 000 → 300)</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Четыре имени Младенца — Ис. 9:6"><rect x="712" y="10" width="166" height="48" fill="#f7f3eb" stroke="#0d7680" stroke-width="1.2"></rect><text x="795" y="28" text-anchor="middle" fill="#0d7680" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ИС. 9:6</text><text x="795" y="46" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Четыре имени Младенца</text></g><g class="mm-node is-dimmed" tabindex="0" role="button" aria-label="Тьма суда и Ревность — Пс. 21 · Ис. 9:7"><rect x="749" y="219" width="158" height="52" fill="#f7f3eb" stroke="#0d7680" stroke-width="1.2"></rect><text x="828" y="239" text-anchor="middle" fill="#0d7680" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ПС. 21 · ИС. 9:7</text><text x="828" y="257" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Тьма суда и Ревность</text></g><g class="mm-node" tabindex="0" role="button" aria-label="Закрытая комната в Сонаме — 4 Цар. 4:8–37"><rect x="622" y="401" width="186" height="58" fill="#f4dce2" stroke="#990f3d" stroke-width="2.2"></rect><text x="715" y="424" text-anchor="middle" fill="#0f5499" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">4 ЦАР. 4:8–37</text><text x="715" y="442" text-anchor="middle" fill="#1a1817" font-family="Bitter, serif" font-size="11.5" font-weight="700">Закрытая комната в Сонаме</text></g><g class="mm-node" tabindex="0" role="button" aria-label="Телеграмма Спаффорда — 1873 · Кол. 2:14"><rect x="496" y="498" width="168" height="48" fill="#f7f3eb" stroke="#0f5499" stroke-width="1.2"></rect><text x="580" y="516" text-anchor="middle" fill="#0f5499" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">1873 · КОЛ. 2:14</text><text x="580" y="534" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Телеграмма Спаффорда</text></g><g class="mm-node" tabindex="0" role="button" aria-label="Еммануил в нашей смерти — Тень Креста · Мф. 1:23"><rect x="711" y="498" width="168" height="48" fill="#f7f3eb" stroke="#0f5499" stroke-width="1.2"></rect><text x="795" y="516" text-anchor="middle" fill="#0f5499" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700">ТЕНЬ КРЕСТА · МФ. 1:23</text><text x="795" y="534" text-anchor="middle" fill="#4d4845" font-family="Bitter, serif" font-size="11.5" font-weight="700">Еммануил в нашей смерти</text></g></svg>
+     </div>
+     <div class="mm-inspector" aria-live="polite">
+      <div>
+       <span class="tag" id="mm-branch-tag">4 Цар. 4:8–37</span>
+       <h3 id="mm-title" style="margin-top:var(--space-xs);">Закрытая комната в Сонаме</h3>
+      </div>
+      <p id="mm-desc">Сонамитянка не просила сына, но потеряла его в полдень. Она не останавливается на посохе Гиезия — она держится за человека Божия, неся всю боль прямо к нему.</p>
+      <blockquote class="excerpt-quote" id="mm-quote">«Бог по природе Своей благ. Но в закрытой комнате смерти одного посоха на расстоянии недостаточно».</blockquote>
+      <div>
+       <span class="section-label">Писание</span>
+       <p id="mm-scripture" style="margin-top:var(--space-xs); font-weight:600; color:var(--on-surface-variant);">4 Цар. 4:8–37 · Иов 1:21</p>
+      </div>
+      <div>
+       <span class="section-label">Перекрёстные связи с другими проповедями</span>
+       <div class="mm-links-row" id="mm-links" style="margin-top:var(--space-xs);"><button type="button" class="mm-chip-btn" onclick="selectMindMapNode('kings4_spafford')">Телеграмма Спаффорда</button><button type="button" class="mm-chip-btn" onclick="selectMindMapNode('kings4_room')">Еммануил в нашей смерти</button><button type="button" class="mm-chip-btn" onclick="selectMindMapNode('center')">Христос — Господь и Искупитель</button></div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 3: INFOGRAPHIC -->
+   <section id="infographic" class="section-open reveal is-visible">
+    <div class="section-header">
+     <span class="section-label">Раздел III · Инфографика цикла</span>
+     <h2>Анатомия человеческого «я» и движение благодати вниз — к яслям и кресту</h2>
+     <p>Сводный разбор четырёх проповедей: сравнительная матрица вопросов и ответов, пять ступеней нисхождения и восхождения Христа, четыре имени Младенца и сопоставление плотского бунта с плодами Духа.</p>
+    </div>
+    <!-- A. Comparative Matrix Table -->
+    <div>
+     <span class="section-label">Матрица 1 · Единая логика четырёх проповедей</span>
+     <div class="table-scroll" style="margin-top:var(--space-sm);">
+      <table class="broadsheet-table">
+       <thead>
+        <tr>
+         <th>Проповедь и текст</th>
+         <th>Кризис и вопрос души</th>
+         <th>Корень противления</th>
+         <th>Христос в центре ответа</th>
+         <th>Живой плод в буднях</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td><strong>Благодаря всегда за всё</strong>
+          <br>
+          <span class="status-note">Еф. 5:18–20 · Книга Руфь</span></td>
+         <td>Потеря не отыгрывается назад; строка «за всё» встаёт костью в горле.</td>
+         <td>Гордость (Рим. 1:21) и скрытая сделка с Богом: «я Тебе верность — Ты мне покой».</td>
+         <td>Настоящий Гоэль-Искупитель, Который благодарил за чашу и взял оставленность на Голгофе.</td>
+         <td>Хвала до ответа (2 Пар. 20), дыхание благодарности за простым домашним столом.</td>
+        </tr>
+        <tr>
+         <td><strong>Повиновение в страхе Христовом</strong>
+          <br>
+          <span class="status-note">Еф. 5:21–6:9 · 13 дек 2026</span></td>
+         <td>Как уступить дома и на работе, не потеряв достоинство и свободу?</td>
+         <td>Упрямство, «магазинный брак» («пока ты мне»), внешняя лесть и контроль из неверия.</td>
+         <td>Господь, Который снял одежду, взял полотенце (Ин. 13) и послужил нам, Своим врагам.</td>
+         <td>Опережать друг друга в заботе, честно трудиться для Христа, ждать Адвента без паники.</td>
+        </tr>
+        <tr>
+         <td><strong>Свет во мраке</strong>
+          <br>
+          <span class="status-note">Ис. 8:16–9:7 · 20 дек 2026</span></td>
+         <td>Душа истаивает от скорби (Пс. 118:28); «Доколе, Господи, Ты молчишь?»</td>
+         <td>Поиск «сладких таблеток» и обращение к шептунам вместо Слова и покаяния.</td>
+         <td>Младенец в Галилее языческой с четырьмя именами, принявший наш стыд и тьму суда.</td>
+         <td>Отказ от самоспасения «на зубах», доверие пламенной ревности Господа Саваофа.</td>
+        </tr>
+        <tr>
+         <td><strong>Рождество: закрытая комната</strong>
+          <br>
+          <span class="status-note">4 Цар. 4:8–37 · 27 дек 2026</span></td>
+         <td>Необратимая утрата: «Спасена одна. Что мне делать?» (телеграмма Спаффорда, 1873).</td>
+         <td>Тайное недоверие благости Бога («не обманывай рабы твоей») и надежда на дальнобойный посох.</td>
+         <td>Тот, Кто больше Елисея: вошёл в комнату смерти, принял нашу смерть и пригвоздил долг (Кол. 2:14).</td>
+         <td>Приносить боль Богу без маски и опираться на «с нами Бог» там, где чуда не случилось.</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <!-- C. Interactive Descent & Ascent Arc -->
+    <div>
+     <span class="section-label">Схема 1 · Движение Христа вниз — к нашей комнате смерти и наверх — к вечному пиру</span>
+     <p style="margin-top:var(--space-xs); color:var(--on-surface-variant);">Нажмите на любую ступень пути Искупителя, чтобы увидеть, как она соединяет Ветхий Завет, Евангелие и наши будни.</p>
+     <div class="arc-steps" role="tablist" aria-label="Ступени движения Христа">
+      <button type="button" class="arc-step-btn" data-arc="0" onclick="selectArcStep(0)"> <span class="tag">Ступень 1</span> <strong>От славы Отца — в Галилею языческую</strong> <span class="status-note">Ис. 9:1–2 · Флп. 2:6</span> </button> <button type="button" class="arc-step-btn" data-arc="1" onclick="selectArcStep(1)"> <span class="tag">Ступень 2</span> <strong>Ясли среди отвержения и плача Рахили</strong> <span class="status-note">Мф. 1:23 · Мф. 2:16–18</span> </button> <button type="button" class="arc-step-btn" data-arc="2" onclick="selectArcStep(2)"> <span class="tag">Ступень 3</span> <strong>Полотенце, чаша и хвала в горнице</strong> <span class="status-note">Ин. 13 · Мф. 26:30</span> </button> <button type="button" class="arc-step-btn" data-arc="3" onclick="selectArcStep(3)"> <span class="tag">Ступень 4</span> <strong>Закрытая комната, тьма суда и Крест</strong> <span class="status-note">4 Цар. 4:34 · Кол. 2:14</span> </button> <button type="button" class="arc-step-btn is-active" data-arc="4" onclick="selectArcStep(4)"> <span class="tag">Ступень 5</span> <strong>Престол Давида и брачный пир Агнца</strong> <span class="status-note">Ис. 9:7 · Откр. 19:9</span> </button>
+     </div>
+     <div class="arc-detail-strip" aria-live="polite">
+      <div>
+       <span class="section-label" id="arc-label">Ступень 5 · Престол Давида и брачный пир</span>
+       <h3 id="arc-title" style="margin-top:var(--space-xs);">Оружие в огне, трезвый Адвент и стол без пустых мест</h3>
+      </div>
+      <div>
+       <p id="arc-text">Христос вышел из гроба живым. В день грядущей победы солдатская обувь и бронежилеты больше не понадобятся — их переплавят в огонь (Ис. 9:5), а пламенная ревность Господа Саваофа утвердит Его Царство. Мы ждём возвращения единственного Начальника, Который останется через миллион лет, к брачной вечере Агнца.</p>
+       <p id="arc-sermon" class="status-note" style="font-weight:700;">Проповеди: «Свет во мраке» (19:08, 42:28), «Повиновение» (42:30) и «Благодаря всегда за всё»</p>
+      </div>
+     </div>
+    </div>
+    <!-- D. Four Names of the Child (Isaiah 9:6) -->
+    <div>
+     <span class="section-label">Схема 2 · Четыре имени Младенца в Ис. 9:6 как ответ на четыре состояния души</span>
+     <div class="names-columns" style="margin-top:var(--space-sm);">
+      <div class="names-col">
+       <span class="tag">Имя I · Ис. 28:29, Рим. 11:33</span>
+       <h3>Чудный Советник</h3>
+       <p style="font-size:0.96875rem;">Не два слова через запятую, а одно: Его замысел совершенен и не нуждается в наших поправках. Ответ на бессонные ночи тревог и поиск «шептунов».</p>
+      </div>
+      <div class="names-col">
+       <span class="tag">Имя II · Евр. «Гиббор»</span>
+       <h3>Бог Крепкий</h3>
+       <p style="font-size:0.96875rem;">Могучий Воин-Защитник, Который встаёт против превосходящих сил зла и отдаёт жизнь за Свой народ. На руках матери лежит Воин Господа Саваофа.</p>
+      </div>
+      <div class="names-col">
+       <span class="tag">Имя III · Ин. 14:18</span>
+       <h3>Отец Вечности</h3>
+       <p style="font-size:0.96875rem;">«Не оставлю вас сиротами». Там, где земной опыт отцовства был сломан или утрачен, Сын Божий становится вечным Попечителем и источником дома.</p>
+      </div>
+      <div class="names-col">
+       <span class="tag">Имя IV · Шалом · Кол. 1:20</span>
+       <h3>Князь Мира</h3>
+       <p style="font-size:0.96875rem;">Шалом — не просто перемирие, а целостность и порядок внутри. Куплен ценой крови на кресте: «наказание мира нашего было на Нём» (Ис. 53:5).</p>
+      </div>
+     </div>
+    </div>
+    <!-- E. Resistance vs Spirit -->
+    <div>
+     <span class="section-label">Схема 3 · Диагностика сердца из Еф. 5:18–6:9</span>
+     <div class="contrast-columns" style="margin-top:var(--space-sm);">
+      <div class="contrast-col">
+       <h3>Три противления плотского «я»</h3>
+       <div class="contrast-item">
+        <strong>1. Автономия, страх и «магазинный торг»</strong>
+        <p style="font-size:0.96875rem; color:var(--on-surface-variant);">Отношение к семье и церкви как к супермаркету: «я вкладываюсь, пока меня устраивает цена», плюс скрытый «запасной аэродром».</p>
+       </div>
+       <div class="contrast-item">
+        <strong>2. Внешняя покорность при внутреннем бунте</strong>
+        <p style="font-size:0.96875rem; color:var(--on-surface-variant);">Светский этикет и видимая услужливость («человекоугодники»), под которой копится горький корень (Евр. 12:15), готовый взорваться от капли.</p>
+       </div>
+       <div class="contrast-item">
+        <strong>3. Подмена заботы тотальным контролем</strong>
+        <p style="font-size:0.96875rem; color:var(--on-surface-variant);">Когда власть оказывается в наших руках, мы забываем 1 Кор. 4:7 и боимся отпустить кулаки — словно Бог без нашего присмотра не справится.</p>
+       </div>
+      </div>
+      <div class="contrast-col">
+       <h3>Три плода полноты Духа Святого</h3>
+       <div class="contrast-item">
+        <strong>1. Песнь и вразумление внутри сердца</strong>
+        <p style="font-size:0.96875rem; color:var(--on-surface-variant);">Сердце, примирённое со Христом, перестаёт разрываться на части и назидает себя псалмами и духовными песнями (Еф. 5:19, Кол. 3:16).</p>
+       </div>
+       <div class="contrast-item">
+        <strong>2. Благодарность Отцу — всегда и за всё</strong>
+        <p style="font-size:0.96875rem; color:var(--on-surface-variant);">Причастие результата в Еф. 5:20: высшее поклонение смиренного человека, знающего, что усыновление дано во имя Иисуса Христа.</p>
+       </div>
+       <div class="contrast-item">
+        <strong>3. Взаимное повиновение в страхе Христовом</strong>
+        <p style="font-size:0.96875rem; color:var(--on-surface-variant);">Радостное благоговение перед Тем, Кто умыл ноги (Ин. 13): оно рождает свободу уступать во всём, где совесть чиста (Деян. 5:29).</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 4: PODCAST DISCUSSION -->
+   <section id="podcast" class="section-open reveal is-visible">
+    <div class="section-header">
+     <span class="section-label">Раздел IV · Подкаст-обсуждение после кафедры</span>
+     <h2>Разговор ведущих о самых трудных и практичных вопросах четырёх проповедей</h2>
+     <p>Четыре беседы формата «разбор после воскресного служения»: ведущие сопоставляют проповедь с реальными житейскими тупиками — от невыносимой утраты до споров за кухонным столом — и предлагают вопросы для домашней группы.</p>
+    </div>
+
+    <div class="real-podcast-banner" aria-label="Аудиоподкаст выпуска">
+     <div class="real-podcast-head">
+      <div>
+       <span class="tag">Аудиоподкаст · 21 мин · с музыкальным вступлением и финалом</span>
+       <h3>«Свобода от тирании собственного эго»</h3>
+       <p>Полный аудиовыпуск подкаста по мотивам декабрьского цикла проповедей: о благодарности без сделки, свободе от упрямства и контроля, и мире во Христе посреди бури.</p>
+      </div>
+      <a class="btn btn-sm" href="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3" download style="text-decoration:none;">Скачать MP3 (9,7 МБ)</a>
+     </div>
+     <audio id="real-podcast-audio" preload="metadata" src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3"></audio>
+     <div class="rp-seek-wrap">
+      <input type="range" id="rp-seek" class="rp-seek" min="0" max="1000" value="0" aria-label="Перемотка подкаста">
+      <span class="rp-time" id="rp-time">00:00 / 21:06</span>
+     </div>
+     <div class="rp-controls-row">
+      <button type="button" class="btn btn-primary" id="rp-play-btn" onclick="toggleRealPodcast()">
+       <span id="rp-play-label">Слушать подкаст</span>
+      </button>
+      <button type="button" class="btn btn-sm" onclick="stepRealPodcast(-15)">−15 сек</button>
+      <button type="button" class="btn btn-sm" onclick="stepRealPodcast(30)">+30 сек</button>
+      <button type="button" class="btn btn-sm" id="rp-speed-btn" onclick="cycleRealPodcastSpeed()">1.0×</button>
+     </div>
+    </div>
+
+    <div class="btn-row" role="tablist" aria-label="Эпизоды подкаста">
+     <button type="button" class="btn btn-sm btn-tab is-active" data-pod="0" onclick="selectPodcast(0)">Эпизод 1 · Благодарить за всё?</button> <button type="button" class="btn btn-sm btn-tab" data-pod="1" onclick="selectPodcast(1)">Эпизод 2 · Магазинный брак и свобода</button> <button type="button" class="btn btn-sm btn-tab" data-pod="2" onclick="selectPodcast(2)">Эпизод 3 · Галилея и 300 воинов</button> <button type="button" class="btn btn-sm btn-tab" data-pod="3" onclick="selectPodcast(3)">Эпизод 4 · Закрытая комната в Сонаме</button>
+    </div>
+    <div class="podcast-grid">
+     <!-- Left: Podcast Console & Group Questions -->
+     <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+      <div class="podcast-console">
+       <div>
+        <span class="section-label" id="pod-ep-kicker">Эпизод 1 · По Еф. 5:18–20 и Книге Руфь</span>
+        <h3 id="pod-ep-title" style="margin-top:var(--space-xs);">«Благодарность — не насилие над собой, а отказ от сделки с Богом»</h3>
+       </div>
+       <div class="speaker-meter">
+        <div class="speaker-card is-speaking" id="host-card-1">
+         <span class="label-voice" style="color:var(--primary);">Алексей</span>
+         <div class="status-note">Ведущий · богословский разбор</div>
+        </div>
+        <div class="speaker-card" id="host-card-2">
+         <span class="label-voice" style="color:var(--tertiary);">Мария</span>
+         <div class="status-note">Собеседница · острые вопросы</div>
+        </div>
+       </div>
+       <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="pod-play-btn" onclick="togglePodcastPlay()"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="headphones" aria-hidden="true" class="lucide lucide-headphones"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg> <span id="pod-play-label">Слушать подкаст</span> </button> <button type="button" class="btn btn-sm" onclick="stepPodcast(-1)">Пред. реплика</button> <button type="button" class="btn btn-sm" onclick="stepPodcast(1)">След. реплика</button> <button type="button" class="btn btn-sm" id="pod-voice-btn" onclick="togglePodcastVoice()">Голос: Выкл</button>
+       </div>
+       <div class="status-note" id="pod-progress-note">Реплика 6 из 6 · Нажмите на любую реплику справа для перехода</div>
+      </div>
+      <div class="questions-box">
+       <span class="section-label">Вопросы для домашней группы и личного размышления</span>
+       <ol class="questions-list" id="pod-questions"><li>Какая строка в моей жизни сегодня «встаёт костью в горле» и где я ловлю себя на скрытой сделке с Богом?</li><li>Если сравнить мои молитвы за последнюю неделю: сколько в них требований («дай, исправь, убери») и сколько тихой благодарности за уже данное во Христе?</li><li>Как Ноеминь в Руфь 2:20 смогла благословить Бога, держа в руках только дневной мешок ячменя, до счастливой развязки?</li></ol>
+      </div>
+     </div>
+     <!-- Right: Interactive Dialogue Transcript -->
+     <div class="dialogue-feed" id="pod-dialogue" aria-live="polite"><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(0)"><span class="turn-speaker">Мария</span><span>Знаешь, когда читаешь в Ефесянам 5:20 «благодаря всегда за всё», первая честная реакция человека в скорби — сопротивление. Неужели Библия требует делать вид, будто мне не больно?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(1)"><span class="turn-speaker">Алексей</span><span>Как раз в проповеди это жёстко разведено: Ноеминь не держит «дежурную улыбку» и прямо говорит у ворот Вифлеема: «не называйте меня приятной, называйте Марою — горечь». Честность о ране не запрещена.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(2)"><span class="turn-speaker">Мария</span><span>Тогда откуда берётся бунт против слов «за всё»?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(3)"><span class="turn-speaker">Алексей</span><span>Из нашей скрытой сделки: мы будто договариваемся с Богом — «я Тебе службу и верность, а Ты не трогай мой покой». И когда сделка рушится, гордое сердце (Рим. 1:21) требует сначала отыграть потери назад.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(4)"><span class="turn-speaker">Мария</span><span>И при этом в Книге Руфь Бог ведь так и не воскресил мужа и сыновей Ноемини. Могилы остались в Моаве.</span></button><button type="button" class="dialogue-turn is-active" data-host="1" onclick="jumpPodcastTurn(5)"><span class="turn-speaker">Алексей</span><span>Да, прошлое не отыгралось. Но Бог положил ей на колени будущее — маленького Овида, через которого в родословную Мф. 1 входит Вооз, сын Раав, и сам Христос. Наш настоящий Гоэль не пощадил Своего удела, а в горнице поблагодарил над чашей Своей крови — чтобы за нашим простым столом однажды не было пустых мест.</span></button></div>
+    </div>
+   </section>
+   <!-- Colophon -->
+   <footer class="colophon">
+    <div>
+     <span class="section-label">О проекте</span>
+     <p style="margin-top:var(--space-xs);">Веб-вкладка подготовлена для раздела «Квинтэссенция Слова» (quintaessencia18051972-code.github.io/kvintessentsiya-slova) на основе четырёх декабрьских проповедей 2026 года. Все цитаты, богословские формулировки, временные метки и структурные сопоставления опираются на исходные конспекты и расшифровки.</p>
+    </div>
+    <div>
+     <span class="section-label">Источники выпуска</span>
+     <ul class="source-list">
+      <li>«Благодаря всегда за всё» — Послание к Ефесянам 5:18–20, Книга Руфь</li>
+      <li>«Повиновение в страхе Христовом» — Ефесянам 5:21–6:9 (13 декабря 2026)</li>
+      <li>«Свет во мраке» — Исаия 8:16–9:7 (20 декабря 2026)</li>
+      <li>«Рождество: Сонам и закрытая комната» — 4 Царств 4:8–37 (27 декабря 2026)</li>
+     </ul>
+    </div>
+   </footer>
+  </div>
+
+  <dialog id="photo-lightbox" class="lightbox-dialog" aria-label="Просмотр архивного фото">
+   <img id="lightbox-img" class="lightbox-img" src="" alt="">
+   <div class="lightbox-bar">
+    <span id="lightbox-cap"></span>
+    <button type="button" class="lightbox-close" onclick="document.getElementById('photo-lightbox').close()">Закрыть</button>
+   </div>
+  </dialog>
+
+  <script>
+    /* ================================================================
+       DATA GROUNDED STRICTLY IN THE 4 SOURCE SERMONS
+    ================================================================ */
+    const SERMONS = {
+      eph20: {
+        id: `eph20`,
+        ref: `Еф. 5:18–20 · Книга Руфь`,
+        title: `Благодаря всегда за всё`,
+        durationSec: 2520,
+        chapters: [
+          {
+            sec: 0,
+            ts: `00:00`,
+            badge: `Движение 1 · Вступление`,
+            heading: `Строка, которая в беде встаёт костью в горле`,
+            body: `На бумаге «благодаря всегда за всё» читается как христианская азбука. Но когда случается необратимая потеря, душа бунтует и требует сперва отыграть всё назад. Писание показывает: у Бога свои сроки, и иногда ответ открывается лишь в вечности, но учиться благодарить в малом мы призваны уже сегодня.`,
+            quote: `«Нет, спасибо от меня не жди — сначала отыграй всё обратно, верни, как было, а там посмотрим. Но просто так назад ничего не отыгрывается».`,
+            refs: `Еф. 5:18–20`
+          },
+          {
+            sec: 480,
+            ts: `08:00`,
+            badge: `Движение 2 · Корень благодарности`,
+            heading: `Полнота Духа против вина и гордости`,
+            body: `Язычники Эфеса искали исступления в вине; верующий исполняется Духом Святым, что приносит три следствия: песня в сердце, благодарность Отцу и взаимное повиновение. В 20-м стихе стоит причастие результата — благодарность как дыхание сердца, согретого Духом, и как высшее поклонение (пример Иосафата во 2 Пар. 20). Напротив, неблагодарность — визитная карточка гордого сердца (Рим. 1:21, 2 Тим. 3:2, притча о богаче в Лк. 12).`,
+            quote: `«Кто единственный способен благодарить за всё? Смиренный человек. Потому что он точно знает: я вообще ничего не заслужил».`,
+            refs: `Еф. 5:18–20 · Еф. 1:18 · 2 Пар. 20 · Рим. 1:21 · Рим. 8:28`
+          },
+          {
+            sec: 1020,
+            ts: `17:00`,
+            badge: `Движение 3 · Книга Руфь`,
+            heading: `Мара у ворот Вифлеема и отказ ближайшего родственника`,
+            body: `Ноеминь возвращается из Моава без мужа и двух сыновей и не прячет свою горечь: «называйте меня Марою». Но она не с пустыми руками — рядом моавитянка Руфь, выбравшая нищету ради веры и свекрови. Во 2-й главе, ещё до замужества с Воозом, видя первый мешок ячменя, Ноеминь начинает благословлять Господа. У городских ворот законный гоэль-искупитель отказывается от выкупа, чтобы «не повредить собственному уделу».`,
+            quote: `«Господи, это и есть Твоё „за всё“ — младенец на коленях и три могилы в земле Моавитской? Бог не отыграл прошлое Ноемини, но будущее Он положил ей на колени».`,
+            refs: `Руфь 1–4 · Мф. 1:5`
+          },
+          {
+            sec: 1680,
+            ts: `28:00`,
+            badge: `Движение 4 · Будни веры`,
+            heading: `«Всегда» и «за всё» как прямой приказ Отца`,
+            body: `В тексте нет скобок, отсекающих трудные дни (Флп. 4:6, 1 Фес. 5:18). За повелением благодарить сразу идёт практическая жизнь дома в Еф. 5:21–6:9. Даже когда в груди нет радостного порыва, благодарность вслух из послушания Отцу становится шагом веры, за которым со временем подтягиваются и чувства.`,
+            quote: `«Благодарность здесь — не оптимизм, а доверие Отцу, Который держит вселенную и чьи пути выше наших путей».`,
+            refs: `Флп. 4:6 · 1 Фес. 5:18 · Ис. 55:8–9`
+          },
+          {
+            sec: 2100,
+            ts: `35:00`,
+            badge: `Движение 5 · Горница и Голгофа`,
+            heading: `Во имя Иисуса Христа: Гоэль, Который заплатил цену`,
+            body: `Мы можем называть Вседержителя «Богом и Отцом» только потому, что усыновлены во Христе. В ночь предательства Иисус преломил хлеб и воздал благодарение над чашей Своей крови, а затем пел псалмы Халлель (Пс. 115, 117) по пути в Гефсиманию. На Голгофе Он принял оставленность Отцом, чтобы мы уже никогда не были отлучены от Божьей любви и дошли к брачной вечере Агнца.`,
+            quote: `«Нам больше не нужно гадать, любит ли нас Отец. Доказательство уже прибито ко кресту».`,
+            refs: `Мф. 26:30 · Мф. 27:46 · Рим. 8:32, 38–39 · Откр. 19:9`
+          }
+        ]
+      },
+      eph21: {
+        id: `eph21`,
+        ref: `Еф. 5:21–6:9 · 13 декабря 2026`,
+        title: `Повиновение в страхе Христовом`,
+        durationSec: 2910,
+        chapters: [
+          {
+            sec: 0,
+            ts: `00:00`,
+            badge: `Зачин (0:00–4:00)`,
+            heading: `Упрямство вместо мужества и установка «ты никому не нужен»`,
+            body: `Без Христа мужество сильного человека сводится к упрямству и вечной обороне — от бытовых споров из-за громкой музыки у соседа до глубокого недоверия миру. Главный вопрос проповеди: кому и как мы можем уступить так, чтобы сохранить достоинство, авторитет и остаться по-настоящему свободными?`,
+            quote: `«Мы с детства слышим „ты в этом мире никому не нужен, кроме нас“ — и вырастаем в постоянной стойке обороны».`,
+            refs: `Еф. 5:18–21`
+          },
+          {
+            sec: 240,
+            ts: `04:00`,
+            badge: `Слот 1 (4:00–13:00)`,
+            heading: `От полноты Духа и «в страхе Христовом»`,
+            body: `Стих 21 завершает одно длинное предложение с 18-го стиха: полнота Духа — не эмоциональные мурашки, а преображение реальных отношений (ср. Кол. 3:16–18). В древних рукописях сказано «в страхе Христовом» — это не испуг перед грозным начальником, а рождённое из любви благоговение и страх огорчить Того, Чьё имя мы носим и перед Чьим судилищем дадим отчёт о награде (1 Кор. 3, Пс. 129:4).`,
+            quote: `«Когда мы слышим слово „страх“, мы сразу думаем об испуге. Но в Библии это радостное изумление перед Тем, у Кого прощение».`,
+            refs: `Еф. 5:18–21 · Кол. 3:16–18 · 1 Кор. 3 · Пс. 129:4`
+          },
+          {
+            sec: 780,
+            ts: `13:00`,
+            badge: `Слот 2 (13:00–23:30)`,
+            heading: `Три пары под одним Господом: переворот правил для дома`,
+            body: `Вопреки античным домоводствам, адресованным только хозяевам, Павел обращается напрямую к жёнам, детям и рабам — признавая их полноту ответственности перед Господом. В браке двое равны в достоинстве, но различны в ролях и договариваются о быте без возведения семейных привычек в закон. Слово «воспитывайте» (Еф. 6:4) перекликается с «питает» (Еф. 5:29). На работе вера лечит две крайности: и трудоголизм от страха, и халтуру из презрения к начальнику.`,
+            quote: `«Павел говорит хозяину-христианину: никогда не угрожай, ведь ты и сам раб. В глазах Бога вы с твоим слугой полностью равны».`,
+            refs: `Еф. 5:22–6:9 · Деян. 5:29`
+          },
+          {
+            sec: 1410,
+            ts: `23:30`,
+            badge: `Слот 3 (23:30–37:30)`,
+            heading: `Три внутренних противления сердца`,
+            body: `Почему в церкви всё звучит складно, а дома встаёт на дыбы? Во-первых, эгоцентризм и «магазинный брак» с запасным аэродромом (Мф. 20, Притч. 29:25, 1 Пет. 5:5–6). Во-вторых, внешняя покорность человекоугодников при раскалённом масле обиды внутри (Евр. 12:15). В-третьих, тотальный контроль и колкие слова-«гранатомёты» вместо созидания — когда за «святой тревогой» прячется неверие в Бога (3 Ин. 1:9, 1 Кор. 4:7).`,
+            quote: `«За всей этой святой тревогой и желанием всё держать в кулаке стоит обычное неверие: мы боимся, что Бог без присмотра не справится».`,
+            refs: `Мф. 20 · Притч. 29:25 · 1 Пет. 5:5–6 · Евр. 12:15 · 1 Кор. 4:7`
+          },
+          {
+            sec: 2250,
+            ts: `37:30`,
+            badge: `Слот 4 (37:30–46:30)`,
+            heading: `Господь с полотенцем на Кресте и трезвый Адвент`,
+            body: `В Ин. 13 Иисус, зная, что всё в Его руках, опоясывается полотенцем и умывает ноги ученикам, а затем идёт до смерти крестной (Флп. 2:6–8). Он умер за нас, когда мы были Его врагами — поэтому мы можем служить даже трудному начальнику и не обожествлять работу. Флп. 4:4–7 связывает кротость с близостью Грядущего: «Господь близко» освобождает нас от необходимости вечно обороняться.`,
+            quote: `«Мой Господин уже послужил дураку — то есть мне. Иисус — единственный Начальник, который простит нас, умрёт за нас и останется через миллион лет».`,
+            refs: `Ин. 13 · Флп. 2:6–8 · Флп. 4:4–7 · Еф. 6:8–9`
+          },
+          {
+            sec: 2790,
+            ts: `46:30`,
+            badge: `Кода и молитва (46:30–48:30)`,
+            heading: `Кому и как можно уступить — оставаясь свободными`,
+            body: `Нам больше незачем воевать за место под солнцем: мы нужны Тому, Кто отдал за нас жизнь. Мы можем свободно уступать друг другу во всём, где совесть остаётся чистой и где мы не становимся соучастниками в грехе — в благоговении перед одним Господом на всех.`,
+            quote: `«Когда мы исполнены Духом Святым, мы можем повиноваться друг другу без всякого страха перед людьми».`,
+            refs: `Еф. 5:21 · Деян. 5:29`
+          }
+        ]
+      },
+      isa9: {
+        id: `isa9`,
+        ref: `Ис. 8:16–9:7 · 20 декабря 2026`,
+        title: `Свет во мраке`,
+        durationSec: 2725,
+        chapters: [
+          {
+            sec: 0,
+            ts: `00:00`,
+            badge: `Часть 1 (00:00–09:15)`,
+            heading: `Когда душа истаивает и народ ищет «шептунов»`,
+            body: `Псалом 118:28 рисует душу, тающую, как свеча: снаружи человек живёт на автомате, внутри — мрак и вопрос «Доколе, Господи?». В кризисе народ вместо Слова Божьего бежит к вызывателям умерших, чародеям или дневным «сладким таблеткам». Самое страшное суждение Бога — отдать нас желаниям невозрождённого сердца (Рим. 1). Но в вырубленном пне живёт семя, и выход начинается с честного принесения бессилия Богу.`,
+            quote: `«Тяжёлые испытания ещё не признак того, что мы отпали от Бога. Вопрос в том, куда мы идём, когда вокруг сгущается тьма».`,
+            refs: `Пс. 118:28 · Ис. 8:16–22 · Рим. 1`
+          },
+          {
+            sec: 555,
+            ts: `09:15`,
+            badge: `Часть 2 (09:15–15:05)`,
+            heading: `Перелом мрака: Галилея языческая — глухая окраина`,
+            body: `После ассирийского удара Феглафелласара земля Завулона и Неффалима погрузилась в мрак и этническое смешение («Галилея языческая»). Именно туда, в Капернаум, уходит Иисус в Мф. 4 — не в блестящий Иерусалим, а в провинцию, о которой Нафанаил спрашивал: «Из Назарета может ли быть что доброе?». Бог избирает немудрое мира, чтобы посрамить мудрое (1 Кор. 1).`,
+            quote: `«Не всегда будет мрак там, где теперь он огустел. Бог возвеличил глухую окраину, откуда Мессию никто не ждал».`,
+            refs: `Ис. 9:1–2 · 4 Цар. 15 · Мф. 4:12–16 · Ин. 1:46`
+          },
+          {
+            sec: 905,
+            ts: `15:05`,
+            badge: `Часть 3 (15:05–23:41)`,
+            heading: `Три причины для радости: день Мадиама и одежда воинов в огне`,
+            body: `Первая причина радости (Ис. 9:4): Бог сокрушает ярмо, как в день Мадиама, когда войско Гедеона было сокращено с 32 000 до 300 воинов, чтобы никто не хвалился своими рецептами и умением «вытянуть ситуацию на зубах». Вторая причина (Ис. 9:5): окровавленные сапоги и бронежилеты врага идут в огонь на пользу нам — во Христе мы «больше, чем победители» (Рим. 8). А главная проблема зла — наш эгоцентризм: приди Мессия в первый раз судом, не выжил бы никто.`,
+            quote: `«Вам не нужно больше сражаться за себя — за вас сражается Господь Иисус Христос. Спасение даётся даром».`,
+            refs: `Ис. 9:3–5 · Суд. 7 · Рим. 8:35–37 · Ис. 53:6`
+          },
+          {
+            sec: 1421,
+            ts: `23:41`,
+            badge: `Часть 4 (23:41–35:25)`,
+            heading: `Младенец родился нам: четыре имени Владыки`,
+            body: `Бог снимает тяжёлое ярмо с наших плеч и возлагает владычество на плечи Младенца (Ис. 9:6, ср. Ис. 22:22). В отличие от других религий, где спасение зависит от того, «дотянешь ли» ты до правил основателя, Евангелие — благая весть о том, что Христос уже сделал. Четыре имени открывают Его характер: Чудный Советник (Ис. 28:29, Рим. 11:33), Бог Крепкий — Гиббор (Могучий Воин), Отец Вечности (Ин. 14:18) и Князь Мира — Шалом.`,
+            quote: `«Если Рождество — лишь открыточная сказка о том, как стать лучше, она загонит в уныние. Но Сын дан нам — и в этом благая весть».`,
+            refs: `Ис. 9:6 · Ис. 22:22 · Ин. 1:1–14 · Ин. 14:18`
+          },
+          {
+            sec: 2125,
+            ts: `35:25`,
+            badge: `Часть 5 (35:25–45:25)`,
+            heading: `Сверхъестественная тьма Голгофы и пламенная ревность Саваофа`,
+            body: `Прежде престола Давида на Его плечи лёг крест. От шестого до девятого часа на Него обрушилась не природная, а сверхъестественная тьма нашего судного дня и оставленность Отцом («Боже мой, Боже мой, для чего Ты Меня оставил?» — Пс. 21). Обнажённый на кресте, Он взял наш эдемский стыд, чтобы покрыть нас Своей праведностью. Крест не объясняет причину каждой боли, но доказывает: Отец оставил Сына, чтобы никогда не оставить нас, и пламенная ревность Господа Саваофа доведёт Его Царство до конца.`,
+            quote: `«Христианство — единственная вера, в которой Сам Бог в страданиях однажды закричал: „Почему?“»`,
+            refs: `Мф. 27:45–46 · Пс. 21 · Кол. 1:20 · Ис. 9:7`
+          }
+        ]
+      },
+      kings4: {
+        id: `kings4`,
+        ref: `4 Цар. 4:8–37 · 27 декабря 2026`,
+        title: `Рождество: Сонам и закрытая комната`,
+        durationSec: 2520,
+        chapters: [
+          {
+            sec: 0,
+            ts: `00:00`,
+            badge: `Движение 1 · Телеграмма`,
+            heading: `«Спасена одна. Что мне делать?» — 2 декабря 1873 года`,
+            body: `Чикагский юрист Горацио Спаффорд получает от жены Анны телеграмму после гибели парохода «Виль дю Гавр» с четырьмя их дочерьми. Проходя на корабле над местом крушения в Атлантике, он пишет гимн «Хорошо душе моей». Как произнести эти слова честно — без самообмана? Книга Иова (1:21) открывает вход к Вифлеему через другую дверь — через дом, где ребёнок умер.`,
+            quote: `«Подойдём к Вифлеему через другую дверь — через дом, где ребёнок умер».`,
+            refs: `Иов 1:21`
+          },
+          {
+            sec: 420,
+            ts: `07:00`,
+            badge: `Движение 2 · Дар и полдень`,
+            heading: `«Не обманывай рабы твоей» и слово «шалом» посреди утраты`,
+            body: `Богатая сонамитянка довольна тем, что имеет, но носит тихую боль бездетности. Когда Елисей обещает сына, она боится надеяться: мы часто верим в силу Бога, но боимся довериться Его благости. Бог дарит ей мальчика — не ради мессианской родословной, а из чистой любви. Но однажды в полдень у матери на коленях ребёнок умирает. Она кладёт его на постель пророка и мчится на гору Кармил, дважды отвечая словом «шалом» («хорошо» / «здоровы»), пока не дойдёт до человека Божия.`,
+            quote: `«Иногда даже в жалобе, с которой мы приходим к Богу, уже хватает молитвы, чтобы Он услышал и ответил».`,
+            refs: `4 Цар. 4:8–26`
+          },
+          {
+            sec: 900,
+            ts: `15:00`,
+            badge: `Движение 3 · Горечь и посох`,
+            heading: `Зачем давать, если потом отнимать? И предел посоха Гиезия`,
+            body: `У ног Елисея вырывается вся горечь: «Просила ли я сына? Не говорила ли: не обманывай меня?». Писание не осуждает её за честную боль. Елисей посылает вперёд слугу Гиезия со своим посохом — но «не пробуждается ребёнок». В обычных делах помощник и знак на расстоянии полезны, но против смерти этого мало: в комнату должен войти сам человек Божий.`,
+            quote: `«В жезле нет обмана — это знак от пророка. Но посоха на расстоянии мало: в комнату должен войти сам человек Божий».`,
+            refs: `4 Цар. 4:27–31`
+          },
+          {
+            sec: 1260,
+            ts: `21:00`,
+            badge: `Движение 4 · Закрытая комната и Еммануил`,
+            heading: `Простирание Елисея, тень Креста и плач Рахили`,
+            body: `Елисей запирает дверь и молится Господу — воскрешает только Бог. Ложась на остывшее тело мальчика («уста к устам, глаза к глазам, ладони к ладоням»), пророк становится ритуально нечистым — берёт на себя нечистоту смерти ребёнка. Сквозь века на его плечи ложится тень Креста. В Рождестве Бог Сам входит в плоть, чтобы умереть (Мф. 1:21–23), — в мир, где рядом с яслями сразу звучит плач Рахили в Вифлееме (Мф. 2:16–18).`,
+            quote: `«Ему нужна была плоть, чтобы умереть. Жизнь может прийти к нам только тогда, когда Кто-то берёт нашу смерть на Себя».`,
+            refs: `4 Цар. 4:32–37 · Мф. 1:21–23 · Мф. 2:16–18`
+          },
+          {
+            sec: 1860,
+            ts: `31:00`,
+            badge: `Движение 5 · Больший, чем Елисей`,
+            heading: `Когда чуда не случилось: третий куплет гимна и Кол. 2:14`,
+            body: `Матерям Вифлеема детей не вернули, и Спаффорду океан не отдал дочерей. Елисей склонился над чужой смертью и сам потом умер; Христос умер Сам и вышел из гроба живым. В буре утраты, даже зная, что беда не связана с конкретной виной, человек остро чувствует свою греховность перед святым Богом. Отсюда третий куплет Спаффорда из Кол. 2:14: долговое рукописание нашего бунта пригвождено сквозь ладонь Христа к древу креста.`,
+            quote: `«Мой грех — весь целиком, без остатка — пригвождён ко кресту, и я больше не несу его».`,
+            refs: `Кол. 2:14`
+          },
+          {
+            sec: 2220,
+            ts: `37:00`,
+            badge: `Движение 6 · Тихая кода`,
+            heading: `Ты больше не один в своей закрытой комнате`,
+            body: `С вопросом «Что мне делать?» человек приходит к Богу без маски, как сонамитянка. Мир души рождается оттого, что в твоей закрытой комнате с нами Бог — Еммануил. Ему можно доверить тех, кого мы оплакиваем, и Он держит тех, у кого сегодня нет сил даже сказать «хорошо».`,
+            quote: `«Кто не может сегодня сказать „хорошо“, помоги ему сказать хотя бы тихое „Ты здесь“. А у кого нет сил и на это — того держи Сам».`,
+            refs: `Мф. 1:23 · 4 Цар. 4:27`
+          }
+        ]
+      }
+    };
+
+    /* ================================================================
+       MIND MAP DATA (SVG coordinates & theological cross-links)
+    ================================================================ */
+    const MM_NODES = [
+      {
+        id: `center`,
+        branch: `all`,
+        x: 460, y: 280, w: 204, h: 74,
+        tag: `Центр цикла`,
+        title: `Христос — Господь и Искупитель`,
+        desc: `Все четыре декабрьские проповеди ведут от человеческого самоутверждения, горечи и бессилия к Тому, Кто взял полотенце, сошёл в Галилею и комнату смерти и пригвоздил наше рукописание ко кресту.`,
+        quote: `«Рождество и Голгофа — это одно движение Бога вниз, к нам. Поэтому последнее слово остаётся за жизнью».`,
+        scripture: `Еф. 5:20–21 · Ис. 9:6 · Кол. 2:14 · Флп. 2:6–8`,
+        links: [`eph20_root`, `eph21_root`, `isa9_root`, `kings4_root`]
+      },
+      /* Branch 1: Eph 5:18-20 (Top Left) */
+      {
+        id: `eph20_root`,
+        branch: `eph20`,
+        x: 205, y: 120, w: 186, h: 58,
+        tag: `Еф. 5:18–20`,
+        title: `Благодаря всегда за всё`,
+        desc: `Благодарность — не поверхностный оптимизм, а плод полноты Духа и причастие результата. Она рушит тайную сделку с Богом и признаёт Его источником всякого блага.`,
+        quote: `«Высшее личное поклонение Богу — это благодарное сердце, которое до конца распинает наше „я“».`,
+        scripture: `Еф. 5:18–20 · 2 Пар. 20 · Рим. 8:28`,
+        links: [`eph20_ruth`, `eph20_cup`, `eph21_spirit`, `center`]
+      },
+      {
+        id: `eph20_ruth`,
+        branch: `eph20`,
+        x: 118, y: 34, w: 166, h: 48,
+        tag: `Книга Руфь 1–4`,
+        title: `Мара и наш Гоэль`,
+        desc: `Ноеминь честна в горечи («называйте меня Марою»), но благословляет Бога уже при виде ячменя. Законный родственник отступает от выкупа; Христос-Гоэль соглашается заплатить до конца.`,
+        quote: `«Бог не отыграл прошлое Ноемини — оно осталось в Моаве. Но будущее Он положил ей на колени».`,
+        scripture: `Руфь 1:20 · 2:20 · 4:6 · Мф. 1:5`,
+        links: [`eph20_root`, `kings4_spafford`, `eph20_cup`]
+      },
+      {
+        id: `eph20_cup`,
+        branch: `eph20`,
+        x: 335, y: 34, w: 166, h: 48,
+        tag: `Горница и Голгофа`,
+        title: `Чаша благодарения`,
+        desc: `В ночь предательства Иисус благодарит над хлебом и поёт Халлель (Пс. 115, 117), а затем выпивает чашу страдания и оставленности, открывая нам усыновление.`,
+        quote: `«Он принял на Себя оставленность Отцом, чтобы мы никогда не были разлучены с любовью Божьей».`,
+        scripture: `Мф. 26:30 · Мф. 27:46 · Рим. 8:32`,
+        links: [`eph20_root`, `isa9_cross`, `kings4_room`]
+      },
+      /* Branch 2: Eph 5:21-6:9 (Bottom Left) */
+      {
+        id: `eph21_root`,
+        branch: `eph21`,
+        x: 205, y: 430, w: 186, h: 58,
+        tag: `Еф. 5:21–6:9`,
+        title: `Повиновение в страхе Христовом`,
+        desc: `Взаимное повиновение течёт из полноты Духа. «Страх Христов» — не животный испуг, а благоговейная любовь к Тому, Кто купил нас и перед Кем все равны.`,
+        quote: `«Если мы не понимаем, ради Кого именно всё это делаем, нам нет смысла разбирать ни про жён, ни про детей, ни про подчинённых».`,
+        scripture: `Еф. 5:21–6:9 · Пс. 129:4 · Деян. 5:29`,
+        links: [`eph21_spirit`, `eph21_resistance`, `eph21_towel`, `center`]
+      },
+      {
+        id: `eph21_spirit`,
+        branch: `eph21`,
+        x: 118, y: 522, w: 168, h: 48,
+        tag: `Семья и труд`,
+        title: `Три пары под одним Господом`,
+        desc: `Павел переворачивает античные правила: обращается прямо к рабам, запрещает господам угрожать, а супругов зовёт договариваться в заботе без идола родительских привычек.`,
+        quote: `«Работайте для Христа. Он — единственный Начальник, который останется и через миллион лет».`,
+        scripture: `Еф. 5:22–6:9 · Кол. 3:16–18`,
+        links: [`eph21_root`, `eph20_root`]
+      },
+      {
+        id: `eph21_resistance`,
+        branch: `eph21`,
+        x: 335, y: 522, w: 170, h: 48,
+        tag: `Диагностика сердца`,
+        title: `Торг, лесть и контроль`,
+        desc: `Три противления: «магазинный брак» с запасным аэродромом, внешняя вежливость при горьком корне внутри и жёсткий контроль из неверия, что Бог справится.`,
+        quote: `«Острые слова в браке — не воздушка, а гранатомёт, после которого не поднимаются».`,
+        scripture: `Мф. 20 · Притч. 29:25 · Евр. 12:15 · 1 Кор. 4:7`,
+        links: [`eph21_root`, `isa9_gideon`]
+      },
+      {
+        id: `eph21_towel`,
+        branch: `eph21`,
+        x: 92, y: 310, w: 158, h: 52,
+        tag: `Ин. 13 · Флп. 4:5`,
+        title: `Полотенце и Адвент`,
+        desc: `Христос умыл ноги Своим и умер за врагов. Близость Грядущего («Господь близко») даёт кротость и снимает нужду вечно держать оборону.`,
+        quote: `«Сначала — кротость, потом — „Господь близко“, и сразу за этим — „не заботьтесь ни о чём“».`,
+        scripture: `Ин. 13:3–15 · Флп. 2:6–8 · Флп. 4:4–7`,
+        links: [`eph21_root`, `kings4_room`]
+      },
+      /* Branch 3: Isa 8:16-9:7 (Top Right) */
+      {
+        id: `isa9_root`,
+        branch: `isa9`,
+        x: 715, y: 120, w: 186, h: 58,
+        tag: `Ис. 8:16–9:7`,
+        title: `Свет во мраке`,
+        desc: `Когда душа истаивает (Пс. 118:28), вместо «шептунов» вера приносит своё бессилие Богу. Свет восходит в презренной Галилее языческой — там, где его не ждали.`,
+        quote: `«Но не всегда будет мрак там, где теперь он огустел».`,
+        scripture: `Ис. 8:19–9:2 · Пс. 118:28 · Мф. 4:12–16`,
+        links: [`isa9_gideon`, `isa9_names`, `isa9_cross`, `center`]
+      },
+      {
+        id: `isa9_gideon`,
+        branch: `isa9`,
+        x: 580, y: 34, w: 164, h: 48,
+        tag: `Ис. 9:4–5 · Суд. 7`,
+        title: `День Мадиама (32 000 → 300)`,
+        desc: `Бог сокращает армию Гедеона в 106 раз, чтобы разрушить нашу веру в собственные «лайфхаки» и отдать окровавленную амуницию врага на службу в огонь.`,
+        quote: `«Истинный корень зла в мире — не столько сатана, сколько наш эгоцентризм».`,
+        scripture: `Ис. 9:4–5 · Суд. 7 · Рим. 8:37`,
+        links: [`isa9_root`, `eph21_resistance`]
+      },
+      {
+        id: `isa9_names`,
+        branch: `isa9`,
+        x: 795, y: 34, w: 166, h: 48,
+        tag: `Ис. 9:6`,
+        title: `Четыре имени Младенца`,
+        desc: `Владычество на плечах Младенца: Чудный Советник, Бог Крепкий (Гиббор — Воин), Отец Вечности и Князь Мира (Шалом — внутренняя целостность).`,
+        quote: `«Бог снимает непосильную ношу спасения с наших плеч и возлагает её на плечи Младенца».`,
+        scripture: `Ис. 9:6 · Ис. 22:22 · Ин. 14:18`,
+        links: [`isa9_root`, `kings4_spafford`]
+      },
+      {
+        id: `isa9_cross`,
+        branch: `isa9`,
+        x: 828, y: 245, w: 158, h: 52,
+        tag: `Пс. 21 · Ис. 9:7`,
+        title: `Тьма суда и Ревность`,
+        desc: `Сверхъестественная тьма Голгофы — наш судный день на Христе; нагота Его покрывает наш эдемский стыд. Пламенная ревность Саваофа утвердит Его Царство.`,
+        quote: `«Бог Отец оставил Своего Сына на кресте для того, чтобы никогда не оставлять нас».`,
+        scripture: `Мф. 27:45–46 · Пс. 21 · Ис. 9:7`,
+        links: [`isa9_root`, `eph20_cup`, `kings4_room`]
+      },
+      /* Branch 4: 2 Kings 4:8-37 (Bottom Right) */
+      {
+        id: `kings4_root`,
+        branch: `kings4`,
+        x: 715, y: 430, w: 186, h: 58,
+        tag: `4 Цар. 4:8–37`,
+        title: `Закрытая комната в Сонаме`,
+        desc: `Сонамитянка не просила сына, но потеряла его в полдень. Она не останавливается на посохе Гиезия — она держится за человека Божия, неся всю боль прямо к нему.`,
+        quote: `«Бог по природе Своей благ. Но в закрытой комнате смерти одного посоха на расстоянии недостаточно».`,
+        scripture: `4 Цар. 4:8–37 · Иов 1:21`,
+        links: [`kings4_spafford`, `kings4_room`, `center`]
+      },
+      {
+        id: `kings4_spafford`,
+        branch: `kings4`,
+        x: 580, y: 522, w: 168, h: 48,
+        tag: `1873 · Кол. 2:14`,
+        title: `Телеграмма Спаффорда`,
+        desc: `«Спасена одна. Что мне делать?» — и третий куплет гимна о вине, пригвождённой ко кресту. Даже там, где детей не вернули, последнее слово остаётся за жизнью.`,
+        quote: `«Гибель детей ни Писание, ни гимн не связывают с чьей-то виной. Но у креста долги оплачены».`,
+        scripture: `Кол. 2:14 · Мф. 2:16–18`,
+        links: [`kings4_root`, `eph20_ruth`, `isa9_names`]
+      },
+      {
+        id: `kings4_room`,
+        branch: `kings4`,
+        x: 795, y: 522, w: 168, h: 48,
+        tag: `Тень Креста · Мф. 1:23`,
+        title: `Еммануил в нашей смерти`,
+        desc: `Елисей ложится на мёртвого мальчика, становясь нечистым, как знак того, что жизнь приходит через принятие нашей смерти. В Рождестве Бог входит в плоть, чтобы умереть и быть с нами.`,
+        quote: `«Мир души рождается оттого, что в твоей закрытой комнате ты больше не один: с нами Бог».`,
+        scripture: `4 Цар. 4:34 · Мф. 1:21–23`,
+        links: [`kings4_root`, `isa9_cross`, `eph21_towel`, `eph20_cup`]
+      }
+    ];
+
+    const MM_EDGES = [
+      [`center`, `eph20_root`, `main`],
+      [`center`, `eph21_root`, `main`],
+      [`center`, `isa9_root`, `main`],
+      [`center`, `kings4_root`, `main`],
+      [`eph20_root`, `eph20_ruth`, `sub`],
+      [`eph20_root`, `eph20_cup`, `sub`],
+      [`eph21_root`, `eph21_spirit`, `sub`],
+      [`eph21_root`, `eph21_resistance`, `sub`],
+      [`eph21_root`, `eph21_towel`, `sub`],
+      [`isa9_root`, `isa9_gideon`, `sub`],
+      [`isa9_root`, `isa9_names`, `sub`],
+      [`isa9_root`, `isa9_cross`, `sub`],
+      [`kings4_root`, `kings4_spafford`, `sub`],
+      [`kings4_root`, `kings4_room`, `sub`],
+      /* Cross-sermon theological bridges */
+      [`eph20_cup`, `isa9_cross`, `bridge`],
+      [`eph21_towel`, `kings4_room`, `bridge`],
+      [`eph20_ruth`, `kings4_spafford`, `bridge`],
+      [`eph21_resistance`, `isa9_gideon`, `bridge`]
+    ];
+
+    /* ================================================================
+       INFOGRAPHIC ARC DATA
+    ================================================================ */
+    const ARC_STEPS = [
+      {
+        label: `Ступень 1 · Снижение в глухую провинцию`,
+        title: `От небесной славы — в «Галилею языческую»`,
+        text: `Вместо блестящего Иерусалима Бог начинает дело спасения на северной окраине, смешанной с иноземцами и раздавленной Ассирией. Подобно тому как в Книге Руфь в родословную Мессии входят бывшая блудница Раав и моавитянка Руфь, Иисус приходит в Капернаум как Свет для тех, кто сидит в тени смертной.`,
+        sermon: `Проповеди: «Свет во мраке» (09:15–15:05) и «Благодаря всегда за всё» (Мф. 1:5)`
+      },
+      {
+        label: `Ступень 2 · Ясли среди жестокости мира`,
+        title: `Младенец, Которого встречают плач Рахили и меч Ирода`,
+        text: `Рождество в источниках — не сахарная открытка с ангелами и овцами, а вход Бога в мир отвержения, неверия и гибели вифлеемских младенцев. Но именно на плечи этого Младенца возложены ключ Давида и четыре царских имени: Чудный Советник, Бог Крепкий, Отец Вечности, Князь Мира.`,
+        sermon: `Проповеди: «Свет во мраке» (23:41) и «Рождество: Сонам и закрытая комната» (Движение 4)`
+      },
+      {
+        label: `Ступень 3 · Горница и полотенце`,
+        title: `Благодарение над чашей и омовение ног`,
+        text: `Накануне казни, зная, что Отец всё отдал в Его руки, Иисус берёт полотенце и служит ученикам, а за ужином воздаёт благодарение за знаки Своего ломимого тела и поёт псалмы Халлель (Пс. 115, 117). Так Он становится образцом для каждого супруга, родителя и работника — уступать в благоговении и без страха.`,
+        sermon: `Проповеди: «Повиновение в страхе Христовом» (37:30) и «Благодаря всегда за всё»`
+      },
+      {
+        label: `Ступень 4 · Комната смерти и Голгофа`,
+        title: `Взять нашу нечистоту, оставленность и долговую расписку`,
+        text: `Как Елисей простёрся над мёртвым ребёнком в Сонаме и принял ритуальную нечистоту смерти, так Христос стал плотью, чтобы умереть. На кресте Он принял сверхъестественную тьму нашего суда («Боже мой, для чего Ты Меня оставил?»), обнажение за наш эдемский стыд и пригвоздил ко древу список нашего бунта (Кол. 2:14).`,
+        sermon: `Проповеди: «Свет во мраке» (35:25), «Рождество» (Движения 4–5), «Благодаря всегда за всё»`
+      },
+      {
+        label: `Ступень 5 · Престол Давида и брачный пир`,
+        title: `Оружие в огне, трезвый Адвент и стол без пустых мест`,
+        text: `Христос вышел из гроба живым. В день грядущей победы солдатская обувь и бронежилеты больше не понадобятся — их переплавят в огонь (Ис. 9:5), а пламенная ревность Господа Саваофа утвердит Его Царство. Мы ждём возвращения единственного Начальника, Который останется через миллион лет, к брачной вечере Агнца.`,
+        sermon: `Проповеди: «Свет во мраке» (19:08, 42:28), «Повиновение» (42:30) и «Благодаря всегда за всё»`
+      }
+    ];
+
+    /* ================================================================
+       PODCAST DIALOGUE DATA (TWO HOSTS DISCUSSING THE 4 SERMONS)
+    ================================================================ */
+    const PODCAST_EPISODES = [
+      {
+        kicker: `Эпизод 1 · По Еф. 5:18–20 и Книге Руфь`,
+        title: `«Благодарность — не насилие над собой, а отказ от сделки с Богом»`,
+        questions: [
+          `Какая строка в моей жизни сегодня «встаёт костью в горле» и где я ловлю себя на скрытой сделке с Богом?`,
+          `Если сравнить мои молитвы за последнюю неделю: сколько в них требований («дай, исправь, убери») и сколько тихой благодарности за уже данное во Христе?`,
+          `Как Ноеминь в Руфь 2:20 смогла благословить Бога, держа в руках только дневной мешок ячменя, до счастливой развязки?`
+        ],
+        turns: [
+          { host: 2, name: `Мария`, text: `Знаешь, когда читаешь в Ефесянам 5:20 «благодаря всегда за всё», первая честная реакция человека в скорби — сопротивление. Неужели Библия требует делать вид, будто мне не больно?` },
+          { host: 1, name: `Алексей`, text: `Как раз в проповеди это жёстко разведено: Ноеминь не держит «дежурную улыбку» и прямо говорит у ворот Вифлеема: «не называйте меня приятной, называйте Марою — горечь». Честность о ране не запрещена.` },
+          { host: 2, name: `Мария`, text: `Тогда откуда берётся бунт против слов «за всё»?` },
+          { host: 1, name: `Алексей`, text: `Из нашей скрытой сделки: мы будто договариваемся с Богом — «я Тебе службу и верность, а Ты не трогай мой покой». И когда сделка рушится, гордое сердце (Рим. 1:21) требует сначала отыграть потери назад.` },
+          { host: 2, name: `Мария`, text: `И при этом в Книге Руфь Бог ведь так и не воскресил мужа и сыновей Ноемини. Могилы остались в Моаве.` },
+          { host: 1, name: `Алексей`, text: `Да, прошлое не отыгралось. Но Бог положил ей на колени будущее — маленького Овида, через которого в родословную Мф. 1 входит Вооз, сын Раав, и сам Христос. Наш настоящий Гоэль не пощадил Своего удела, а в горнице поблагодарил над чашей Своей крови — чтобы за нашим простым столом однажды не было пустых мест.` }
+        ]
+      },
+      {
+        kicker: `Эпизод 2 · По Еф. 5:21–6:9 (13 декабря 2026)`,
+        title: `«Магазинный брак, запасной аэродром и свобода уступить»`,
+        questions: [
+          `В каких мелочах (дома или с соседом в пол-одиннадцатого вечера) во мне просыпается установка «я сам за себя, никому не уступлю»?`,
+          `Есть ли в моей семье или работе «запасной аэродром» — эмоциональная или финансовая оговорка «я для тебя, пока ты для меня»?`,
+          `Что изменится завтра на работе, если помнить, что настоящий Начальник — Иисус, Который уже послужил Своим врагам?`
+        ],
+        turns: [
+          { host: 2, name: `Мария`, text: `Слово «повиновение» сегодня звучит почти как потеря себя. Но в проповеди прозвучал парадокс: как уступить и остаться свободным человеком?` },
+          { host: 1, name: `Алексей`, text: `Ключ — в 21-м стихе: это завершение предложения про полноту Духа из 18-го стиха. Не диктат силы, а взаимное уступание «в страхе Христовом», то есть из радостного благоговения перед Тем, Кто уже возлюбил нас.` },
+          { host: 2, name: `Мария`, text: `Мне особенно запомнилось сравнение брака с продуктовым магазином: пока цена и выбор устраивают — ходим, открылся рядом «Чижик» или «Находка» — меняем.` },
+          { host: 1, name: `Алексей`, text: `И отсюда привычка держать «запасной аэродром» — отдельные деньги, отдельную отдушину. Как если бы ноги завели отдельное кровообращение на случай, если руки заболеют! Ещё опаснее — копить обиды под маской вежливости или давить близких колким словом, которое в браке ранит не как воздушка, а как гранатомёт.` },
+          { host: 2, name: `Мария`, text: `А где граница? Значит ли повиновение, что нужно молча терпеть любой грех против себя?` },
+          { host: 1, name: `Алексей`, text: `В проповеди это сказано прямо: позволять грешить против себя — не любовь, и если требуют пойти против совести, действует Деян. 5:29. Уступать можно во всём, где совесть чиста, глядя на Того, Кто в Ин. 13 взял полотенце. Как напоминает Флп. 4:5: «Господь близко» — и нам больше не нужно жить в глухой обороне.` }
+        ]
+      },
+      {
+        kicker: `Эпизод 3 · По Ис. 8:16–9:7 (20 декабря 2026)`,
+        title: `«Галилея языческая, 300 воинов и четыре имени Младенца»`,
+        questions: [
+          `Когда внутри «душа истаивает от скорби» (Пс. 118:28), к каким «сладким таблеткам» или ложным советам я тянусь вместо Писания?`,
+          `В какой сфере жизни я до сих пор пытаюсь «вытянуть ситуацию на зубах», вместо того чтобы признать день Мадиама?`,
+          `Какое из четырёх имён Младенца (Чудный Советник, Бог Крепкий, Отец Вечности, Князь Мира) острее всего нужно моему сердцу этой зимой?`
+        ],
+        turns: [
+          { host: 2, name: `Мария`, text: `Неожиданная деталь из Исаии 9: Бог начинает свет не в столичном Иерусалиме, а в Галилее языческой. Почему так?` },
+          { host: 1, name: `Алексей`, text: `Это были глухие северные окраины, первыми разгромленные Ассирией и смешанные с язычниками. Иисус сознательно идёт в Капернаум (Мф. 4), чтобы показать: свет врывается туда, откуда никто не ждёт помощи и где человек уже не может похвалиться своим статусом.` },
+          { host: 2, name: `Мария`, text: `То же самое происходит и в истории Гедеона, когда 32 000 воинов сокращаются до 300.` },
+          { host: 1, name: `Алексей`, text: `Именно! Мы держимся за свои прежние рецепты, потому что когда-то удалось «вытянуть на зубах». Бог просеивает нашу уверенность в сто раз, чтобы победа была очевидно от Него. А потом даже окровавленная вражеская амуниция идёт в костёр на благо верующим.` },
+          { host: 2, name: `Мария`, text: `И кульминация — четыре имени, из которых особенно ярко прозвучал «Бог Крепкий» как еврейское Гиббор.` },
+          { host: 1, name: `Алексей`, text: `Да: на руках матери лежит Воин-Защитник, Который идёт против превосходящих сил зла и в девятом часу на Голгофе принимает на Себя сверхъестественную тьму нашего суда. Поэтому Его шалом — не просто тишина, а исцелённый порядок внутри нас.` }
+        ]
+      },
+      {
+        kicker: `Эпизод 4 · По 4 Цар. 4:8–37 (27 декабря 2026)`,
+        title: `«Спасена одна: почему посоха Гиезия мало в закрытой комнате»`,
+        questions: [
+          `Есть ли в моём опыте страх довериться благости Бога («не обманывай рабы твоей»), когда речь идёт о самом дорогом?`,
+          `Что в моей жизни играло роль «посоха на расстоянии» — формального знака веры вместо живого обращения к Самому Господу?`,
+          `Как знание о том, что долговое рукописание пригвождено ко кресту (Кол. 2:14), помогает не связывать скорбь со скрытым приговором?`
+        ],
+        turns: [
+          { host: 2, name: `Мария`, text: `Эта рождественская проповедь начинается не с пастухов, а с телеграммы Анны Спаффорд в 1873 году: «Спасена одна. Что мне делать?». Почему заход к Вифлеему — через умершего ребёнка в Сонаме?` },
+          { host: 1, name: `Алексей`, text: `Потому что реальная жизнь приносит утраты, где открыточное Рождество не утешает, а ранит. Сонамитянка тоже боялась надеяться, затем потеряла сына в полдень — и понесла свою горечь прямо к пророку, отвечая встречным «шалом».` },
+          { host: 2, name: `Мария`, text: `А зачем в истории этот эпизод с посохом Гиезия, который не сработал?` },
+          { host: 1, name: `Алексей`, text: `Посох был настоящим знаком от пророка, но в комнате смерти дистанционного средства мало: войти должен сам человек Божий. И когда Елисей ложится устами к устам мальчика, он по Закону становится нечистым — это живая тень Креста, где Кто-то берёт нашу смерть на Себя.` },
+          { host: 2, name: `Мария`, text: `Но матерям Вифлеема, о которых плакала Рахиль, и семье Спаффорда детей ведь не вернули.` },
+          { host: 1, name: `Алексей`, text: `И здесь проповедь остаётся предельно честной: гибель детей не связана с виной родителей. Но в горе всплывает главный вопрос — могу ли я стоять перед святым Богом? Отсюда третий куплет Спаффорда и Кол. 2:14: список нашего бунта пригвождён ко кресту. Поэтому в закрытой комнате скорби мы не одни — с нами Еммануил.` }
+        ]
+      }
+    ];
+
+    /* ================================================================
+       STATE & UTILITIES
+    ================================================================ */
+    let currentSermonId = `eph20`;
+    let pulpitElapsedSec = 0;
+    let pulpitPlaying = false;
+    let pulpitSpeed = 1.0;
+    let pulpitVoiceOn = false;
+    let pulpitTimer = null;
+    let localAudioEl = null;
+    let usingLocalAudio = false;
+
+    let currentMmFilter = `all`;
+    let selectedMmNodeId = `center`;
+    let activeArcIdx = 0;
+
+    let currentPodIdx = 0;
+    let currentPodTurn = 0;
+    let podPlaying = false;
+    let podVoiceOn = false;
+    let podTimer = null;
+
+    let audioCtx = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      const mm = m < 10 ? `0` + m : String(m);
+      const ss = r < 10 ? `0` + r : String(r);
+      return mm + `:` + ss;
+    }
+
+    function playChime(freq) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq || 440, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.38);
+      } catch (e) {
+        /* Safe silence fallback if audio blocked */
+      }
+    }
+
+    function speakRussian(text, pitchVal, rateVal, onEndCb) {
+      try {
+        if (!(`speechSynthesis` in window)) return false;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `ru-RU`;
+        utter.pitch = pitchVal || 1.0;
+        utter.rate = rateVal || 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const ruVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf(`ru`) === 0; });
+        if (ruVoice) utter.voice = ruVoice;
+        if (typeof onEndCb === `function`) {
+          utter.onend = onEndCb;
+        }
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function stopSpeech() {
+      try {
+        if (`speechSynthesis` in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    /* ================================================================
+       SECTION 1: PULPIT AUDIO STUDIO
+    ================================================================ */
+    function getActiveChapterIndex(sermon, sec) {
+      let idx = 0;
+      for (let i = 0; i < sermon.chapters.length; i++) {
+        if (sec >= sermon.chapters[i].sec) idx = i;
+      }
+      return idx;
+    }
+
+    function selectSermon(id) {
+      if (!SERMONS[id]) return;
+      stopPulpitPlayback();
+      currentSermonId = id;
+      pulpitElapsedSec = 0;
+
+      document.querySelectorAll(`.sermon-choice`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.sermon === id);
+      });
+
+      bindRemoteSermonAudio(id);
+      renderPulpitView();
+      drawWaveform();
+    }
+
+    function renderPulpitView() {
+      const sermon = SERMONS[currentSermonId];
+      const refEl = document.getElementById(`player-sermon-ref`);
+      const titleEl = document.getElementById(`player-sermon-title`);
+      const timeEl = document.getElementById(`player-time-readout`);
+      const listEl = document.getElementById(`pulpit-chapters`);
+      const waveWrap = document.getElementById(`waveform-wrap`);
+
+      const totalSec = (usingLocalAudio && localAudioEl && localAudioEl.duration && !isNaN(localAudioEl.duration))
+        ? localAudioEl.duration
+        : sermon.durationSec;
+
+      if (refEl) refEl.textContent = sermon.ref;
+      if (titleEl) titleEl.textContent = sermon.title;
+      if (timeEl) timeEl.textContent = formatTime(pulpitElapsedSec) + ` / ` + formatTime(totalSec);
+      if (waveWrap) {
+        const pct = totalSec > 0 ? Math.round((pulpitElapsedSec / totalSec) * 100) : 0;
+        waveWrap.setAttribute(`aria-valuenow`, String(pct));
+      }
+
+      const activeChIdx = getActiveChapterIndex(sermon, pulpitElapsedSec);
+      if (listEl) {
+        let html = ``;
+        for (let i = 0; i < sermon.chapters.length; i++) {
+          const ch = sermon.chapters[i];
+          const activeCls = i === activeChIdx ? ` is-active` : ``;
+          html += `<li><button type="button" class="chapter-btn` + activeCls + `" onclick="jumpPulpitChapter(` + i + `)">` +
+            `<span class="chapter-ts">` + ch.ts + `</span>` +
+            `<span class="chapter-title">` + ch.heading + `</span>` +
+            `</button></li>`;
+        }
+        listEl.innerHTML = html;
+      }
+
+      const activeCh = sermon.chapters[activeChIdx];
+      const badgeEl = document.getElementById(`chapter-badge`);
+      const headEl = document.getElementById(`chapter-heading`);
+      const bodyEl = document.getElementById(`chapter-body`);
+      const quoteEl = document.getElementById(`chapter-quote`);
+      const refsEl = document.getElementById(`chapter-refs`);
+
+      if (badgeEl) badgeEl.textContent = activeCh.badge;
+      if (headEl) headEl.textContent = activeCh.heading;
+      if (bodyEl) bodyEl.textContent = activeCh.body;
+      if (quoteEl) quoteEl.textContent = activeCh.quote;
+      if (refsEl) refsEl.textContent = activeCh.refs;
+    }
+
+    function drawWaveform() {
+      const canvas = document.getElementById(`pulpit-wave`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(240, Math.floor(rect.width || 560));
+      const height = 72;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+
+      const ctx = canvas.getContext(`2d`);
+      ctx.clearRect(0, 0, width, height);
+
+      const sermon = SERMONS[currentSermonId];
+      const totalSec = (usingLocalAudio && localAudioEl && localAudioEl.duration && !isNaN(localAudioEl.duration))
+        ? localAudioEl.duration
+        : sermon.durationSec;
+      const progress = totalSec > 0 ? Math.min(1, pulpitElapsedSec / totalSec) : 0;
+
+      const colPrimary = getCssToken(`--primary`);
+      const colPlayed = getCssToken(`--on-surface`);
+      const colMuted = getCssToken(`--data-context`);
+
+      const bars = Math.floor(width / 6);
+      let seed = currentSermonId.charCodeAt(0) * 13 + currentSermonId.charCodeAt(2) * 7;
+
+      for (let i = 0; i < bars; i++) {
+        seed = (seed * 9301 + 49297) % 233280;
+        const rnd = seed / 233280;
+        const amp = 0.22 + 0.72 * rnd;
+        const barH = Math.max(8, Math.round(amp * (height - 16)));
+        const x = i * 6;
+        const y = Math.floor((height - barH) / 2);
+        const ratio = i / bars;
+        if (Math.abs(ratio - progress) < 0.014) {
+          ctx.fillStyle = colPrimary;
+        } else if (ratio < progress) {
+          ctx.fillStyle = colPlayed;
+        } else {
+          ctx.fillStyle = colMuted;
+        }
+        ctx.fillRect(x, y, 3, barH);
+      }
+    }
+
+    function jumpPulpitChapter(idx) {
+      const sermon = SERMONS[currentSermonId];
+      const ch = sermon.chapters[idx];
+      if (!ch) return;
+      pulpitElapsedSec = ch.sec;
+      if (usingLocalAudio && localAudioEl) {
+        localAudioEl.currentTime = ch.sec;
+      }
+      playChime(523.25);
+      renderPulpitView();
+      drawWaveform();
+      if (pulpitPlaying && pulpitVoiceOn && !usingLocalAudio) {
+        speakChapter(ch);
+      }
+    }
+
+    function speakChapter(ch) {
+      const text = ch.heading + `. ` + ch.body + ` ` + ch.quote;
+      speakRussian(text, 0.96, pulpitSpeed, null);
+    }
+
+    function togglePulpitPlay() {
+      if (pulpitPlaying) {
+        stopPulpitPlayback();
+      } else {
+        startPulpitPlayback();
+      }
+    }
+
+    function startPulpitPlayback() {
+      const rp = getRealPodcastEl(); if (rp && !rp.paused) { rp.pause(); updateRealPodcastUI(); }
+      pulpitPlaying = true;
+      updatePulpitPlayBtn();
+      playChime(440);
+
+      if (usingLocalAudio && localAudioEl) {
+        localAudioEl.playbackRate = pulpitSpeed;
+        localAudioEl.play().catch(function() {});
+        return;
+      }
+
+      const sermon = SERMONS[currentSermonId];
+      let prevChIdx = getActiveChapterIndex(sermon, pulpitElapsedSec);
+      if (pulpitVoiceOn) {
+        speakChapter(sermon.chapters[prevChIdx]);
+      }
+
+      clearInterval(pulpitTimer);
+      pulpitTimer = setInterval(function() {
+        pulpitElapsedSec += pulpitSpeed;
+        if (pulpitElapsedSec >= sermon.durationSec) {
+          pulpitElapsedSec = sermon.durationSec;
+          stopPulpitPlayback();
+        }
+        const nowChIdx = getActiveChapterIndex(sermon, pulpitElapsedSec);
+        if (nowChIdx !== prevChIdx) {
+          prevChIdx = nowChIdx;
+          playChime(523.25);
+          if (pulpitVoiceOn) speakChapter(sermon.chapters[nowChIdx]);
+        }
+        renderPulpitView();
+        drawWaveform();
+      }, 1000);
+    }
+
+    function stopPulpitPlayback() {
+      pulpitPlaying = false;
+      clearInterval(pulpitTimer);
+      stopSpeech();
+      if (localAudioEl) {
+        try { localAudioEl.pause(); } catch (e) {}
+      }
+      updatePulpitPlayBtn();
+    }
+
+    function updatePulpitPlayBtn() {
+      const labelEl = document.getElementById(`pulpit-play-label`);
+      if (labelEl) labelEl.textContent = pulpitPlaying ? `Пауза` : `Слушать`;
+    }
+
+    function stepPulpit(delta) {
+      const sermon = SERMONS[currentSermonId];
+      const totalSec = (usingLocalAudio && localAudioEl && localAudioEl.duration && !isNaN(localAudioEl.duration))
+        ? localAudioEl.duration
+        : sermon.durationSec;
+      pulpitElapsedSec = Math.max(0, Math.min(totalSec, pulpitElapsedSec + delta));
+      if (usingLocalAudio && localAudioEl) {
+        localAudioEl.currentTime = pulpitElapsedSec;
+      }
+      renderPulpitView();
+      drawWaveform();
+    }
+
+    function cyclePulpitSpeed() {
+      const speeds = [0.85, 1.0, 1.25, 1.5];
+      const nextIdx = (speeds.indexOf(pulpitSpeed) + 1) % speeds.length;
+      pulpitSpeed = speeds[nextIdx];
+      const btn = document.getElementById(`pulpit-speed-btn`);
+      if (btn) btn.textContent = pulpitSpeed + `×`;
+      if (localAudioEl) localAudioEl.playbackRate = pulpitSpeed;
+    }
+
+    function togglePulpitVoice() {
+      pulpitVoiceOn = !pulpitVoiceOn;
+      const btn = document.getElementById(`pulpit-voice-btn`);
+      if (btn) btn.textContent = pulpitVoiceOn ? `Озвучка: Вкл` : `Озвучка: Выкл`;
+      if (!pulpitVoiceOn) {
+        stopSpeech();
+      } else if (pulpitPlaying && !usingLocalAudio) {
+        const sermon = SERMONS[currentSermonId];
+        speakChapter(sermon.chapters[getActiveChapterIndex(sermon, pulpitElapsedSec)]);
+      }
+    }
+
+    function seekWaveform(e) {
+      const wrap = document.getElementById(`waveform-wrap`);
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const sermon = SERMONS[currentSermonId];
+      const totalSec = (usingLocalAudio && localAudioEl && localAudioEl.duration && !isNaN(localAudioEl.duration))
+        ? localAudioEl.duration
+        : sermon.durationSec;
+      pulpitElapsedSec = Math.floor(ratio * totalSec);
+      if (usingLocalAudio && localAudioEl) {
+        localAudioEl.currentTime = pulpitElapsedSec;
+      }
+      renderPulpitView();
+      drawWaveform();
+    }
+
+    function handleWaveKey(e) {
+      if (e.key === `ArrowRight`) { e.preventDefault(); stepPulpit(30); }
+      if (e.key === `ArrowLeft`) { e.preventDefault(); stepPulpit(-30); }
+    }
+
+    function attachLocalAudio(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const statusEl = document.getElementById(`local-audio-status`);
+      stopPulpitPlayback();
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        if (!localAudioEl) {
+          localAudioEl = new Audio();
+          localAudioEl.addEventListener(`timeupdate`, function() {
+            pulpitElapsedSec = localAudioEl.currentTime || 0;
+            renderPulpitView();
+            drawWaveform();
+          });
+          localAudioEl.addEventListener(`ended`, function() {
+            stopPulpitPlayback();
+          });
+        }
+        localAudioEl.src = ev.target.result;
+        usingLocalAudio = true;
+        pulpitElapsedSec = 0;
+        if (statusEl) {
+          statusEl.textContent = `Подключён файл с кафедры: ` + file.name + ` (синхронизировано с конспектом)`;
+        }
+        renderPulpitView();
+        drawWaveform();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ================================================================
+       SECTION 2: INTERACTIVE SVG MIND MAP
+    ================================================================ */
+    function branchColorToken(branch) {
+      if (branch === `eph20`) return getCssToken(`--data-4`);
+      if (branch === `eph21`) return getCssToken(`--primary`);
+      if (branch === `isa9`) return getCssToken(`--secondary`);
+      if (branch === `kings4`) return getCssToken(`--tertiary`);
+      return getCssToken(`--on-surface`);
+    }
+
+    function getNodeById(id) {
+      for (let i = 0; i < MM_NODES.length; i++) {
+        if (MM_NODES[i].id === id) return MM_NODES[i];
+      }
+      return MM_NODES[0];
+    }
+
+    function renderMindMap() {
+      const svg = document.getElementById(`mindmap-svg`);
+      if (!svg) return;
+
+      const ns = `http://www.w3.org/2000/svg`;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const bgColor = getCssToken(`--background`);
+      const panelColor = getCssToken(`--surface-container-low`);
+      const selBg = getCssToken(`--primary-container`);
+      const inkColor = getCssToken(`--on-surface`);
+      const mutedInk = getCssToken(`--on-surface-variant`);
+      const ruleVar = getCssToken(`--outline-variant`);
+
+      /* Draw edges first */
+      for (let i = 0; i < MM_EDGES.length; i++) {
+        const e = MM_EDGES[i];
+        const a = getNodeById(e[0]);
+        const b = getNodeById(e[1]);
+        const type = e[2];
+
+        const line = document.createElementNS(ns, `path`);
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        const cx = type === `bridge` ? mx : a.x;
+        const cy = type === `bridge` ? my - 28 : b.y;
+        const d = `M ` + a.x + ` ` + a.y + ` Q ` + cx + ` ` + cy + ` ` + b.x + ` ` + b.y;
+
+        line.setAttribute(`d`, d);
+        line.setAttribute(`fill`, `none`);
+        line.setAttribute(`class`, `mm-edge`);
+        line.setAttribute(`data-from`, e[0]);
+        line.setAttribute(`data-to`, e[1]);
+
+        if (type === `bridge`) {
+          line.setAttribute(`stroke`, getCssToken(`--primary`));
+          line.setAttribute(`stroke-width`, `1.25`);
+          line.setAttribute(`stroke-dasharray`, `4 4`);
+        } else if (type === `main`) {
+          line.setAttribute(`stroke`, branchColorToken(b.branch));
+          line.setAttribute(`stroke-width`, `2`);
+        } else {
+          line.setAttribute(`stroke`, ruleVar);
+          line.setAttribute(`stroke-width`, `1.5`);
+        }
+
+        const dimmed = currentMmFilter !== `all` &&
+          a.branch !== currentMmFilter && b.branch !== currentMmFilter &&
+          a.branch !== `all` && b.branch !== `all`;
+        if (dimmed) line.classList.add(`is-dimmed`);
+
+        svg.appendChild(line);
+      }
+
+      /* Draw nodes */
+      for (let i = 0; i < MM_NODES.length; i++) {
+        const n = MM_NODES[i];
+        const isSelected = n.id === selectedMmNodeId;
+        const dimmed = currentMmFilter !== `all` && n.branch !== `all` && n.branch !== currentMmFilter;
+        const col = branchColorToken(n.branch);
+
+        const g = document.createElementNS(ns, `g`);
+        g.setAttribute(`class`, `mm-node` + (dimmed ? ` is-dimmed` : ``));
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, n.title + ` — ` + n.tag);
+        g.addEventListener(`click`, function() { selectMindMapNode(n.id); });
+        g.addEventListener(`keydown`, function(ev) {
+          if (ev.key === `Enter` || ev.key === ` `) {
+            ev.preventDefault();
+            selectMindMapNode(n.id);
+          }
+        });
+
+        const rect = document.createElementNS(ns, `rect`);
+        rect.setAttribute(`x`, String(n.x - n.w / 2));
+        rect.setAttribute(`y`, String(n.y - n.h / 2));
+        rect.setAttribute(`width`, String(n.w));
+        rect.setAttribute(`height`, String(n.h));
+        rect.setAttribute(`fill`, isSelected ? selBg : (n.id === `center` ? panelColor : bgColor));
+        rect.setAttribute(`stroke`, isSelected ? getCssToken(`--primary`) : col);
+        rect.setAttribute(`stroke-width`, isSelected || n.id === `center` ? `2.2` : `1.2`);
+        g.appendChild(rect);
+
+        const tagTxt = document.createElementNS(ns, `text`);
+        tagTxt.setAttribute(`x`, String(n.x));
+        tagTxt.setAttribute(`y`, String(n.y - 6));
+        tagTxt.setAttribute(`text-anchor`, `middle`);
+        tagTxt.setAttribute(`fill`, col);
+        tagTxt.setAttribute(`font-family`, `Source Sans 3, sans-serif`);
+        tagTxt.setAttribute(`font-size`, `10`);
+        tagTxt.setAttribute(`font-weight`, `700`);
+        tagTxt.textContent = n.tag.toUpperCase();
+        g.appendChild(tagTxt);
+
+        const titleTxt = document.createElementNS(ns, `text`);
+        titleTxt.setAttribute(`x`, String(n.x));
+        titleTxt.setAttribute(`y`, String(n.y + 12));
+        titleTxt.setAttribute(`text-anchor`, `middle`);
+        titleTxt.setAttribute(`fill`, isSelected ? inkColor : (n.id === `center` ? inkColor : mutedInk));
+        titleTxt.setAttribute(`font-family`, `Bitter, serif`);
+        titleTxt.setAttribute(`font-size`, n.id === `center` ? `13` : `11.5`);
+        titleTxt.setAttribute(`font-weight`, `700`);
+        titleTxt.textContent = n.title;
+        g.appendChild(titleTxt);
+
+        svg.appendChild(g);
+      }
+    }
+
+    function selectMindMapNode(id) {
+      selectedMmNodeId = id;
+      const node = getNodeById(id);
+
+      const tagEl = document.getElementById(`mm-branch-tag`);
+      const titleEl = document.getElementById(`mm-title`);
+      const descEl = document.getElementById(`mm-desc`);
+      const quoteEl = document.getElementById(`mm-quote`);
+      const scripEl = document.getElementById(`mm-scripture`);
+      const linksEl = document.getElementById(`mm-links`);
+
+      if (tagEl) tagEl.textContent = node.tag;
+      if (titleEl) titleEl.textContent = node.title;
+      if (descEl) descEl.textContent = node.desc;
+      if (quoteEl) quoteEl.textContent = node.quote;
+      if (scripEl) scripEl.textContent = node.scripture;
+
+      if (linksEl) {
+        let html = ``;
+        for (let i = 0; i < node.links.length; i++) {
+          const target = getNodeById(node.links[i]);
+          html += `<button type="button" class="mm-chip-btn" onclick="selectMindMapNode('` + target.id + `')">` +
+            target.title + `</button>`;
+        }
+        linksEl.innerHTML = html;
+      }
+
+      renderMindMap();
+    }
+
+    function filterMindMap(branch) {
+      currentMmFilter = branch;
+      document.querySelectorAll(`[data-mm-filter]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.mmFilter === branch);
+      });
+      if (branch !== `all`) {
+        selectMindMapNode(branch + `_root`);
+      } else {
+        renderMindMap();
+      }
+    }
+
+    /* ================================================================
+       SECTION 3: INFOGRAPHIC CHARTS & ARC
+    ================================================================ */
+    function selectArcStep(idx) {
+      activeArcIdx = idx;
+      const step = ARC_STEPS[idx];
+      if (!step) return;
+
+      document.querySelectorAll(`[data-arc]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, Number(btn.dataset.arc) === idx);
+      });
+
+      const lbl = document.getElementById(`arc-label`);
+      const ttl = document.getElementById(`arc-title`);
+      const txt = document.getElementById(`arc-text`);
+      const srm = document.getElementById(`arc-sermon`);
+
+      if (lbl) lbl.textContent = step.label;
+      if (ttl) ttl.textContent = step.title;
+      if (txt) txt.textContent = step.text;
+      if (srm) srm.textContent = step.sermon;
+    }
+
+    /* ================================================================
+       SECTION 4: PODCAST DISCUSSION PLAYER
+    ================================================================ */
+    function selectPodcast(idx) {
+      stopPodcastPlayback();
+      currentPodIdx = idx;
+      currentPodTurn = 0;
+
+      document.querySelectorAll(`[data-pod]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, Number(btn.dataset.pod) === idx);
+      });
+
+      renderPodcastView();
+    }
+
+    function renderPodcastView() {
+      const ep = PODCAST_EPISODES[currentPodIdx];
+      if (!ep) return;
+
+      const kickerEl = document.getElementById(`pod-ep-kicker`);
+      const titleEl = document.getElementById(`pod-ep-title`);
+      const progEl = document.getElementById(`pod-progress-note`);
+      const qEl = document.getElementById(`pod-questions`);
+      const feedEl = document.getElementById(`pod-dialogue`);
+      const card1 = document.getElementById(`host-card-1`);
+      const card2 = document.getElementById(`host-card-2`);
+
+      if (kickerEl) kickerEl.textContent = ep.kicker;
+      if (titleEl) titleEl.textContent = ep.title;
+      if (progEl) {
+        progEl.textContent = `Реплика ` + (currentPodTurn + 1) + ` из ` + ep.turns.length +
+          ` · Нажмите на любую реплику справа для перехода`;
+      }
+
+      const activeTurn = ep.turns[currentPodTurn];
+      if (card1 && card2 && activeTurn) {
+        card1.classList.toggle(`is-speaking`, activeTurn.host === 1);
+        card2.classList.toggle(`is-speaking`, activeTurn.host === 2);
+      }
+
+      if (qEl) {
+        let qHtml = ``;
+        for (let i = 0; i < ep.questions.length; i++) {
+          qHtml += `<li>` + ep.questions[i] + `</li>`;
+        }
+        qEl.innerHTML = qHtml;
+      }
+
+      if (feedEl) {
+        let dHtml = ``;
+        for (let i = 0; i < ep.turns.length; i++) {
+          const t = ep.turns[i];
+          const act = i === currentPodTurn ? ` is-active` : ``;
+          dHtml += `<button type="button" class="dialogue-turn` + act + `" data-host="` + t.host + `" onclick="jumpPodcastTurn(` + i + `)">` +
+            `<span class="turn-speaker">` + t.name + `</span>` +
+            `<span>` + t.text + `</span>` +
+            `</button>`;
+        }
+        feedEl.innerHTML = dHtml;
+      }
+    }
+
+    function jumpPodcastTurn(idx) {
+      const ep = PODCAST_EPISODES[currentPodIdx];
+      if (!ep || idx < 0 || idx >= ep.turns.length) return;
+      currentPodTurn = idx;
+      playChime(ep.turns[idx].host === 1 ? 392 : 493.88);
+      renderPodcastView();
+      if (podPlaying && podVoiceOn) {
+        speakPodTurn();
+      }
+    }
+
+    function stepPodcast(delta) {
+      const ep = PODCAST_EPISODES[currentPodIdx];
+      const next = currentPodTurn + delta;
+      if (next >= 0 && next < ep.turns.length) {
+        jumpPodcastTurn(next);
+      }
+    }
+
+    function togglePodcastPlay() {
+      if (podPlaying) {
+        stopPodcastPlayback();
+      } else {
+        startPodcastPlayback();
+      }
+    }
+
+    function speakPodTurn() {
+      const ep = PODCAST_EPISODES[currentPodIdx];
+      const t = ep.turns[currentPodTurn];
+      if (!t) return;
+      const pitch = t.host === 1 ? 0.92 : 1.12;
+      speakRussian(t.text, pitch, 1.0, function() {
+        if (podPlaying && podVoiceOn) {
+          if (currentPodTurn + 1 < ep.turns.length) {
+            currentPodTurn++;
+            renderPodcastView();
+            speakPodTurn();
+          } else {
+            stopPodcastPlayback();
+          }
+        }
+      });
+    }
+
+    function startPodcastPlayback() {
+      podPlaying = true;
+      updatePodPlayBtn();
+      const ep = PODCAST_EPISODES[currentPodIdx];
+      playChime(440);
+
+      if (podVoiceOn) {
+        speakPodTurn();
+        return;
+      }
+
+      clearInterval(podTimer);
+      podTimer = setInterval(function() {
+        if (currentPodTurn + 1 < ep.turns.length) {
+          currentPodTurn++;
+          playChime(ep.turns[currentPodTurn].host === 1 ? 392 : 493.88);
+          renderPodcastView();
+        } else {
+          stopPodcastPlayback();
+        }
+      }, 4500);
+    }
+
+    function stopPodcastPlayback() {
+      podPlaying = false;
+      clearInterval(podTimer);
+      stopSpeech();
+      updatePodPlayBtn();
+    }
+
+    function updatePodPlayBtn() {
+      const lbl = document.getElementById(`pod-play-label`);
+      if (lbl) lbl.textContent = podPlaying ? `Пауза` : `Слушать подкаст`;
+    }
+
+    function togglePodcastVoice() {
+      podVoiceOn = !podVoiceOn;
+      const btn = document.getElementById(`pod-voice-btn`);
+      if (btn) btn.textContent = podVoiceOn ? `Голос: Вкл` : `Голос: Выкл`;
+      if (!podVoiceOn) {
+        stopSpeech();
+        if (podPlaying) {
+          stopPodcastPlayback();
+          startPodcastPlayback();
+        }
+      } else if (podPlaying) {
+        clearInterval(podTimer);
+        speakPodTurn();
+      }
+    }
+
+    /* ================================================================
+       INIT & OBSERVERS
+    ================================================================ */
+
+    const PULPIT_AUDIO_URLS = {
+      eph20: "https://storage.yandexcloud.net/kvintessentsiya-audio/2026/2026-11-29-eph-5-20.mp3",
+      eph21: "https://storage.yandexcloud.net/kvintessentsiya-audio/2026/2026-12-13-eph-5-21.mp3",
+      isa9:  "https://storage.yandexcloud.net/kvintessentsiya-audio/2026/2026-12-20-is-8-21.mp3",
+      kings4:"https://storage.yandexcloud.net/kvintessentsiya-audio/2026/2026-12-27-4tsar-4-8.mp3"
+    };
+
+    function bindRemoteSermonAudio(id) {
+      const url = PULPIT_AUDIO_URLS[id];
+      const dl = document.getElementById("pulpit-download-link");
+      const statusEl = document.getElementById("local-audio-status");
+      if (dl && url) dl.href = url;
+      if (!url) return;
+      if (!localAudioEl) {
+        localAudioEl = new Audio();
+        localAudioEl.preload = "metadata";
+        localAudioEl.addEventListener("timeupdate", function() {
+          pulpitElapsedSec = localAudioEl.currentTime || 0;
+          renderPulpitView();
+          drawWaveform();
+        });
+        localAudioEl.addEventListener("loadedmetadata", function() {
+          renderPulpitView();
+          drawWaveform();
+        });
+        localAudioEl.addEventListener("ended", function() {
+          stopPulpitPlayback();
+        });
+      }
+      if (localAudioEl.src !== url) {
+        localAudioEl.src = url;
+        localAudioEl.load();
+      }
+      usingLocalAudio = true;
+      if (statusEl) statusEl.textContent = "Живая запись с кафедры подключена (потоковое MP3)";
+    }
+
+    /* === Real Podcast Audio Player === */
+    const rpSpeeds = [1.0, 1.25, 1.5];
+    let rpSpeedIdx = 0;
+
+    function getRealPodcastEl() {
+      return document.getElementById("real-podcast-audio");
+    }
+
+    function updateRealPodcastUI() {
+      const a = getRealPodcastEl();
+      if (!a) return;
+      const cur = a.currentTime || 0;
+      const dur = (a.duration && !isNaN(a.duration)) ? a.duration : 1266;
+      const seek = document.getElementById("rp-seek");
+      const timeEl = document.getElementById("rp-time");
+      const lbl = document.getElementById("rp-play-label");
+      if (seek && dur > 0) seek.value = String(Math.round((cur / dur) * 1000));
+      if (timeEl) timeEl.textContent = formatTime(cur) + " / " + formatTime(dur);
+      if (lbl) lbl.textContent = a.paused ? "Слушать подкаст" : "Пауза";
+    }
+
+    function toggleRealPodcast() {
+      const a = getRealPodcastEl();
+      if (!a) return;
+      if (a.paused) {
+        stopPulpitPlayback();
+        stopPodcastPlayback();
+        a.play().catch(function() {});
+      } else {
+        a.pause();
+      }
+      updateRealPodcastUI();
+    }
+
+    function stepRealPodcast(delta) {
+      const a = getRealPodcastEl();
+      if (!a) return;
+      const dur = (a.duration && !isNaN(a.duration)) ? a.duration : 1266;
+      a.currentTime = Math.max(0, Math.min(dur, (a.currentTime || 0) + delta));
+      updateRealPodcastUI();
+    }
+
+    function cycleRealPodcastSpeed() {
+      const a = getRealPodcastEl();
+      rpSpeedIdx = (rpSpeedIdx + 1) % rpSpeeds.length;
+      const spd = rpSpeeds[rpSpeedIdx];
+      if (a) a.playbackRate = spd;
+      const btn = document.getElementById("rp-speed-btn");
+      if (btn) btn.textContent = spd.toFixed(spd === 1 ? 1 : (spd === 1.25 ? 2 : 1)) + "×";
+    }
+
+    function openLightbox(src, caption) {
+      const dlg = document.getElementById("photo-lightbox");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-cap");
+      if (!dlg || !img) return;
+      img.src = src;
+      img.alt = caption || "";
+      if (cap) cap.textContent = caption || "";
+      dlg.showModal();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      bindRemoteSermonAudio(currentSermonId);
+      const rpAudio = getRealPodcastEl();
+      const rpSeek = document.getElementById("rp-seek");
+      if (rpAudio) {
+        rpAudio.addEventListener("timeupdate", updateRealPodcastUI);
+        rpAudio.addEventListener("loadedmetadata", updateRealPodcastUI);
+        rpAudio.addEventListener("play", updateRealPodcastUI);
+        rpAudio.addEventListener("pause", updateRealPodcastUI);
+        rpAudio.addEventListener("ended", updateRealPodcastUI);
+      }
+      if (rpSeek && rpAudio) {
+        rpSeek.addEventListener("input", function() {
+          const dur = (rpAudio.duration && !isNaN(rpAudio.duration)) ? rpAudio.duration : 1266;
+          rpAudio.currentTime = (Number(rpSeek.value) / 1000) * dur;
+          updateRealPodcastUI();
+        });
+      }
+      const lb = document.getElementById("photo-lightbox");
+      if (lb) {
+        lb.addEventListener("click", function(ev) {
+          if (ev.target === lb) lb.close();
+        });
+      }
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      renderPulpitView();
+      drawWaveform();
+      selectMindMapNode(`center`);
+      selectArcStep(0);
+      renderPodcastView();
+
+      window.addEventListener(`resize`, drawWaveform);
+
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function(el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function(el) { el.classList.add(`is-visible`); });
+      }
+    });
+  </script>
+ 
+</body></html>
