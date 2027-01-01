@@ -1155,6 +1155,15 @@
     @media (max-width: 820px) {
       .media-videos-grid, .spafford-photos-grid { grid-template-columns: 1fr; }
     }
+    .group-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    @media (max-width: 820px) {
+      .group-questions-grid { grid-template-columns: 1fr; }
+    }
   </style>
  </head>
  <body>
@@ -1208,7 +1217,7 @@
     <div class="section-header">
      <span class="section-label">Раздел I · Подкаст-обсуждение после кафедры</span>
      <h2>Разговор ведущих о самых трудных и практичных вопросах четырёх проповедей</h2>
-     <p>Четыре беседы формата «разбор после воскресного служения»: ведущие сопоставляют проповедь с реальными житейскими тупиками — от невыносимой утраты до споров за кухонным столом — и предлагают вопросы для домашней группы.</p>
+     <p>Слушайте полный аудиоподкаст по декабрьскому циклу проповедей и используйте вопросы ниже для обсуждения на домашней группе и личного размышления.</p>
     </div>
 
     <div class="real-podcast-banner" aria-label="Аудиоподкаст выпуска">
@@ -1234,37 +1243,30 @@
       <button type="button" class="btn btn-sm" id="rp-speed-btn" onclick="cycleRealPodcastSpeed()">1×</button>
      </div>
     </div>
-
-    <div class="btn-row" role="tablist" aria-label="Эпизоды подкаста">
-     <button type="button" class="btn btn-sm btn-tab is-active" data-pod="0" onclick="selectPodcast(0)">Эпизод 1 · Благодарить за всё?</button> <button type="button" class="btn btn-sm btn-tab" data-pod="1" onclick="selectPodcast(1)">Эпизод 2 · Магазинный брак и свобода</button> <button type="button" class="btn btn-sm btn-tab" data-pod="2" onclick="selectPodcast(2)">Эпизод 3 · Галилея и 300 воинов</button> <button type="button" class="btn btn-sm btn-tab" data-pod="3" onclick="selectPodcast(3)">Эпизод 4 · Закрытая комната в Сонаме</button>
-    </div>
-    <div class="podcast-grid">
-     <!-- Left: Podcast Console & Group Questions -->
-     <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
-      <div class="podcast-console">
-       <div>
-        <span class="section-label" id="pod-ep-kicker">Эпизод 1 · По Еф. 5:18–20 и Книге Руфь</span>
-        <h3 id="pod-ep-title" style="margin-top:var(--space-xs);">«Благодарность — не насилие над собой, а отказ от сделки с Богом»</h3>
-       </div>
-       <div class="speaker-meter">
-        <div class="speaker-card is-speaking" id="host-card-1">
-         <span class="label-voice" style="color:var(--primary);">Алексей</span>
-         <div class="status-note">Ведущий · богословский разбор</div>
-        </div>
-        <div class="speaker-card" id="host-card-2">
-         <span class="label-voice" style="color:var(--tertiary);">Мария</span>
-         <div class="status-note">Собеседница · острые вопросы</div>
-        </div>
-       </div>
-       <div class="status-note">Текстовый разбор эпизода и вопросы для домашней группы</div>
-      </div>
-      <div class="questions-box">
-       <span class="section-label">Вопросы для домашней группы и личного размышления</span>
-       <ol class="questions-list" id="pod-questions"><li>Какая строка в моей жизни сегодня «встаёт костью в горле» и где я ловлю себя на скрытой сделке с Богом?</li><li>Если сравнить мои молитвы за последнюю неделю: сколько в них требований («дай, исправь, убери») и сколько тихой благодарности за уже данное во Христе?</li><li>Как Ноеминь в Руфь 2:20 смогла благословить Бога, держа в руках только дневной мешок ячменя, до счастливой развязки?</li></ol>
-      </div>
+    <div style="margin-top: var(--space-lg);">
+     <span class="section-label">Вопросы для домашней группы и личного размышления</span>
+     <div class="group-questions-grid">
+     <article class="questions-box">
+      <span class="tag">Проповедь 1 · Еф. 5:18–20 · Книга Руфь</span>
+      <h3 style="margin:6px 0 10px; font-size:1.12rem;">Благодаря всегда за всё</h3>
+      <ol class="questions-list"><li>Какая строка в моей жизни сегодня «встаёт костью в горле» и где я ловлю себя на скрытой сделке с Богом?</li><li>Если сравнить мои молитвы за последнюю неделю: сколько в них требований («дай, исправь, убери») и сколько тихой благодарности за уже данное во Христе?</li><li>Как Ноеминь в Руфь 2:20 смогла благословить Бога, держа в руках только дневной мешок ячменя, до счастливой развязки?</li></ol>
+     </article>
+     <article class="questions-box">
+      <span class="tag">Проповедь 2 · Еф. 5:21–6:9 · 13 декабря</span>
+      <h3 style="margin:6px 0 10px; font-size:1.12rem;">Повиновение в страхе Христовом</h3>
+      <ol class="questions-list"><li>В каких мелочах (дома или с соседом в пол-одиннадцатого вечера) во мне просыпается установка «я сам за себя, никому не уступлю»?</li><li>Есть ли в моей семье или работе «запасной аэродром» — эмоциональная или финансовая оговорка «я для тебя, пока ты для меня»?</li><li>Что изменится завтра на работе, если помнить, что настоящий Начальник — Иисус, Который уже послужил Своим врагам?</li></ol>
+     </article>
+     <article class="questions-box">
+      <span class="tag">Проповедь 3 · Ис. 8:16–9:7 · 20 декабря</span>
+      <h3 style="margin:6px 0 10px; font-size:1.12rem;">Свет во мраке</h3>
+      <ol class="questions-list"><li>Когда внутри «душа истаивает от скорби» (Пс. 118:28), к каким «сладким таблеткам» или ложным советам я тянусь вместо Писания?</li><li>В какой сфере жизни я до сих пор пытаюсь «вытянуть ситуацию на зубах», вместо того чтобы признать день Мадиама?</li><li>Какое из четырёх имён Младенца (Чудный Советник, Бог Крепкий, Отец Вечности, Князь Мира) острее всего нужно моему сердцу этой зимой?</li></ol>
+     </article>
+     <article class="questions-box">
+      <span class="tag">Проповедь 4 · 4 Цар. 4:8–37 · 27 декабря</span>
+      <h3 style="margin:6px 0 10px; font-size:1.12rem;">Рождество: закрытая комната в Сонаме</h3>
+      <ol class="questions-list"><li>Есть ли в моём опыте страх довериться благости Бога («не обманывай рабы твоей»), когда речь идёт о самом дорогом?</li><li>Что в моей жизни играло роль «посоха на расстоянии» — формального знака веры вместо живого обращения к Самому Господу?</li><li>Как знание о том, что долговое рукописание пригвождено ко кресту (Кол. 2:14), помогает не связывать скорбь со скрытым приговором?</li></ol>
+     </article>
      </div>
-     <!-- Right: Interactive Dialogue Transcript -->
-     <div class="dialogue-feed" id="pod-dialogue" aria-live="polite"><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(0)"><span class="turn-speaker">Мария</span><span>Знаешь, когда читаешь в Ефесянам 5:20 «благодаря всегда за всё», первая честная реакция человека в скорби — сопротивление. Неужели Библия требует делать вид, будто мне не больно?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(1)"><span class="turn-speaker">Алексей</span><span>Как раз в проповеди это жёстко разведено: Ноеминь не держит «дежурную улыбку» и прямо говорит у ворот Вифлеема: «не называйте меня приятной, называйте Марою — горечь». Честность о ране не запрещена.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(2)"><span class="turn-speaker">Мария</span><span>Тогда откуда берётся бунт против слов «за всё»?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(3)"><span class="turn-speaker">Алексей</span><span>Из нашей скрытой сделки: мы будто договариваемся с Богом — «я Тебе службу и верность, а Ты не трогай мой покой». И когда сделка рушится, гордое сердце (Рим. 1:21) требует сначала отыграть потери назад.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(4)"><span class="turn-speaker">Мария</span><span>И при этом в Книге Руфь Бог ведь так и не воскресил мужа и сыновей Ноемини. Могилы остались в Моаве.</span></button><button type="button" class="dialogue-turn is-active" data-host="1" onclick="jumpPodcastTurn(5)"><span class="turn-speaker">Алексей</span><span>Да, прошлое не отыгралось. Но Бог положил ей на колени будущее — маленького Овида, через которого в родословную Мф. 1 входит Вооз, сын Раав, и сам Христос. Наш настоящий Гоэль не пощадил Своего удела, а в горнице поблагодарил над чашей Своей крови — чтобы за нашим простым столом однажды не было пустых мест.</span></button></div>
     </div>
    </section>
    <!-- SECTION 1: PULPIT AUDIO -->
