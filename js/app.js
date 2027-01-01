@@ -356,7 +356,7 @@
   }
 
   function cycleSpeed() {
-    const speeds = [1, 1.25, 1.5];
+    const speeds = [1, 1.2, 0.8];
     const idx = speeds.indexOf(state.playbackRate);
     state.playbackRate = speeds[(idx + 1) % speeds.length];
     audioEl.playbackRate = state.playbackRate;
@@ -622,8 +622,8 @@
       href: sermon.companionUrl,
       target: "_blank",
       rel: "noopener",
-      className: className || "btn btn-secondary"
-    }, [el("span", { text: sermon.companionLabel || "Материалы и подкаст ↗" })]);
+      className: (className || "btn btn-secondary") + " sermon-companion-btn"
+    }, [el("span", { text: sermon.companionLabel || "Материалы к проповеди" })]);
   }
 
   // --- Hero Section ---

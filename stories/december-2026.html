@@ -114,9 +114,10 @@
     .page-grid {
       display: grid;
       gap: var(--space-xl);
-      padding: var(--space-lg);
+      padding: clamp(20px, 3vw, 40px) clamp(22px, 5vw, 56px);
       max-width: 1200px;
       margin: 0 auto;
+      box-sizing: border-box;
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
@@ -928,7 +929,7 @@
     @media (max-width: 640px) {
       .page-grid {
         grid-template-columns: 1fr;
-        padding: var(--space-md);
+        padding: 18px 20px;
       }
       .columns,
       .sermon-switcher,
@@ -961,17 +962,27 @@
     .back-home-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-family: var(--font-label);
-      font-size: 0.8125rem;
+      font-size: 0.9375rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.01em;
       color: var(--primary);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      padding: 8px 16px;
       text-decoration: none;
-      border-bottom: 1px solid transparent;
+      transition: background 160ms ease, color 160ms ease;
     }
-    .back-home-link:hover { border-bottom-color: var(--primary); }
+    .back-home-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .back-home-link:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
 
     .media-videos-grid {
       display: grid;
@@ -1152,16 +1163,21 @@
    <header>
     <div class="masthead-line">
      <div class="masthead-meta label-voice">
-      <a class="back-home-link" href="../index.html">← Квинтэссенция Слова</a> <span>·</span> <span>Декабрьский цикл · 2026</span>
+      <a class="back-home-link" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg><span>На главную · Квинтэссенция Слова</span></a> <span>·</span> <span>Декабрьский цикл · 2026</span>
      </div>
      <nav class="masthead-nav" aria-label="Разделы выпуска">
-      <a href="#pulpit-audio">Аудио с кафедры</a> <a href="#spafford-media">Спаффорды (1873)</a> <a href="#mind-map">Ментальная карта</a> <a href="#infographic">Инфографика</a> <a href="#podcast">Подкаст-обсуждение</a>
+      <a href="#podcast">Подкаст-обсуждение</a>
+      <a href="#pulpit-audio">Аудио с кафедры</a>
+      <a href="#spafford-media">Спаффорды (1873)</a>
+      <a href="#mind-map">Ментальная карта</a>
+      <a href="#infographic">Сводный разбор</a>
+      <a href="#matrix">Матрица</a>
      </nav>
     </div>
     <div class="masthead">
      <span class="section-label masthead-kicker">Четыре проповеди · Адвент и Рождество</span>
      <h1>Свет во мраке, благодарность в буре и закрытая комната Рождества</h1>
-     <p class="lede">Учебная и мультимедийная вкладка к декабрьским проповедям: от Ефесянам 5:18–6:9 через пророка Исаию к Сонаму и Вифлеему. Слушайте запись с кафедры по движениям, исследуйте общую богословскую карту, сравнивайте контрасты инфографики и включайте подкаст-разбор после проповеди.</p>
+     <p class="lede">Учебная и мультимедийная вкладка к декабрьским проповедям: от Ефесянам 5:18–6:9 через пророка Исаию к Сонаму и Вифлеему. Слушайте запись с кафедры по движениям, исследуйте общую богословскую карту, изучайте сводный разбор и матрицу и включайте подкаст-разбор после проповеди.</p>
     </div>
    </header>
    <!-- Key Figures Strip -->
@@ -1187,10 +1203,74 @@
      <div class="kpi-caption">Христос — наш Гоэль, Который сошёл в нашу смерть и пригвоздил долг ко кресту</div>
     </div>
    </section>
+   <!-- SECTION 4: PODCAST DISCUSSION -->
+   <section id="podcast" class="section-open reveal is-visible">
+    <div class="section-header">
+     <span class="section-label">Раздел I · Подкаст-обсуждение после кафедры</span>
+     <h2>Разговор ведущих о самых трудных и практичных вопросах четырёх проповедей</h2>
+     <p>Четыре беседы формата «разбор после воскресного служения»: ведущие сопоставляют проповедь с реальными житейскими тупиками — от невыносимой утраты до споров за кухонным столом — и предлагают вопросы для домашней группы.</p>
+    </div>
+
+    <div class="real-podcast-banner" aria-label="Аудиоподкаст выпуска">
+     <div class="real-podcast-head">
+      <div>
+       <span class="tag">Аудиоподкаст · 21 мин · с музыкальным вступлением и финалом</span>
+       <h3>«Свобода от тирании собственного эго»</h3>
+       <p>Полный аудиовыпуск подкаста по мотивам декабрьского цикла проповедей: о благодарности без сделки, свободе от упрямства и контроля, и мире во Христе посреди бури.</p>
+      </div>
+      <a class="btn btn-sm" href="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3?v=2" download style="text-decoration:none;">Скачать MP3 (9,7 МБ)</a>
+     </div>
+     <audio id="real-podcast-audio" preload="metadata" src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3?v=2"></audio>
+     <div class="rp-seek-wrap">
+      <input type="range" id="rp-seek" class="rp-seek" min="0" max="1000" value="0" aria-label="Перемотка подкаста">
+      <span class="rp-time" id="rp-time">00:00 / 21:06</span>
+     </div>
+     <div class="rp-controls-row">
+      <button type="button" class="btn btn-primary" id="rp-play-btn" onclick="toggleRealPodcast()">
+       <span id="rp-play-label">Слушать подкаст</span>
+      </button>
+      <button type="button" class="btn btn-sm" onclick="stepRealPodcast(-15)">−15 сек</button>
+      <button type="button" class="btn btn-sm" onclick="stepRealPodcast(30)">+30 сек</button>
+      <button type="button" class="btn btn-sm" id="rp-speed-btn" onclick="cycleRealPodcastSpeed()">1×</button>
+     </div>
+    </div>
+
+    <div class="btn-row" role="tablist" aria-label="Эпизоды подкаста">
+     <button type="button" class="btn btn-sm btn-tab is-active" data-pod="0" onclick="selectPodcast(0)">Эпизод 1 · Благодарить за всё?</button> <button type="button" class="btn btn-sm btn-tab" data-pod="1" onclick="selectPodcast(1)">Эпизод 2 · Магазинный брак и свобода</button> <button type="button" class="btn btn-sm btn-tab" data-pod="2" onclick="selectPodcast(2)">Эпизод 3 · Галилея и 300 воинов</button> <button type="button" class="btn btn-sm btn-tab" data-pod="3" onclick="selectPodcast(3)">Эпизод 4 · Закрытая комната в Сонаме</button>
+    </div>
+    <div class="podcast-grid">
+     <!-- Left: Podcast Console & Group Questions -->
+     <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+      <div class="podcast-console">
+       <div>
+        <span class="section-label" id="pod-ep-kicker">Эпизод 1 · По Еф. 5:18–20 и Книге Руфь</span>
+        <h3 id="pod-ep-title" style="margin-top:var(--space-xs);">«Благодарность — не насилие над собой, а отказ от сделки с Богом»</h3>
+       </div>
+       <div class="speaker-meter">
+        <div class="speaker-card is-speaking" id="host-card-1">
+         <span class="label-voice" style="color:var(--primary);">Алексей</span>
+         <div class="status-note">Ведущий · богословский разбор</div>
+        </div>
+        <div class="speaker-card" id="host-card-2">
+         <span class="label-voice" style="color:var(--tertiary);">Мария</span>
+         <div class="status-note">Собеседница · острые вопросы</div>
+        </div>
+       </div>
+       <div class="status-note">Текстовый разбор эпизода и вопросы для домашней группы</div>
+      </div>
+      <div class="questions-box">
+       <span class="section-label">Вопросы для домашней группы и личного размышления</span>
+       <ol class="questions-list" id="pod-questions"><li>Какая строка в моей жизни сегодня «встаёт костью в горле» и где я ловлю себя на скрытой сделке с Богом?</li><li>Если сравнить мои молитвы за последнюю неделю: сколько в них требований («дай, исправь, убери») и сколько тихой благодарности за уже данное во Христе?</li><li>Как Ноеминь в Руфь 2:20 смогла благословить Бога, держа в руках только дневной мешок ячменя, до счастливой развязки?</li></ol>
+      </div>
+     </div>
+     <!-- Right: Interactive Dialogue Transcript -->
+     <div class="dialogue-feed" id="pod-dialogue" aria-live="polite"><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(0)"><span class="turn-speaker">Мария</span><span>Знаешь, когда читаешь в Ефесянам 5:20 «благодаря всегда за всё», первая честная реакция человека в скорби — сопротивление. Неужели Библия требует делать вид, будто мне не больно?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(1)"><span class="turn-speaker">Алексей</span><span>Как раз в проповеди это жёстко разведено: Ноеминь не держит «дежурную улыбку» и прямо говорит у ворот Вифлеема: «не называйте меня приятной, называйте Марою — горечь». Честность о ране не запрещена.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(2)"><span class="turn-speaker">Мария</span><span>Тогда откуда берётся бунт против слов «за всё»?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(3)"><span class="turn-speaker">Алексей</span><span>Из нашей скрытой сделки: мы будто договариваемся с Богом — «я Тебе службу и верность, а Ты не трогай мой покой». И когда сделка рушится, гордое сердце (Рим. 1:21) требует сначала отыграть потери назад.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(4)"><span class="turn-speaker">Мария</span><span>И при этом в Книге Руфь Бог ведь так и не воскресил мужа и сыновей Ноемини. Могилы остались в Моаве.</span></button><button type="button" class="dialogue-turn is-active" data-host="1" onclick="jumpPodcastTurn(5)"><span class="turn-speaker">Алексей</span><span>Да, прошлое не отыгралось. Но Бог положил ей на колени будущее — маленького Овида, через которого в родословную Мф. 1 входит Вооз, сын Раав, и сам Христос. Наш настоящий Гоэль не пощадил Своего удела, а в горнице поблагодарил над чашей Своей крови — чтобы за нашим простым столом однажды не было пустых мест.</span></button></div>
+    </div>
+   </section>
    <!-- SECTION 1: PULPIT AUDIO -->
    <section id="pulpit-audio" class="section-open reveal is-visible">
     <div class="section-header">
-     <span class="section-label">Раздел I · Запись с кафедры и тайм-коды</span>
+     <span class="section-label">Раздел II · Запись с кафедры и тайм-коды</span>
      <h2>Слушайте проповедь с синхронным конспектом и переходом по движениям</h2>
      <p>Выберите одну из четырёх проповедей. Плеер ведёт вас по реальным временным отрезкам и смысловым движениям текста, подсвечивает ключевую цитату и при желании озвучивает конспект голосом диктора. Нажмите «Слушать», чтобы включить живую запись проповеди с кафедры — тайм-коды и конспект синхронизируются автоматически.</p>
     </div>
@@ -1217,7 +1297,7 @@
          <button type="button" class="btn btn-primary" id="pulpit-play-btn" onclick="togglePulpitPlay()"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> <span id="pulpit-play-label">Слушать</span> </button> <button type="button" class="btn" onclick="stepPulpit(-15)" aria-label="Назад на 15 секунд">-15 сек</button> <button type="button" class="btn" onclick="stepPulpit(15)" aria-label="Вперёд на 15 секунд">+15 сек</button>
         </div>
         <div class="btn-row">
-         <button type="button" class="btn btn-sm" id="pulpit-speed-btn" onclick="cyclePulpitSpeed()">1.0×</button> <button type="button" class="btn btn-sm" id="pulpit-voice-btn" onclick="togglePulpitVoice()">Озвучка: Выкл</button>
+         <button type="button" class="btn btn-sm" id="pulpit-speed-btn" onclick="cyclePulpitSpeed()">1×</button>
         </div>
        </div>
        <div class="audio-upload-bar">
@@ -1319,7 +1399,7 @@
    <!-- SECTION 2: MIND MAP -->
    <section id="mind-map" class="section-open reveal is-visible">
     <div class="section-header">
-     <span class="section-label">Раздел II · Ментальная карта богословских связей</span>
+     <span class="section-label">Раздел III · Ментальная карта богословских связей</span>
      <h2>Как четыре декабрьские проповеди сходятся в одном центре</h2>
      <p>Нажмите на любой узел карты, чтобы увидеть ключевую мысль из проповеди, библейскую опору и перекрёстные мосты к другим воскресным встречам. Фильтр сверху позволяет сфокусироваться на одной ветви или видеть весь цикл целиком.</p>
     </div>
@@ -1351,13 +1431,13 @@
    <!-- SECTION 3: INFOGRAPHIC -->
    <section id="infographic" class="section-open reveal is-visible">
     <div class="section-header">
-     <span class="section-label">Раздел III · Инфографика цикла</span>
+     <span class="section-label">Раздел IV · Сводный разбор цикла</span>
      <h2>Анатомия человеческого «я» и движение благодати вниз — к яслям и кресту</h2>
      <p>Сводный разбор четырёх проповедей: сравнительная матрица вопросов и ответов, пять ступеней нисхождения и восхождения Христа, четыре имени Младенца и сопоставление плотского бунта с плодами Духа.</p>
     </div>
     <!-- A. Comparative Matrix Table -->
     <div>
-     <span class="section-label">Матрица 1 · Единая логика четырёх проповедей</span>
+     <span class="section-label" id="matrix">Матрица · Единая логика четырёх проповедей</span>
      <div class="table-scroll" style="margin-top:var(--space-sm);">
       <table class="broadsheet-table">
        <thead>
@@ -1489,73 +1569,6 @@
        </div>
       </div>
      </div>
-    </div>
-   </section>
-   <!-- SECTION 4: PODCAST DISCUSSION -->
-   <section id="podcast" class="section-open reveal is-visible">
-    <div class="section-header">
-     <span class="section-label">Раздел IV · Подкаст-обсуждение после кафедры</span>
-     <h2>Разговор ведущих о самых трудных и практичных вопросах четырёх проповедей</h2>
-     <p>Четыре беседы формата «разбор после воскресного служения»: ведущие сопоставляют проповедь с реальными житейскими тупиками — от невыносимой утраты до споров за кухонным столом — и предлагают вопросы для домашней группы.</p>
-    </div>
-
-    <div class="real-podcast-banner" aria-label="Аудиоподкаст выпуска">
-     <div class="real-podcast-head">
-      <div>
-       <span class="tag">Аудиоподкаст · 21 мин · с музыкальным вступлением и финалом</span>
-       <h3>«Свобода от тирании собственного эго»</h3>
-       <p>Полный аудиовыпуск подкаста по мотивам декабрьского цикла проповедей: о благодарности без сделки, свободе от упрямства и контроля, и мире во Христе посреди бури.</p>
-      </div>
-      <a class="btn btn-sm" href="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3" download style="text-decoration:none;">Скачать MP3 (9,7 МБ)</a>
-     </div>
-     <audio id="real-podcast-audio" preload="metadata" src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3"></audio>
-     <div class="rp-seek-wrap">
-      <input type="range" id="rp-seek" class="rp-seek" min="0" max="1000" value="0" aria-label="Перемотка подкаста">
-      <span class="rp-time" id="rp-time">00:00 / 21:06</span>
-     </div>
-     <div class="rp-controls-row">
-      <button type="button" class="btn btn-primary" id="rp-play-btn" onclick="toggleRealPodcast()">
-       <span id="rp-play-label">Слушать подкаст</span>
-      </button>
-      <button type="button" class="btn btn-sm" onclick="stepRealPodcast(-15)">−15 сек</button>
-      <button type="button" class="btn btn-sm" onclick="stepRealPodcast(30)">+30 сек</button>
-      <button type="button" class="btn btn-sm" id="rp-speed-btn" onclick="cycleRealPodcastSpeed()">1.0×</button>
-     </div>
-    </div>
-
-    <div class="btn-row" role="tablist" aria-label="Эпизоды подкаста">
-     <button type="button" class="btn btn-sm btn-tab is-active" data-pod="0" onclick="selectPodcast(0)">Эпизод 1 · Благодарить за всё?</button> <button type="button" class="btn btn-sm btn-tab" data-pod="1" onclick="selectPodcast(1)">Эпизод 2 · Магазинный брак и свобода</button> <button type="button" class="btn btn-sm btn-tab" data-pod="2" onclick="selectPodcast(2)">Эпизод 3 · Галилея и 300 воинов</button> <button type="button" class="btn btn-sm btn-tab" data-pod="3" onclick="selectPodcast(3)">Эпизод 4 · Закрытая комната в Сонаме</button>
-    </div>
-    <div class="podcast-grid">
-     <!-- Left: Podcast Console & Group Questions -->
-     <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
-      <div class="podcast-console">
-       <div>
-        <span class="section-label" id="pod-ep-kicker">Эпизод 1 · По Еф. 5:18–20 и Книге Руфь</span>
-        <h3 id="pod-ep-title" style="margin-top:var(--space-xs);">«Благодарность — не насилие над собой, а отказ от сделки с Богом»</h3>
-       </div>
-       <div class="speaker-meter">
-        <div class="speaker-card is-speaking" id="host-card-1">
-         <span class="label-voice" style="color:var(--primary);">Алексей</span>
-         <div class="status-note">Ведущий · богословский разбор</div>
-        </div>
-        <div class="speaker-card" id="host-card-2">
-         <span class="label-voice" style="color:var(--tertiary);">Мария</span>
-         <div class="status-note">Собеседница · острые вопросы</div>
-        </div>
-       </div>
-       <div class="btn-row">
-        <button type="button" class="btn btn-primary" id="pod-play-btn" onclick="togglePodcastPlay()"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="headphones" aria-hidden="true" class="lucide lucide-headphones"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg> <span id="pod-play-label">Слушать подкаст</span> </button> <button type="button" class="btn btn-sm" onclick="stepPodcast(-1)">Пред. реплика</button> <button type="button" class="btn btn-sm" onclick="stepPodcast(1)">След. реплика</button> <button type="button" class="btn btn-sm" id="pod-voice-btn" onclick="togglePodcastVoice()">Голос: Выкл</button>
-       </div>
-       <div class="status-note" id="pod-progress-note">Реплика 6 из 6 · Нажмите на любую реплику справа для перехода</div>
-      </div>
-      <div class="questions-box">
-       <span class="section-label">Вопросы для домашней группы и личного размышления</span>
-       <ol class="questions-list" id="pod-questions"><li>Какая строка в моей жизни сегодня «встаёт костью в горле» и где я ловлю себя на скрытой сделке с Богом?</li><li>Если сравнить мои молитвы за последнюю неделю: сколько в них требований («дай, исправь, убери») и сколько тихой благодарности за уже данное во Христе?</li><li>Как Ноеминь в Руфь 2:20 смогла благословить Бога, держа в руках только дневной мешок ячменя, до счастливой развязки?</li></ol>
-      </div>
-     </div>
-     <!-- Right: Interactive Dialogue Transcript -->
-     <div class="dialogue-feed" id="pod-dialogue" aria-live="polite"><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(0)"><span class="turn-speaker">Мария</span><span>Знаешь, когда читаешь в Ефесянам 5:20 «благодаря всегда за всё», первая честная реакция человека в скорби — сопротивление. Неужели Библия требует делать вид, будто мне не больно?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(1)"><span class="turn-speaker">Алексей</span><span>Как раз в проповеди это жёстко разведено: Ноеминь не держит «дежурную улыбку» и прямо говорит у ворот Вифлеема: «не называйте меня приятной, называйте Марою — горечь». Честность о ране не запрещена.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(2)"><span class="turn-speaker">Мария</span><span>Тогда откуда берётся бунт против слов «за всё»?</span></button><button type="button" class="dialogue-turn" data-host="1" onclick="jumpPodcastTurn(3)"><span class="turn-speaker">Алексей</span><span>Из нашей скрытой сделки: мы будто договариваемся с Богом — «я Тебе службу и верность, а Ты не трогай мой покой». И когда сделка рушится, гордое сердце (Рим. 1:21) требует сначала отыграть потери назад.</span></button><button type="button" class="dialogue-turn" data-host="2" onclick="jumpPodcastTurn(4)"><span class="turn-speaker">Мария</span><span>И при этом в Книге Руфь Бог ведь так и не воскресил мужа и сыновей Ноемини. Могилы остались в Моаве.</span></button><button type="button" class="dialogue-turn is-active" data-host="1" onclick="jumpPodcastTurn(5)"><span class="turn-speaker">Алексей</span><span>Да, прошлое не отыгралось. Но Бог положил ей на колени будущее — маленького Овида, через которого в родословную Мф. 1 входит Вооз, сын Раав, и сам Христос. Наш настоящий Гоэль не пощадил Своего удела, а в горнице поблагодарил над чашей Своей крови — чтобы за нашим простым столом однажды не было пустых мест.</span></button></div>
     </div>
    </section>
    <!-- Colophon -->
@@ -2187,26 +2200,7 @@
       }
     }
 
-    function speakRussian(text, pitchVal, rateVal, onEndCb) {
-      try {
-        if (!(`speechSynthesis` in window)) return false;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = `ru-RU`;
-        utter.pitch = pitchVal || 1.0;
-        utter.rate = rateVal || 1.0;
-        const voices = window.speechSynthesis.getVoices();
-        const ruVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf(`ru`) === 0; });
-        if (ruVoice) utter.voice = ruVoice;
-        if (typeof onEndCb === `function`) {
-          utter.onend = onEndCb;
-        }
-        window.speechSynthesis.speak(utter);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
+    function speakRussian() {}
 
     function stopSpeech() {
       try {
@@ -2426,11 +2420,11 @@
     }
 
     function cyclePulpitSpeed() {
-      const speeds = [0.85, 1.0, 1.25, 1.5];
+      const speeds = [1.0, 1.2, 0.8];
       const nextIdx = (speeds.indexOf(pulpitSpeed) + 1) % speeds.length;
       pulpitSpeed = speeds[nextIdx];
       const btn = document.getElementById(`pulpit-speed-btn`);
-      if (btn) btn.textContent = pulpitSpeed + `×`;
+      if (btn) btn.textContent = (pulpitSpeed === 1 ? `1` : pulpitSpeed.toFixed(1)) + `×`;
       if (localAudioEl) localAudioEl.playbackRate = pulpitSpeed;
     }
 
@@ -2745,7 +2739,7 @@
         for (let i = 0; i < ep.turns.length; i++) {
           const t = ep.turns[i];
           const act = i === currentPodTurn ? ` is-active` : ``;
-          dHtml += `<button type="button" class="dialogue-turn` + act + `" data-host="` + t.host + `" onclick="jumpPodcastTurn(` + i + `)">` +
+          dHtml += `<button type="button" class="dialogue-turn` + act + `" data-host="` + t.host + `" style="cursor:default;">` +
             `<span class="turn-speaker">` + t.name + `</span>` +
             `<span>` + t.text + `</span>` +
             `</button>`;
@@ -2892,7 +2886,7 @@
     }
 
     /* === Real Podcast Audio Player === */
-    const rpSpeeds = [1.0, 1.25, 1.5];
+    const rpSpeeds = [1.0, 1.2, 0.8];
     let rpSpeedIdx = 0;
 
     function getRealPodcastEl() {
@@ -2939,7 +2933,7 @@
       const spd = rpSpeeds[rpSpeedIdx];
       if (a) a.playbackRate = spd;
       const btn = document.getElementById("rp-speed-btn");
-      if (btn) btn.textContent = spd.toFixed(spd === 1 ? 1 : (spd === 1.25 ? 2 : 1)) + "×";
+      if (btn) btn.textContent = (spd === 1 ? "1" : spd.toFixed(1)) + "×";
     }
 
     function openLightbox(src, caption) {

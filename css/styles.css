@@ -1794,11 +1794,18 @@ dialog.feedback-dialog {
 
   .sermon-actions-col {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     padding-top: 10px;
     border-top: 1px solid var(--border-soft);
     min-width: 0;
+  }
+
+  .sermon-actions-col .sermon-companion-btn {
+    flex: 1 0 100%;
+    width: 100%;
+    justify-content: center;
   }
 
   .dialog-body {
