@@ -1223,16 +1223,16 @@
     <div class="real-podcast-banner" aria-label="Аудиоподкаст выпуска">
      <div class="real-podcast-head">
       <div>
-       <span class="tag">Аудиоподкаст · 21 мин · с музыкальным вступлением и финалом</span>
-       <h3>«Свобода от тирании собственного эго»</h3>
-       <p>Полный аудиовыпуск подкаста по мотивам декабрьского цикла проповедей: о благодарности без сделки, свободе от упрямства и контроля, и мире во Христе посреди бури.</p>
+       <span class="tag">Аудиоподкаст · 14 мин · с музыкальным оформлением</span>
+       <h3>«Мир душе посреди невосполнимой утраты»</h3>
+       <p>Глубокий библейский разбор по декабрьским проповедям: история семьи Спаффордов, сонамитянки и Ноемини — как Писание отвечает на невосполнимую утрату через личное сошествие Христа в нашу смерть.</p>
       </div>
-      <a class="btn btn-sm" href="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3?v=3" download style="text-decoration:none;">Скачать MP3 (9,7 МБ)</a>
+      <a class="btn btn-sm" href="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/mir-dushe-posredi-utraty.mp3" download style="text-decoration:none;">Скачать MP3 (6,2 МБ)</a>
      </div>
-     <audio id="real-podcast-audio" preload="metadata" src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/svoboda-ot-tiranii-ego.mp3?v=3"></audio>
+     <audio id="real-podcast-audio" preload="metadata" src="https://storage.yandexcloud.net/kvintessentsiya-audio/extras/december-2026/mir-dushe-posredi-utraty.mp3"></audio>
      <div class="rp-seek-wrap">
       <input type="range" id="rp-seek" class="rp-seek" min="0" max="1000" value="0" aria-label="Перемотка подкаста">
-      <span class="rp-time" id="rp-time">00:00 / 21:06</span>
+      <span class="rp-time" id="rp-time">00:00 / 13:34</span>
      </div>
      <div class="rp-controls-row">
       <button type="button" class="btn btn-primary" id="rp-play-btn" onclick="toggleRealPodcast()">
@@ -2898,7 +2898,7 @@
       const a = getRealPodcastEl();
       if (!a) return;
       const cur = a.currentTime || 0;
-      const dur = (a.duration && !isNaN(a.duration)) ? a.duration : 1266;
+      const dur = (a.duration && !isNaN(a.duration)) ? a.duration : 814;
       const seek = document.getElementById("rp-seek");
       const timeEl = document.getElementById("rp-time");
       const lbl = document.getElementById("rp-play-label");
@@ -2923,7 +2923,7 @@
     function stepRealPodcast(delta) {
       const a = getRealPodcastEl();
       if (!a) return;
-      const dur = (a.duration && !isNaN(a.duration)) ? a.duration : 1266;
+      const dur = (a.duration && !isNaN(a.duration)) ? a.duration : 814;
       a.currentTime = Math.max(0, Math.min(dur, (a.currentTime || 0) + delta));
       updateRealPodcastUI();
     }
@@ -2961,7 +2961,7 @@
       }
       if (rpSeek && rpAudio) {
         rpSeek.addEventListener("input", function() {
-          const dur = (rpAudio.duration && !isNaN(rpAudio.duration)) ? rpAudio.duration : 1266;
+          const dur = (rpAudio.duration && !isNaN(rpAudio.duration)) ? rpAudio.duration : 814;
           rpAudio.currentTime = (Number(rpSeek.value) / 1000) * dur;
           updateRealPodcastUI();
         });
